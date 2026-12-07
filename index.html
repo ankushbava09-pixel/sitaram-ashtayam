@@ -437,6 +437,16 @@
 
   <!-- प्रेमलता पदावली के संपूर्ण खंड (जो भी फ़ाइल GitHub पर होगी, स्वतः जुड़ जाएगी) -->
   <script src="aarti.js"></script>
+  <script src="yugalpriya.js"></script>
+  <script src="agradas_ashtayam.js"></script>
+  <script src="nabha_1.js"></script>
+  <script src="nabha_2.js"></script>
+  <script src="nabha_3.js"></script>
+  <script src="nabha_4.js"></script>
+  <script src="nabha_5.js"></script>
+  <script src="mool_ashtayam.js"></script>
+  <script src="lalit_madhuri.js"></script>
+  <script src="ashtasakhi.js"></script>
   <script src="badhai_1.js"></script>
   <script src="badhai_2.js"></script>
   <script src="badhai_3.js"></script>
@@ -655,6 +665,18 @@
               { id: "ag_s170", label: "श्लोक १७०", text: "तापं पुण्ड्रं तथा नाम माला मन्त्रस्तथैव च ।\nअमी हि पञ्चसंस्काराः परमैकान्तिहेतवः ॥ १७० ॥", artha: "ताप, ऊर्ध्वपुण्ड्र, नाम, माला और मन्त्र—ये ही पञ्चसंस्कार हैं, जो परमैकान्ती अनन्य भक्ति के हेतु हैं।" },
               { id: "ag_s171", label: "श्लोक १७१", text: "धर्मार्थकाममोक्षाणां सर्वेषां मूर्ध्नि राजते ।\nप्रेमैकलभ्या सा भक्तिर्वैष्णवैः क्रियते सदा ॥ १७१ ॥", artha: "धर्म, अर्थ, काम और मोक्ष—सब फलों के ऊपर विराजमान, केवल प्रेम से प्राप्त होने वाली उस भक्ति को वैष्णव सदा करते हैं।" }
             ]
+          }
+        ]
+      },
+      {
+        id: "nabha_ramashtayam", num: "४",
+        title: "श्री नाभादास जी कृत रामाष्टयाम (सटीक)",
+        subtitle: "प्राचीन कवि श्री नाभादासजी कृत • टीका : स्वामी परमानन्दजी • संपूर्ण ५१८ छन्द",
+        hasTeeka: true,
+        sections: [
+          {
+            id: "nb_placeholder", shortName: "रामाष्टयाम", title: "श्री नाभादास जी कृत रामाष्टयाम",
+            items: [{ id: "nb_0", label: "सूचना", text: "कृपया nabha_1.js से nabha_5.js फ़ाइलें अपलोड करें।" }]
           }
         ]
       }
@@ -1072,6 +1094,16 @@
 
     function getAllVaniBooks() {
       const books = DEFAULT_VANI_BOOKS.map(b => {
+        if (b.id === 'yugalpriya_padavali' && Array.isArray(window.YUGALPRIYA_SECTIONS) && window.YUGALPRIYA_SECTIONS.length > 0) {
+          const total = window.YUGALPRIYA_SECTIONS.reduce((acc, s) => acc + (s.items ? s.items.length : 0), 0);
+          return { ...b, subtitle: `स्वामी श्री युगलप्रिया जी कृत • संपूर्ण ${total} पद (अखंड पाठ)`, sections: window.YUGALPRIYA_SECTIONS };
+        }
+        if (b.id === 'lalit_madhuri' && Array.isArray(window.LALIT_MADHURI_SECTIONS) && window.LALIT_MADHURI_SECTIONS.length > 0) {
+          return { ...b, sections: window.LALIT_MADHURI_SECTIONS };
+        }
+        if (b.id === 'ashtasakhi_vandana' && Array.isArray(window.ASHTASAKHI_SECTIONS) && window.ASHTASAKHI_SECTIONS.length > 0) {
+          return { ...b, sections: window.ASHTASAKHI_SECTIONS };
+        }
         if (b.id === 'premlata_padavali' && Array.isArray(window.PREMLATA_PARTS) && window.PREMLATA_PARTS.length > 0) {
           const sortedParts = [...window.PREMLATA_PARTS].sort((a, b) => (a.order || 0) - (b.order || 0));
           const totalPads = sortedParts.reduce((acc, s) => acc + (s.items ? s.items.length : 0), 0);
@@ -1085,6 +1117,22 @@
         return b;
       });
       return [...books, ...state.customVanis];
+    }
+    function getAllAshtayamBooks() {
+      return ASHTAYAM_BOOKS.map(b => {
+        if (b.id === 'agradas_sanskrit_ashtayam' && Array.isArray(window.AGRADAS_ASHTAYAM_SECTIONS) && window.AGRADAS_ASHTAYAM_SECTIONS.length > 0) {
+          const total = window.AGRADAS_ASHTAYAM_SECTIONS.reduce((acc, s) => acc + (s.items ? s.items.length : 0), 0);
+          return { ...b, subtitle: `श्रीमद् अग्रस्वामीजी कृत • संपूर्ण ${total} श्लोक (सटीक अखंड पाठ)`, sections: window.AGRADAS_ASHTAYAM_SECTIONS };
+        }
+        if (b.id === 'mool_ashtayam_prabandh' && Array.isArray(window.MOOL_ASHTAYAM_SECTIONS) && window.MOOL_ASHTAYAM_SECTIONS.length > 0) {
+          return { ...b, subtitle: `विभिन्न आचार्यों का संकलन एवं दासानुदास छाप • अखंड पाठ`, sections: window.MOOL_ASHTAYAM_SECTIONS };
+        }
+        if (b.id === 'nabha_ramashtayam' && Array.isArray(window.NABHA_PARTS) && window.NABHA_PARTS.length > 0) {
+          const sorted = [...window.NABHA_PARTS].sort((a, b) => (a.order || 0) - (b.order || 0));
+          return { ...b, sections: sorted };
+        }
+        return b;
+      });
     }
     function getAllUtsavBooks() {
       return UTSAV_BOOKS.map(b => {
@@ -1102,7 +1150,7 @@
       });
     }
     function getBooksForTab(tab) {
-      if (tab === 'ashtayam') return ASHTAYAM_BOOKS;
+      if (tab === 'ashtayam') return getAllAshtayamBooks();
       if (tab === 'utsav') return getAllUtsavBooks();
       if (tab === 'vani') return getAllVaniBooks();
       return null;
