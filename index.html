@@ -437,6 +437,26 @@
 
   <!-- प्रेमलता पदावली के संपूर्ण खंड (जो भी फ़ाइल GitHub पर होगी, स्वतः जुड़ जाएगी) -->
   <script src="aarti.js"></script>
+  <script src="badhai_1.js"></script>
+  <script src="badhai_2.js"></script>
+  <script src="badhai_3.js"></script>
+  <script src="badhai_4.js"></script>
+  <script src="badhai_5.js"></script>
+  <script src="badhai_6.js"></script>
+  <script src="badhai_7.js"></script>
+  <script src="badhai_8.js"></script>
+  <script src="badhai_9.js"></script>
+  <script src="badhai_10.js"></script>
+  <script src="vivah_1.js"></script>
+  <script src="vivah_2.js"></script>
+  <script src="vivah_3.js"></script>
+  <script src="vivah_4.js"></script>
+  <script src="vivah_5.js"></script>
+  <script src="vivah_6.js"></script>
+  <script src="vivah_7.js"></script>
+  <script src="vivah_8.js"></script>
+  <script src="vivah_9.js"></script>
+  <script src="vivah_10.js"></script>
   <script src="premlata_1.js"></script>
   <script src="premlata_2.js"></script>
   <script src="premlata_3.js"></script>
@@ -1066,9 +1086,24 @@
       });
       return [...books, ...state.customVanis];
     }
+    function getAllUtsavBooks() {
+      return UTSAV_BOOKS.map(b => {
+        if (b.id === 'badhai' && Array.isArray(window.BADHAI_PARTS) && window.BADHAI_PARTS.length > 0) {
+          const sorted = [...window.BADHAI_PARTS].sort((a, b) => (a.order || 0) - (b.order || 0));
+          const total = sorted.reduce((acc, s) => acc + (s.items ? s.items.length : 0), 0);
+          return { ...b, subtitle: `आचार्य पीठ श्री लक्ष्मण किला, अयोध्या • ${total} पद (अखंड पाठ)`, sections: sorted };
+        }
+        if (b.id === 'vivah' && Array.isArray(window.VIVAH_PARTS) && window.VIVAH_PARTS.length > 0) {
+          const sorted = [...window.VIVAH_PARTS].sort((a, b) => (a.order || 0) - (b.order || 0));
+          const total = sorted.reduce((acc, s) => acc + (s.items ? s.items.length : 0), 0);
+          return { ...b, subtitle: `स्वामी श्रीसीतारामशरण जी महाराज (लक्ष्मण किला) • ${total} पद (अखंड पाठ)`, sections: sorted };
+        }
+        return b;
+      });
+    }
     function getBooksForTab(tab) {
       if (tab === 'ashtayam') return ASHTAYAM_BOOKS;
-      if (tab === 'utsav') return UTSAV_BOOKS;
+      if (tab === 'utsav') return getAllUtsavBooks();
       if (tab === 'vani') return getAllVaniBooks();
       return null;
     }
