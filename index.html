@@ -11,22 +11,18 @@
   <meta name="description" content="श्री सीताराम अष्टयाम, उत्सव पदावली, आचार्य वाणी एवं आरती संग्रह — श्री राम जानकी मंदिर, देवगढ़" />
   <title>श्री सीताराम अष्टयाम एवं वाणी — श्री राम जानकी मंदिर, देवगढ़</title>
 
-  <!-- App Icon & PWA Manifest -->
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" type="image/png" href="icon.png" />
   <link rel="apple-touch-icon" href="icon.png" />
 
-  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
 
-  <!-- Devanagari Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Serif+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
   <style>
     :root {
-      /* पारंपरिक ग्रंथ (पोथी) थीम */
       --bg-app: #F6ECD7;
       --bg-card: #FFFBF0;
       --bg-surface: #EFE1C4;
@@ -37,7 +33,6 @@
       --border-soft: #DFC69B;
       --border-gold: #C8962E;
       --gold: #C8962E;
-      --gold-light: #F3D999;
       --chip-bg: #EFE0C1;
       --chip-text: #6B1214;
       --chip-active-bg: #8C1D18;
@@ -60,7 +55,6 @@
       --border-soft: #E2E8F0;
       --border-gold: #D97706;
       --gold: #D97706;
-      --gold-light: #FDE68A;
       --chip-bg: #E2E8F0;
       --chip-text: #334155;
       --chip-active-bg: #9A3412;
@@ -82,7 +76,6 @@
       --border-soft: #3D3026;
       --border-gold: #B48324;
       --gold: #D99B26;
-      --gold-light: #5C4417;
       --chip-bg: #2E241D;
       --chip-text: #E5D3BE;
       --chip-active-bg: #D97706;
@@ -93,427 +86,191 @@
       --fab-bg: rgba(43, 34, 27, 0.94);
     }
 
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
     body {
-      margin: 0;
-      padding: 0;
+      margin: 0; padding: 0;
       font-family: 'Noto Sans Devanagari', 'Kohinoor Devanagari', 'Nirmala UI', 'Mangal', sans-serif;
-      background: #1A1411;
-      color: var(--text-primary);
-      min-height: 100vh;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      overflow-x: hidden;
+      background: #1A1411; color: var(--text-primary);
+      min-height: 100vh; display: flex; justify-content: center; align-items: center; overflow-x: hidden;
     }
 
-    .font-serif-dev {
-      font-family: 'Noto Serif Devanagari', 'Kohinoor Devanagari', 'Nirmala UI', 'Mangal', Georgia, serif;
-    }
+    .font-serif-dev { font-family: 'Noto Serif Devanagari', 'Kohinoor Devanagari', 'Nirmala UI', 'Mangal', Georgia, serif; }
 
-    /* Mobile-First Full Screen on Mobile, Frame on Desktop */
     .phone-frame {
-      width: 100%;
-      height: 100vh;
-      height: 100dvh;
+      width: 100%; height: 100vh; height: 100dvh;
       background-color: var(--bg-app);
       background-image: radial-gradient(rgba(200, 150, 46, 0.06) 1px, transparent 0);
       background-size: 20px 20px;
-      display: flex;
-      flex-direction: column;
-      position: relative;
-      overflow: hidden;
+      display: flex; flex-direction: column; position: relative; overflow: hidden;
       transition: background-color 0.25s ease, color 0.25s ease;
     }
 
     @media (min-width: 640px) {
-      body {
-        background: radial-gradient(circle at top, #31231B 0%, #120D0A 100%);
-        padding: 16px 0;
-      }
+      body { background: radial-gradient(circle at top, #31231B 0%, #120D0A 100%); padding: 16px 0; }
       .phone-frame {
-        width: 430px;
-        height: min(870px, 95vh);
-        border-radius: 36px;
+        width: 430px; height: min(870px, 95vh); border-radius: 36px;
         border: 8px solid #2A201A;
         box-shadow: 0 28px 70px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(212, 175, 55, 0.22);
       }
     }
 
-    /* Top App Header — Royal Granth Style */
     .app-header {
-      background: var(--bg-header-grad);
-      color: #FFFDF5;
-      padding: 10px 12px 11px 14px;
-      border-bottom: 2px solid var(--border-gold);
-      box-shadow: 0 4px 14px rgba(60, 12, 12, 0.25);
-      z-index: 20;
-      flex-shrink: 0;
+      background: var(--bg-header-grad); color: #FFFDF5;
+      padding: 10px 12px 11px 14px; border-bottom: 2px solid var(--border-gold);
+      box-shadow: 0 4px 14px rgba(60, 12, 12, 0.25); z-index: 20; flex-shrink: 0;
     }
 
     .wake-btn-active {
       background-color: rgba(253, 224, 71, 0.28) !important;
-      color: #FDE047 !important;
-      box-shadow: 0 0 0 1px rgba(253, 224, 71, 0.55);
+      color: #FDE047 !important; box-shadow: 0 0 0 1px rgba(253, 224, 71, 0.55);
     }
 
     .resume-banner {
-      background-color: var(--bg-surface);
-      border-bottom: 1px solid var(--border-soft);
-      color: var(--text-primary);
-      padding: 7px 14px;
-      font-size: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      flex-shrink: 0;
-      z-index: 18;
+      background-color: var(--bg-surface); border-bottom: 1px solid var(--border-soft);
+      color: var(--text-primary); padding: 7px 14px; font-size: 12px;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-shrink: 0; z-index: 18;
     }
 
-    /* Main Scroll Area with Copy Protection */
     .app-scroll {
-      flex: 1;
-      overflow-y: auto;
-      overflow-x: hidden;
-      padding-bottom: 28px;
-      position: relative;
-      user-select: none;
-      -webkit-user-select: none;
-      -moz-user-select: none;
-      -ms-user-select: none;
-      -webkit-touch-callout: none;
+      flex: 1; overflow-y: auto; overflow-x: hidden; padding-bottom: 28px; position: relative;
+      user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
     }
-
-    input, textarea, select {
-      user-select: text;
-      -webkit-user-select: text;
-      -webkit-touch-callout: default;
-    }
-
+    input, textarea, select { user-select: text; -webkit-user-select: text; -webkit-touch-callout: default; }
     .app-scroll::-webkit-scrollbar { width: 4px; }
     .app-scroll::-webkit-scrollbar-thumb { background: var(--border-gold); border-radius: 99px; }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
-    /* Traditional Granth / Pothi Cards */
     .dev-card {
-      background-color: var(--bg-card);
-      border: 1px solid var(--border-soft);
-      border-radius: 14px;
-      box-shadow: 0 3px 10px rgba(92, 52, 24, 0.07);
-      position: relative;
-      transition: background-color 0.25s ease, border-color 0.25s ease;
+      background-color: var(--bg-card); border: 1px solid var(--border-soft);
+      border-radius: 14px; box-shadow: 0 3px 10px rgba(92, 52, 24, 0.07); position: relative;
     }
 
     .pothi-banner {
       background: linear-gradient(180deg, var(--bg-surface) 0%, var(--bg-card) 100%);
-      border: 1.5px solid var(--border-gold);
-      border-radius: 16px;
+      border: 1.5px solid var(--border-gold); border-radius: 16px;
       box-shadow: inset 0 0 0 3px var(--bg-card), inset 0 0 0 4px rgba(200, 150, 46, 0.35), 0 4px 12px rgba(92, 52, 24, 0.08);
-      position: relative;
     }
 
-    /* Royal Book Library Card */
     .granth-card {
       background: linear-gradient(135deg, var(--bg-card) 0%, var(--bg-surface) 100%);
-      border: 1.5px solid var(--border-soft);
-      border-left: 5px solid var(--text-accent);
-      border-radius: 14px;
-      padding: 13px 14px;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      box-shadow: 0 3px 10px rgba(92, 52, 24, 0.07);
-      transition: transform 0.16s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      border: 1.5px solid var(--border-soft); border-left: 5px solid var(--text-accent);
+      border-radius: 14px; padding: 13px 14px; cursor: pointer;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      box-shadow: 0 3px 10px rgba(92, 52, 24, 0.07); transition: transform 0.16s ease, border-color 0.2s ease;
     }
-    .granth-card:active {
-      transform: scale(0.985);
-    }
-    .granth-card:hover {
-      border-color: var(--border-gold);
-      box-shadow: 0 5px 15px rgba(140, 29, 24, 0.12);
-    }
+    .granth-card:active { transform: scale(0.985); }
+    .granth-card:hover { border-color: var(--border-gold); }
 
     .granth-num-badge {
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, #8C1D18, #C8962E);
-      color: #FFFDF5;
-      font-family: 'Noto Serif Devanagari', serif;
-      font-weight: 700;
-      font-size: 13px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      box-shadow: 0 2px 6px rgba(140, 29, 24, 0.25);
+      width: 32px; height: 32px; border-radius: 50%;
+      background: linear-gradient(135deg, #8C1D18, #C8962E); color: #FFFDF5;
+      font-family: 'Noto Serif Devanagari', serif; font-weight: 700; font-size: 13px;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
     }
 
     .doha-text {
       font-family: 'Noto Serif Devanagari', 'Kohinoor Devanagari', 'Nirmala UI', 'Mangal', Georgia, serif;
-      font-size: var(--doha-size);
-      line-height: 1.9;
-      color: var(--text-primary);
+      font-size: var(--doha-size); line-height: 1.9; color: var(--text-primary);
     }
+    .doha-block { padding-left: 12px; border-left: 3px solid var(--gold); }
 
-    .doha-block {
-      padding-left: 12px;
-      border-left: 3px solid var(--gold);
-    }
-
-    /* Chips */
     .chapter-chip {
-      background-color: var(--chip-bg);
-      color: var(--chip-text);
-      border: 1px solid var(--border-soft);
-      border-radius: 999px;
-      padding: 5px 12px;
-      font-size: 12px;
-      font-weight: 600;
-      white-space: nowrap;
-      cursor: pointer;
-      transition: all 0.2s ease;
+      background-color: var(--chip-bg); color: var(--chip-text);
+      border: 1px solid var(--border-soft); border-radius: 999px;
+      padding: 5px 12px; font-size: 12px; font-weight: 600; white-space: nowrap; cursor: pointer;
     }
     .chapter-chip.active {
-      background-color: var(--chip-active-bg);
-      color: var(--chip-active-text);
-      border-color: var(--border-gold);
-      box-shadow: 0 2px 6px rgba(140, 29, 24, 0.22);
+      background-color: var(--chip-active-bg); color: var(--chip-active-text);
+      border-color: var(--border-gold); box-shadow: 0 2px 6px rgba(140, 29, 24, 0.22);
     }
 
     .mode-switch {
-      display: inline-flex;
-      background-color: var(--chip-bg);
-      border: 1px solid var(--border-soft);
-      border-radius: 999px;
-      padding: 2px;
+      display: inline-flex; background-color: var(--chip-bg);
+      border: 1px solid var(--border-soft); border-radius: 999px; padding: 2px;
     }
     .mode-btn {
-      font-size: 11.5px;
-      font-weight: 600;
-      padding: 4px 12px;
-      border-radius: 999px;
-      border: none;
-      background: transparent;
-      color: var(--text-secondary);
-      cursor: pointer;
-      transition: all 0.2s ease;
+      font-size: 11.5px; font-weight: 600; padding: 4px 12px; border-radius: 999px;
+      border: none; background: transparent; color: var(--text-secondary); cursor: pointer;
     }
-    .mode-btn.active {
-      background-color: var(--chip-active-bg);
-      color: var(--chip-active-text);
-      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.15);
-    }
+    .mode-btn.active { background-color: var(--chip-active-bg); color: var(--chip-active-text); }
 
-    /* Docked Reading Control Bar */
     .reading-dock {
-      background: var(--dock-bg);
-      border-top: 1.5px solid var(--border-soft);
-      backdrop-filter: blur(8px);
-      padding: 6px 12px;
-      flex-shrink: 0;
-      z-index: 22;
+      background: var(--dock-bg); border-top: 1.5px solid var(--border-soft);
+      backdrop-filter: blur(8px); padding: 6px 12px; flex-shrink: 0; z-index: 22;
     }
 
     input[type="range"].scroll-scrubber {
-      -webkit-appearance: none;
-      appearance: none;
-      width: 100%;
-      height: 5px;
-      border-radius: 999px;
-      background: var(--border-soft);
-      outline: none;
-      cursor: pointer;
+      -webkit-appearance: none; appearance: none; width: 100%; height: 5px;
+      border-radius: 999px; background: var(--border-soft); outline: none; cursor: pointer;
     }
     input[type="range"].scroll-scrubber::-webkit-slider-thumb {
-      -webkit-appearance: none;
-      appearance: none;
-      width: 16px;
-      height: 16px;
-      border-radius: 50%;
-      background: var(--text-accent);
-      border: 2px solid #FFFDF8;
-      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
-      cursor: pointer;
+      -webkit-appearance: none; appearance: none; width: 16px; height: 16px; border-radius: 50%;
+      background: var(--text-accent); border: 2px solid #FFFDF8; box-shadow: 0 1px 4px rgba(0,0,0,0.3); cursor: pointer;
     }
 
     .dock-nav-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 3px;
-      padding: 5px 10px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 600;
-      background-color: var(--chip-bg);
-      color: var(--chip-text);
-      border: 1px solid var(--border-soft);
-      cursor: pointer;
-      white-space: nowrap;
+      display: inline-flex; align-items: center; gap: 3px; padding: 5px 10px;
+      border-radius: 999px; font-size: 12px; font-weight: 600;
+      background-color: var(--chip-bg); color: var(--chip-text); border: 1px solid var(--border-soft); cursor: pointer;
     }
     .dock-nav-btn:disabled { opacity: 0.4; cursor: not-allowed; }
 
-    /* Floating Right-Side Scroll Controls */
     .floating-scroll-panel {
-      position: absolute;
-      right: 8px;
-      bottom: 146px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 6px;
-      z-index: 25;
+      position: absolute; right: 8px; bottom: 146px;
+      display: flex; flex-direction: column; align-items: center; gap: 6px; z-index: 25;
     }
     .fab-mini {
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      background: var(--fab-bg);
-      color: var(--text-accent);
-      border: 1px solid var(--border-gold);
-      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.14);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      font-size: 13px;
-      font-weight: 700;
+      width: 34px; height: 34px; border-radius: 50%; background: var(--fab-bg); color: var(--text-accent);
+      border: 1px solid var(--border-gold); box-shadow: 0 3px 10px rgba(0,0,0,0.14);
+      display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 13px; font-weight: 700;
     }
-    .fab-mini.active-play {
-      background: var(--text-accent);
-      color: #FFFFFF;
-    }
+    .fab-mini.active-play { background: var(--text-accent); color: #FFFFFF; }
     .speed-pill {
-      font-size: 9.5px;
-      font-weight: 700;
-      padding: 2px 6px;
-      border-radius: 999px;
-      background: var(--text-accent);
-      color: #FFFFFF;
-      cursor: pointer;
+      font-size: 9.5px; font-weight: 700; padding: 2px 6px; border-radius: 999px;
+      background: var(--text-accent); color: #FFFFFF; cursor: pointer;
     }
 
     .card-action-btn {
-      padding: 4px 8px;
-      border-radius: 999px;
-      color: var(--text-secondary);
-      cursor: pointer;
-      font-size: 17px;
-      line-height: 1;
-      border: none;
-      background: transparent;
+      padding: 4px 8px; border-radius: 999px; color: var(--text-secondary);
+      cursor: pointer; font-size: 17px; line-height: 1; border: none; background: transparent;
     }
     .card-action-btn.bookmarked { color: #D97706; }
 
-    /* Bottom Navigation (4 Royal Tabs) */
     .bottom-nav {
-      background-color: var(--nav-bg);
-      border-top: 1.5px solid var(--border-gold);
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      padding: 5px 4px 7px 4px;
-      flex-shrink: 0;
-      z-index: 20;
+      background-color: var(--nav-bg); border-top: 1.5px solid var(--border-gold);
+      display: grid; grid-template-columns: repeat(4, 1fr); padding: 5px 4px 7px 4px; flex-shrink: 0; z-index: 20;
     }
     .nav-btn {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 2px;
-      background: transparent;
-      border: none;
-      color: var(--text-secondary);
-      font-size: 11px;
-      font-weight: 600;
-      cursor: pointer;
-      padding: 2px 0;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+      background: transparent; border: none; color: var(--text-secondary); font-size: 11px; font-weight: 600; cursor: pointer; padding: 2px 0;
     }
-    .nav-btn .nav-pill {
-      padding: 3px 14px;
-      border-radius: 999px;
-      transition: background-color 0.2s ease;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .nav-btn.active {
-      color: var(--text-accent);
-      font-weight: 700;
-    }
-    .nav-btn.active .nav-pill {
-      background-color: var(--nav-active-pill);
-      box-shadow: inset 0 0 0 1px rgba(200, 150, 46, 0.35);
-    }
+    .nav-btn .nav-pill { padding: 3px 14px; border-radius: 999px; display: flex; align-items: center; justify-content: center; }
+    .nav-btn.active { color: var(--text-accent); font-weight: 700; }
+    .nav-btn.active .nav-pill { background-color: var(--nav-active-pill); box-shadow: inset 0 0 0 1px rgba(200, 150, 46, 0.35); }
 
-    /* Toast Snackbar */
     .toast-bar {
-      position: absolute;
-      bottom: 148px;
-      left: 50%;
-      transform: translateX(-50%) translateY(16px);
-      background: #2A160C;
-      color: #FFFBF0;
-      border: 1px solid var(--border-gold);
-      padding: 7px 15px;
-      border-radius: 999px;
-      font-size: 12px;
-      opacity: 0;
-      pointer-events: none;
-      transition: all 0.25s ease;
-      z-index: 60;
-      white-space: nowrap;
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+      position: absolute; bottom: 148px; left: 50%; transform: translateX(-50%) translateY(16px);
+      background: #2A160C; color: #FFFBF0; border: 1px solid var(--border-gold);
+      padding: 7px 15px; border-radius: 999px; font-size: 12px; opacity: 0; pointer-events: none;
+      transition: all 0.25s ease; z-index: 60; white-space: nowrap;
     }
-    .toast-bar.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-    }
+    .toast-bar.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-    mark.hl {
-      background: #FDE047;
-      color: #1C1917;
-      border-radius: 3px;
-      padding: 0 2px;
-    }
+    mark.hl { background: #FDE047; color: #1C1917; border-radius: 3px; padding: 0 2px; }
 
-    /* Teeka / Artha Expandable Box */
     .artha-box {
-      margin-top: 10px;
-      padding: 10px 12px;
-      border-radius: 10px;
-      background-color: var(--bg-surface);
-      border: 1px dashed var(--border-gold);
-      font-size: 14.5px;
-      line-height: 1.8;
-      color: var(--text-primary);
+      margin-top: 10px; padding: 10px 12px; border-radius: 10px;
+      background-color: var(--bg-surface); border: 1px dashed var(--border-gold);
+      font-size: 14.5px; line-height: 1.8; color: var(--text-primary);
     }
     .artha-toggle-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      font-size: 11.5px;
-      font-weight: 600;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background-color: var(--chip-bg);
-      color: var(--chip-text);
-      border: 1px solid var(--border-gold);
-      cursor: pointer;
-      transition: all 0.18s ease;
+      display: inline-flex; align-items: center; gap: 4px; font-size: 11.5px; font-weight: 600;
+      padding: 4px 10px; border-radius: 999px; background-color: var(--chip-bg); color: var(--chip-text);
+      border: 1px solid var(--border-gold); cursor: pointer;
     }
-    .artha-toggle-btn.open {
-      background-color: var(--chip-active-bg);
-      color: var(--chip-active-text);
-    }
+    .artha-toggle-btn.open { background-color: var(--chip-active-bg); color: var(--chip-active-text); }
   </style>
 </head>
 <body>
@@ -537,59 +294,34 @@
 
         <div class="flex items-center gap-0.5 shrink-0">
           <button id="btnWakeLock" onclick="toggleWakeLock()" title="स्क्रीन चालू रखें" class="p-1.5 rounded-full hover:bg-white/15 transition">
-            <svg class="w-[17px] h-[17px]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/>
-            </svg>
+            <svg class="w-[17px] h-[17px]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>
           </button>
-
           <button onclick="toggleSearch()" title="खोजें" class="p-1.5 rounded-full hover:bg-white/15 transition">
-            <svg class="w-[17px] h-[17px]" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-              <circle cx="11" cy="11" r="7"></circle>
-              <path stroke-linecap="round" d="M20 20l-3.5-3.5"></path>
-            </svg>
+            <svg class="w-[17px] h-[17px]" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><path stroke-linecap="round" d="M20 20l-3.5-3.5"></path></svg>
           </button>
-
           <button onclick="openBookmarksModal()" title="बुकमार्क देखें" class="p-1.5 rounded-full hover:bg-white/15 transition relative">
-            <svg class="w-[17px] h-[17px]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"/>
-            </svg>
+            <svg class="w-[17px] h-[17px]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"/></svg>
             <span id="bmBadge" class="hidden absolute -top-0.5 -right-0.5 bg-amber-400 text-stone-950 text-[9px] font-bold min-w-[15px] h-[15px] rounded-full flex items-center justify-center px-0.5">0</span>
           </button>
-
           <button onclick="adjustFontSize(-1.5)" title="अक्षर छोटे करें" class="px-1.5 py-1 rounded-lg text-[11.5px] font-bold hover:bg-white/15 transition">अ-</button>
           <button onclick="adjustFontSize(1.5)" title="अक्षर बड़े करें" class="px-1.5 py-1 rounded-lg text-[11.5px] font-bold hover:bg-white/15 transition">अ+</button>
-
-          <button onclick="cycleTheme()" title="थीम बदलें (पोथी / दिन / रात्रि)" class="p-1.5 rounded-full hover:bg-white/15 transition">
-            <svg class="w-[17px] h-[17px]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <circle cx="12" cy="12" r="4"></circle>
-              <path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/>
-            </svg>
+          <button onclick="cycleTheme()" title="थीम बदलें" class="p-1.5 rounded-full hover:bg-white/15 transition">
+            <svg class="w-[17px] h-[17px]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"></circle><path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/></svg>
           </button>
-
           <button onclick="openShareAppModal()" title="ऐप शेयर / होम स्क्रीन पर जोड़ें" class="p-1.5 rounded-full hover:bg-white/15 transition">
-            <svg class="w-[16px] h-[16px]" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/>
-            </svg>
+            <svg class="w-[16px] h-[16px]" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/></svg>
           </button>
         </div>
       </div>
 
-      <!-- Live Search Bar -->
       <div id="searchBarWrap" class="hidden mt-2.5">
         <div class="relative flex items-center">
-          <input
-            id="searchInput"
-            type="text"
-            oninput="handleSearch(this.value)"
-            placeholder="दोहा, पद, राग, प्रसंग या आरती खोजें..."
-            class="w-full rounded-full bg-white/95 text-stone-900 placeholder-stone-500 text-[13px] pl-4 pr-9 py-2 focus:outline-none shadow-inner"
-          />
+          <input id="searchInput" type="text" oninput="handleSearch(this.value)" placeholder="दोहा, पद, राग, प्रसंग या आरती खोजें..." class="w-full rounded-full bg-white/95 text-stone-900 placeholder-stone-500 text-[13px] pl-4 pr-9 py-2 focus:outline-none shadow-inner" />
           <button onclick="clearSearch()" class="absolute right-2.5 text-stone-500 hover:text-stone-800 p-1">✕</button>
         </div>
       </div>
     </header>
 
-    <!-- Resume Banner -->
     <div id="resumeBanner" class="resume-banner hidden">
       <div class="flex items-center gap-2 min-w-0">
         <span class="text-amber-600 shrink-0">📖</span>
@@ -598,10 +330,8 @@
       <button onclick="dismissResumeBanner()" class="text-xs font-bold px-2.5 py-0.5 rounded-full shrink-0" style="background: var(--chip-bg); color: var(--chip-text);">ठीक है</button>
     </div>
 
-    <!-- Main Scrollable Area -->
     <main id="mainScroll" class="app-scroll px-3.5 pt-3 pr-11"></main>
 
-    <!-- Floating Right-Side Scroll Controls -->
     <div id="floatingScrollPanel" class="floating-scroll-panel">
       <button id="btnBackTop" onclick="scrollToTopSmooth()" title="शीर्ष पर जाएँ" class="fab-mini hidden">⤒</button>
       <button onclick="stepScroll(-1)" title="ऊपर स्क्रॉल करें" class="fab-mini">▲</button>
@@ -610,7 +340,6 @@
       <button onclick="stepScroll(1)" title="नीचे स्क्रॉल करें" class="fab-mini">▼</button>
     </div>
 
-    <!-- Docked Scroll Slider & Prev/Next Bar -->
     <div id="readingDock" class="reading-dock">
       <div class="flex items-center gap-2.5 mb-2">
         <span class="text-[10px] font-semibold shrink-0" style="color: var(--text-secondary);">स्क्रॉल</span>
@@ -624,33 +353,21 @@
       </div>
     </div>
 
-    <!-- Bottom Navigation (4 Final Tabs) -->
     <nav class="bottom-nav">
       <button class="nav-btn active" data-tab="ashtayam" onclick="switchTab('ashtayam')">
-        <span class="nav-pill">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
-        </span>
+        <span class="nav-pill"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg></span>
         <span>अष्टयाम</span>
       </button>
-
       <button class="nav-btn" data-tab="utsav" onclick="switchTab('utsav')">
-        <span class="nav-pill">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/></svg>
-        </span>
+        <span class="nav-pill"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/></svg></span>
         <span>उत्सव</span>
       </button>
-
       <button class="nav-btn" data-tab="vani" onclick="switchTab('vani')">
-        <span class="nav-pill">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2z"/></svg>
-        </span>
+        <span class="nav-pill"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2z"/></svg></span>
         <span>आचार्य वाणी</span>
       </button>
-
       <button class="nav-btn" data-tab="aarti" onclick="switchTab('aarti')">
-        <span class="nav-pill">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 18.657A8 8 0 016.343 7.343S7 9 9 10c0-2 .5-5 2.986-7C14 5 16.09 5.777 17.656 7.343A7.975 7.975 0 0120 13a7.975 7.975 0 01-2.343 5.657z"/><path stroke-linecap="round" stroke-linejoin="round" d="M9.879 16.121A3 3 0 1012.015 11L11 14H9c0 .768.293 1.536.879 2.121z"/></svg>
-        </span>
+        <span class="nav-pill"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 18.657A8 8 0 016.343 7.343S7 9 9 10c0-2 .5-5 2.986-7C14 5 16.09 5.777 17.656 7.343A7.975 7.975 0 0120 13a7.975 7.975 0 01-2.343 5.657z"/><path stroke-linecap="round" stroke-linejoin="round" d="M9.879 16.121A3 3 0 1012.015 11L11 14H9c0 .768.293 1.536.879 2.121z"/></svg></span>
         <span>आरती</span>
       </button>
     </nav>
@@ -683,7 +400,7 @@
             <input id="vaniTitle" type="text" placeholder="जैसे: श्री सीताष्टकम्" class="w-full rounded-lg px-3 py-2 border bg-transparent" style="border-color: var(--border-soft); color: var(--text-primary);" />
           </div>
           <div>
-            <label class="block mb-1 font-medium" style="color: var(--text-secondary);">श्लोक / वाणी पाठ (प्रत्येक पद के बीच खाली पंक्ति छोड़ें)</label>
+            <label class="block mb-1 font-medium" style="color: var(--text-secondary);">श्लोक / वाणी पाठ</label>
             <textarea id="vaniBody" rows="5" placeholder="यहाँ श्लोक या वाणी लिखें..." class="w-full rounded-lg px-3 py-2 border bg-transparent font-serif-dev" style="border-color: var(--border-soft); color: var(--text-primary);"></textarea>
           </div>
           <div class="flex justify-end gap-2 pt-1">
@@ -694,7 +411,7 @@
       </div>
     </div>
 
-    <!-- Share App / Home Screen Guide Modal -->
+    <!-- Share App Modal -->
     <div id="shareAppModal" class="hidden absolute inset-0 bg-black/60 z-40 flex items-end sm:items-center justify-center p-3">
       <div class="dev-card w-full max-w-sm p-4 shadow-2xl">
         <div class="flex items-center justify-between pb-2 border-b" style="border-color: var(--border-soft);">
@@ -702,41 +419,46 @@
           <button onclick="closeShareAppModal()" class="p-1 text-sm" style="color: var(--text-secondary);">✕</button>
         </div>
         <div class="mt-3 space-y-3 text-[13px]">
-          <p class="leading-relaxed" style="color: var(--text-secondary);">
-            यह ऐप पूर्णतः विज्ञापन-मुक्त एवं निःशुल्क है। आप इस ऐप का लिंक भक्तों के साथ साझा कर सकते हैं।
-          </p>
-          <button onclick="shareAppOnWhatsApp()" class="w-full py-2.5 px-4 rounded-xl font-semibold text-white flex items-center justify-center gap-2 shadow-sm" style="background: #16A34A;">
-            <span>व्हाट्सएप पर ऐप लिंक भेजें</span>
-          </button>
+          <p class="leading-relaxed" style="color: var(--text-secondary);">यह ऐप पूर्णतः विज्ञापन-मुक्त एवं निःशुल्क है।</p>
+          <button onclick="shareAppOnWhatsApp()" class="w-full py-2.5 px-4 rounded-xl font-semibold text-white flex items-center justify-center gap-2 shadow-sm" style="background: #16A34A;">व्हाट्सएप पर ऐप लिंक भेजें</button>
           <div class="p-3 rounded-xl border" style="background: var(--bg-surface); border-color: var(--border-soft);">
             <h4 class="font-serif-dev font-bold text-[13.5px] mb-1.5" style="color: var(--text-accent);">📱 Android होम स्क्रीन पर जोड़ें:</h4>
             <ol class="list-decimal list-inside space-y-1.5 text-[12px] leading-relaxed" style="color: var(--text-primary);">
-              <li>अपने मोबाइल के <strong>Chrome ब्राउज़र</strong> में ऊपर दाईं ओर <strong>तीन बिंदु (⋮)</strong> पर टैप करें।</li>
-              <li><strong>"Install app"</strong> या <strong>"Add to Home screen"</strong> चुनें — होम स्क्रीन पर श्री सीताराम जी का पावन आइकन जुड़ जाएगा।</li>
+              <li>Chrome में ऊपर दाईं ओर <strong>तीन बिंदु (⋮)</strong> पर टैप करें।</li>
+              <li><strong>"Install app"</strong> या <strong>"Add to Home screen"</strong> चुनें।</li>
             </ol>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- Toast -->
     <div id="toast" class="toast-bar"></div>
   </div>
 
+  <!-- प्रेमलता पदावली के संपूर्ण खंड (जो भी फ़ाइल GitHub पर होगी, स्वतः जुड़ जाएगी) -->
+  <script src="premlata_1.js"></script>
+  <script src="premlata_2.js"></script>
+  <script src="premlata_3.js"></script>
+  <script src="premlata_4.js"></script>
+  <script src="premlata_5.js"></script>
+  <script src="premlata_6.js"></script>
+  <script src="premlata_7.js"></script>
+  <script src="premlata_8.js"></script>
+  <script src="premlata_9.js"></script>
+  <script src="premlata_10.js"></script>
+  <script src="premlata_11.js"></script>
+  <script src="premlata_12.js"></script>
+  <script src="premlata_13.js"></script>
+  <script src="premlata_14.js"></script>
+  <script src="premlata_15.js"></script>
+
   <script>
     // =========================================================================
-    // TAB 1: ASHTAYAM GRANTH LIBRARY (EXACT USER ORDER)
-    // 1. लघु अष्टयाम (दोहावली)
-    // 2. मूल अष्टयाम प्रबंध (पदावली - शीघ्र जुड़ने हेतु तैयार)
-    // 3. श्री रामाष्टयाम (सटीक - श्री स्वामी नाभादास जी)
-    // 4. सूक्ष्म अष्टयाम प्रसंग (श्री जानकीशरण जी महाराज 'मधुकर')
-    // 5. श्रीकृपानिवासकृत अष्टकाल पदावली
-    // 6. श्री अग्रस्वामीजी कृत संस्कृत अष्टयाम सेवा (सटीक)
+    // TAB 1: ASHTAYAM GRANTH LIBRARY (100% RESTORED FROM ORIGINAL INDEX.HTML)
     // =========================================================================
     const ASHTAYAM_BOOKS = [
       {
-        id: "laghu_ashtayam",
-        num: "१",
+        id: "laghu_ashtayam", num: "१",
         title: "श्री सीताराम लघु अष्टयाम दोहावली",
         subtitle: "रचयिता : दासानुदास • ६० दोहे (७ प्रहर)",
         hasTeeka: false,
@@ -839,187 +561,78 @@
         ]
       },
       {
-        id: "mool_ashtayam_prabandh",
-        num: "२",
+        id: "mool_ashtayam_prabandh", num: "२",
         title: "मूल अष्टयाम प्रबंध (पदावली)",
-        subtitle: "विभिन्न आचार्यों का संकलन एवं दासानुदास छाप • मंदिर गायन हेतु",
+        subtitle: "विभिन्न आचार्यों का संकलन एवं दासानुदास छाप • शीघ्र जुड़ने हेतु",
         hasTeeka: false,
         sections: [
           {
             id: "mp_info", shortName: "प्रबंध सूचना", title: "मूल अष्टयाम प्रबंध — श्री राम जानकी मंदिर, देवगढ़",
             items: [
-              {
-                id: "mp_placeholder",
-                label: "शीघ्र संकलित होने हेतु स्थान सुरक्षित",
-                text: "॥ श्री जानकीवल्लभो विजयते ॥\n\nयह स्थान श्री राम जानकी मंदिर, देवगढ़ में नित्य गायन हेतु 'मूल अष्टयाम प्रबंध' (विभिन्न रसिक आचार्यों के पद एवं दासानुदास की छाप सहित — मंगला, शृंगार, राजभोग, संध्या एवं शयन) के लिए सुरक्षित रखा गया है।\n\nशीघ्र ही संपूर्ण प्रबंध यहाँ सम्मिलित किया जाएगा।"
-              }
+              { id: "mp_placeholder", label: "सुरक्षित स्थान", text: "॥ श्री जानकीवल्लभो विजयते ॥\n\nयह स्थान श्री राम जानकी मंदिर, देवगढ़ में नित्य गायन हेतु 'मूल अष्टयाम प्रबंध' (पदावली रूप में) के लिए सुरक्षित है।" }
             ]
           }
         ]
       },
       {
-        id: "nabhaji_ramashtayam",
-        num: "३",
-        title: "श्री रामाष्टयाम (सटीक)",
-        subtitle: "श्री स्वामी नाभादास जी कृत • टीकाकार : श्री स्वामी परमानन्द जी",
-        hasTeeka: true,
-        sections: [
-          {
-            id: "nb_1", shortName: "१. मंगलाचरण व जागरण", title: "१. मंगलाचरण, कनकभवन शोभा एवं प्रातः जागरण",
-            items: [
-              { id: "nb_s1", label: "सोरठा १", text: "राम कृपा को रूप, बन्दों श्री गुरु हरि स्वयम् ।\nजाको सुयस अनूप, दशधा सम्पति धनद जिमि ॥ १ ॥", artha: "श्री स्वामी नाभाजी कहते हैं कि सर्वप्रथम मैं श्री गुरु महाराज की वन्दना करता हूँ, जो श्री रामजी की कृपा के स्वरूप एवं साक्षात् हरि ही हैं। जिनका अनुपम यश समस्त जगत में व्याप्त है और जो दशधा प्रेमाभक्ति रूपी सम्पत्ति के कुबेर हैं।" },
-              { id: "nb_s2", label: "दोहा २–४", text: "सियवर के अहिक चरित, कहत सुकवि सकुचात ।\nतहँ मम मति अति अगम लखि, छिन छिन अधिक सकात ॥ २ ॥\nसज्जन उर प्रेरित गिरा, रघुबर आज्ञा दीन ।\nसोबल मन अवलम्ब लहि, बचन शीश धरि लीन ॥ ३ ॥\nसहचर श्री गुरुदेव के, नाम नरायण दास ।\nजगत प्रचुर सिय सहचरी, बिहरत सकल विलास ॥ ४ ॥", artha: "जिन श्री सीतावल्लभ जी के एकान्तिक आठों याम के चरित्रों को कहने में सुकवि भी सकुचाते हैं, वहाँ मेरी मति संकोच करती है। किन्तु सज्जनों के हृदय में प्रेरित होकर श्री रघुवर ने आज्ञा दी, उसी के बल से यह वर्णन करता हूँ। मैं श्री गुरुदेव (श्री अग्रस्वामीजी) का सहचर नारायणदास हूँ और जगत प्रसिद्ध 'सिय सहचरी' रूप से सकल विलासों में विहार करता हूँ।" },
-              { id: "nb_s3", label: "चौपाई ७–१२", text: "अवधपुरी की सोभा जैसी । कहि नहिं सकहिं शेष श्रुति तैसी ॥ ७ ॥\nतीन दंड जामिनि रह जबहीं । राज दुन्दभी बाजत तबहीं ॥ ९ ॥\nसो सुनि वेद बंदि जन रूपा । गाय उठत प्रभु सुजस अनूपा ॥ १० ॥\nतिनको ध्वनि सुनि गुणि गण जागे । मधुर स्वरन ते गावन लागे ॥ ११ ॥\nसो ध्वनि पुनि अंतःपुर आई । एक सखी उठि सकल जगाई ॥ १२ ॥", artha: "श्री अवधपुरी की शोभा शेषजी और वेद भी नहीं कह सकते। जब तीन घड़ी रात्रि शेष रह जाती है, तब राजद्वार पर राजदुन्दभी बजती है। उसे सुनकर वेदरूपी बंदीजन प्रभु का यश गाते हैं और फिर गुणीजन राग-रागिनियाँ गाते हैं, जिसे सुनकर अंतःपुर की सखियाँ जाग उठती हैं।" },
-              { id: "nb_s4", label: "चौपाई ५४–५८ (जागरण)", text: "आरत जन की खबर जनाई । सो मिसु कछु धुनि श्रवननु आई ॥ ५४ ॥\nमुख मुचंग नूपुर धुनि कीनी । निज अंग शकल वाक्य रस भीनी ॥ ५५ ॥\nयहि बिधि लखि जागे रघुराई । पुनि परदा इक दीन उठाई ॥ ५६ ॥\nजागे प्रीतम निशि रंग भीने । अरस परस श्रृंगार सब कीने ॥ ५७ ॥\nसिय के भूषण लाल संवारे । लालन के भूषण सिय धारे ॥ ५८ ॥", artha: "श्री चारुशीला जी ने जब आरत जनों की खबर सुनाई, तब शरणागत प्रतिपाल श्री युगल सरकार के जागरण के चिह्न प्रकट हुए। रात्रि के विहार रस में भीगे हुए श्री प्रिया-प्रीतम जागे और परस्पर प्रेम-रंग में एक-दूसरे के भूषण सँवारने लगे।" }
-            ]
-          },
-          {
-            id: "nb_2", shortName: "२. मंगल आरती व सर्वतोष", title: "२. मंगल आरती एवं सर्वतोष भवन दर्शन",
-            items: [
-              { id: "nb_s5", label: "दोहा ७४ (आरती विधि)", text: "चारि आवरन चरण पुनि, कटि युग मुख पर एक ।\nसप्त आवरन सर्व अंग, बिधि युत करि सविवेक ॥ ७४ ॥", artha: "चार बार युगल श्री चरणारविन्दों की, दो बार श्री कटि प्रदेश की, एक बार श्री मुख कमल की और सात बार सर्वांग की—इस प्रकार विधिपूर्वक श्री युगल सरकार की मंगल आरती उतारी जाती है।" },
-              { id: "nb_s6", label: "दोहा १०० व १३०", text: "आरत जन अरु रसिक जन, परिचारक जे दास ।\nमग जोवत ठाढ़े सकल, उत्थापन की आस ॥ १०० ॥\nजेहि जेहि अंग की माधुरी, में मन लागो जासु ।\nसोइ सोइ अंग निरखत सकल, मनमें परम हुलास ॥ १३० ॥", artha: "सर्वतोष भवन के द्वार पर आरतजन, रसिकजन और दासगण युगल दर्शन की आस में खड़े हैं। दर्शन पाते ही जिस-जिस अंग की माधुरी में जिसका मन लगा है, वह उसी अंग को अपलक निहारकर परम हुलसित होता है।" }
-            ]
-          },
-          {
-            id: "nb_3", shortName: "३. स्नान, यज्ञ व शृंगार", title: "३. स्नान कुञ्ज, यज्ञशाला एवं शृंगार आरती",
-            items: [
-              { id: "nb_s7", label: "दोहा १६२–१६४ (स्नान)", text: "तेहि ढिग चंदन पीठि पर पिय प्यारी आसीन ।\nभिन्न अंग प्रति सहचरिन्ह, सुरभि उपटनो कीन ॥ १६२ ॥\nमजन चौकी निकट करि, तेहि बैठे दोउ साथ ।\nप्रथम उष्ण जल धार चलि, सहचरि बोड़े हाथ ॥ १६४ ॥", artha: "चंदन चौकी पर श्री प्रिया-प्रीतम विराजमान हुए। सहचरियों ने सुगंधित उबटन एवं तैल लगाया, तत्पश्चात् शंख-द्वार से पहले गुनगुने और फिर शीतल सुगंधित सरयू जल से स्नान कराया।" },
-              { id: "nb_s8", label: "चौपाई १८८–१९३ (शृंगार)", text: "बसन विभूषन यथा काल जस । रुचि अनुकूल सखिन कीन्हों तस ॥ १८८ ॥\nबागो पहिर मुकुट धरि माथे । कटि पीताम्बर मुक्ता गांथे ॥ १८९ ॥\nधनु धरि करि सायक प्रभु फेरत । हंसि हंसि पूछि सिया मग हेरत ॥ १९२ ॥\nसिया सिंगार सखिन कर वायो । सो मोहि वरणत एक न आयो ॥ १९३ ॥", artha: "सखियों ने ऋतु व रुचि के अनुकूल वस्त्र-आभूषण धारण कराए। श्री रामजी बागा, मुकुट और पीताम्बर धारण कर धनुष-बाण फिराते हुए हँसकर श्री सियाजी की राह देख रहे हैं। श्री नाभाजी कहते हैं—श्री सियाजी का शृंगार अकथनीय है।" }
-            ]
-          },
-          {
-            id: "nb_4", shortName: "४. राजभोग व मध्याह्न", title: "४. पंगत शाला राजभोग एवं मध्याह्न विश्राम",
-            items: [
-              { id: "nb_s9", label: "चौपाई २३३–२३८ (राजभोग)", text: "प्रथम मधुर रस पंच ग्रास करि । भोजन करन लगे आनँद भरि ॥ २३३ ॥\nसिय निज कर प्रभु मुख में देहीं । मंदस्मित कर लालन लेहीं ॥ २३४ ॥\nपुनि प्रभु सिय मुख ग्रास देत हँसि । क्रीडा युत ले होत प्रेम बसि ॥ २३५ ॥\nप्रीत परस्पर अघटित दोऊ । सखि सुख निरखि लखत मुख कोऊ ॥ २३८ ॥", artha: "सर्वप्रथम मधुर रस के पंच ग्रास लेकर युगल सरकार आनंदपूर्वक भोजन करते हैं। श्री सियाजी अपने करकमल से श्री प्रीतम को और श्री प्रीतम हँसकर श्री सियाजी को ग्रास देते हैं। इस अघटित प्रेम को देख सखियाँ विभोर हो जाती हैं।" },
-              { id: "nb_s10", label: "चौपाई २८५–२८७ (विश्राम)", text: "लेकर जंत्र मधुर सुर गाई । सारंग राग अधिक सुखदाई ॥ २८५ ॥\nपुनि प्रभु रस मंजरी तन हेर्यो । लेकर जंत्र राग निज छोर्यो ॥ २८६ ॥\nदंपत उठि पुनि सैन किये तब । निज निज ठांव सखी बिलसत सब ॥ २८७ ॥", artha: "आराम भवन में श्री चन्द्रकला जी और श्री रसमंजरी जी ने वीणा लेकर मधुर राग सारंग गाया, जिसे सुनकर श्री युगल सरकार ने मध्याह्न शयन किया।" }
-            ]
-          },
-          {
-            id: "nb_5", shortName: "५. राजसभा, विहार व ब्यारू", title: "५. राजसभा, उपवन-विहार एवं ब्यारू सेवा",
-            items: [
-              { id: "nb_s11", label: "दोहा ३०६–३०९ (दशरथ सभा)", text: "राज सभा लखि दूरतें, उत्तरि मत्त गज चाल ।\nचले सचिव सुत कर गहे, लखिजन होत निहाल ॥ ३०६ ॥\nशीश घ्राण कर गोद ले, बैठे राजिब नैन ।\nपूछति अति आनंद सों, नहि आवत मुख बैन ॥ ३०९ ॥", artha: "राजसभा देख श्री रघुनाथजी सुखपाल से उतरकर मत्त गज की चाल से पिता श्री दशरथजी के पास पहुँचे। महाराज ने उन्हें गोद में बिठाया और शीश सूँघकर अत्यंत वात्सल्य से निहाल हो गए।" },
-              { id: "nb_s12", label: "चौपाई ४७०–४७५ (ब्यारू)", text: "तब तहँ लाल बियारी करहीं । सिय परुसत उर आनंद भरहीं ॥ ४७० ॥\nसुरभी युत पय सिता मिलायो । पय ग्रह सखिन सो बिबिधि बनायो ॥ ४७१ ॥\nयह बिधि बहुत भांति सुख करिके । निज मंदिर आवत चित धरिके ॥ ४७५ ॥", artha: "संध्या वंदन के पश्चात् पयशाला में श्री सियाजी आनंदपूर्वक श्री लालजी को ब्यारू कराती हैं। सुगंधित मिश्री-युक्त दूध पान कर युगल सरकार नृत्यशाला (रासकुञ्ज) को पधारते हैं।" }
-            ]
-          },
-          {
-            id: "nb_6", shortName: "६. रास व रात्रि शयन", title: "६. रास-विहार, शयन आरती एवं समापन (५१८)",
-            items: [
-              { id: "nb_s13", label: "चौपाई ४९१–४९६ (रास)", text: "राग केदारो रुचि उपजावत । पुनि बिहाग कोउ सोरठ गावत ॥ ४९१ ॥\nरस लीला दंपतिहिं रिझावैं । यह सुख मगन अर्ध निशि जाई ॥ ४९५–४९६ ॥", artha: "रासकुञ्ज में सखियाँ केदार, बिहाग और सोरठ राग गाती हैं। विवाह-लीला और रास-विहार के इस अलौकिक सुख में आधी रात्रि व्यतीत हो जाती है।" },
-              { id: "nb_s14", label: "दोहा ५१७–५१८ (शयन व समापन)", text: "जबलग दंपति सयन करि, पर्दा दीन झुकाय ।\nनिज निज ठांव अलीं सकल, झीने शब्द सुनाय ॥ ५१७ ॥\nयहि बिधि प्रभु अहिक चरित, कह्यो यथा मति गाय ।\nचूक छमा कीजो सुजन, सुनियो प्रीति लगाय ॥ ५१८ ॥", artha: "श्री युगल सरकार के शयन करने पर श्री रसमंजरी जी झीना पर्दा गिरा देती हैं और सखियाँ मंद स्वर में आलाप करती हैं। श्री नाभाजी कहते हैं कि मैंने अपनी मति के अनुसार यह अष्टयाम चरित्र गाया है, सज्जन चूक क्षमा कर इसे प्रेमपूर्वक सुनें।" }
-            ]
-          }
-        ]
-      },
-      {
-        id: "sukshma_ashtayam",
-        num: "४",
-        title: "सूक्ष्म अष्टयाम प्रसंग",
-        subtitle: "अनन्त श्री स्वामी श्री जानकीशरण जी महाराज 'मधुकर' (गुनशीला छाप)",
-        hasTeeka: false,
-        sections: [
-          {
-            id: "sa_1", shortName: "१. मंगलाचरण व चारुशीला स्तुति", title: "१. श्री गुरु मंगलाचरण, श्री चारुशीला स्तुति एवं शुभ कामना",
-            items: [
-              { id: "sa_i1", label: "श्री गुरु मंगलाचरण", text: "बन्दों श्री गुरुदेव चरण पंकज सुखदाई ।\nजिन करि कृपा अपार लियो दीनहिं अपनाई ॥ १ ॥\nजाकी कृपा कटाक्ष पाय मैं कवि कहलायो ।\nनिज स्वरूप करि कृपा मोहिं जिनने बतलायो ॥ २ ॥\nउन श्री परम उदार को कोटिन बार प्रणाम है ।\nचरण कमल रज शीश धरि लह्यो अचल विश्राम है ॥" },
-              { id: "sa_i2", label: "सर्वेश्वरी श्री चारुशीला जू की स्तुति", text: "भइँ प्रगट सु कन्या त्रिभुवन धन्या चन्द्रकान्ति हितकारी ।\nजग मंगल जन्या मुनि मन मन्या चारुशिला सुकुमारी ॥ १ ॥\nसिय वैभव रूपा अलिगन भूपा सर्वेश्वरी अनूपा ।\nगुन शील उदारा प्रेम अगारा परा भक्ति सुखरूपा ॥ ३ ॥\nदोहा — प्रगट भई सिय सहचरी सर्वेश्वरी अनूप ।\nमध्य दिवस बैसाख कुज पूरण चन्द्र स्वरूप ॥ १० ॥" },
-              { id: "sa_i3", label: "शुभ कामना (सवैया)", text: "दोउ छैल छबीले रंगीले सदा, रस रंग रँगे रहें श्यामल गोरी ।\nबलिहार रहें ललि लाल परस्पर, माधुरी पान करें चित चोरी ॥\nसर्वेश्वरि चारुशिलादि अलीं, छबि पान करें दोउ पर तृण तोरी ।\nगुनशीला हृदय अभिलाष यही, चिरजीवों श्रीराज किशोर किशोरी ॥ १ ॥" }
-            ]
-          },
-          {
-            id: "sa_2", shortName: "२. प्रातः जागरण व मंगल आरती", title: "२. प्रातः जागरण एवं मंगल आरती",
-            items: [
-              { id: "sa_i4", label: "दोहा १–३", text: "एक याम जब शेष रह रजनी मन अभिराम ।\nजगै उपासक तेहि समय, सुमिरत सीताराम ॥ १ ॥\nश्री गुरु चरण सरोज में, करि मन मुदित प्रणाम ।\nलहि आयसु आसन तजै, हिय ध्यावत सियराम ॥ २ ॥\nसर्वेश्वरि के संग पुनि, रंगमहल को जाइ ।\nहर्षि जगावै सिय पियहिं मृदु स्वर यन्त्र बजाय ॥" },
-              { id: "sa_i5", label: "जागरण पद १", text: "भोर भयो जगहु दोउ प्यारे ।\nपिय रस रंग रंगी सिय स्वामिनि, सिय अनुराग पगे पिय प्यारे ॥\nरति रंग रंगे पगे बीती निशि सिथिल भये दोउ के अँग सारे ।\nअब जागहु सुख देहु अलिन कहँ गुनशीला नयनन के तारे ॥" },
-              { id: "sa_i6", label: "मंगल आरती", text: "मंगल आरति सिय रघुवर की । जनक लली रघुराज कुंवर की ॥\nरतन पलंग पर दिये अँश भुज, लसत नील मणि चम्पकली की ॥\nसेवा सौंज लिये प्रमुदित सखि, चंवर छत्र अरु व्यजन दुरन की ॥\nराई लोन उतारन तोरन तृण बलिहार युगल छबि धर की ।\nगुनशीला अवलोकि युगल मुख चन्द्र लजत शत चन्द्र शरद की ॥" }
-            ]
-          },
-          {
-            id: "sa_3", shortName: "३. बाग-झूलन, स्नान व शृंगार", title: "३. बाग विहार, झूलन, स्नान, कलेऊ एवं शृंगार आरती",
-            items: [
-              { id: "sa_i7", label: "झूलन पद ७", text: "आली झूलत युगल किशोर । अति द्रुत झोंका देत सखी, पट उड़त हँसत मुख मोर ॥\nमन्द मन्द बतरात परस्पर, चितवनि में चितचोर । भूषन बसन सुहावत अँग अँग नील पीत पट छोर ॥\nदोउ चकोर दोउ चन्द्र निरखि छवि, होवत प्रेमविभोर । गुनशीला अवलोकि युगल छवि हँसि दोउ पर तृण तोर ॥" },
-              { id: "sa_i8", label: "उबटन पद १४", text: "परस्पर उबटन करत सिहाय । निज कर उबटन लै दोउ दोउ के, अँग मलत सुख पाय ॥\nदोउ के अंग दोउ परसि परस्पर हँसि हँसि रहे पुलकाय । गुनशीला दोउ रसिक रँगीले, मुख मीजत बरियाय ॥" },
-              { id: "sa_i9", label: "शृंगार आरती (पद १७)", text: "सखि आरति करु सिय प्यारी की । प्रीतम अँशन भुज धारी की ॥\nनख सिख भूषन बसन मनोहर रसिकन मन चित हारी की ।\nदोउ चकोर दोउ चन्द्र परस्पर, रूप रसिक छबि धारी की ।\nगुनशीला तृण तोरि सुमन झरि, जय जय कार उच्चारी की ॥" }
-            ]
-          },
-          {
-            id: "sa_4", shortName: "४. भोजन, रास व शयन", title: "४. भोजन, रास, फाग-झूलन, ब्यारू, शयन एवं अष्ट पार्षद",
-            items: [
-              { id: "sa_i10", label: "भोजन पद २२", text: "भोजन करत सिया रघुराई । गर भुज दिये परस्पर हँसि हँसि, दोउ के दोउ निज करन पवाई ॥\nकर चूमत जब ग्रास देत मुख, निरखत दृगन सनेह बढ़ाई ।\nगुनशीला सखियन समाज युत, पिय प्यारी पर बलि बलि जाई ॥" },
-              { id: "sa_i11", label: "रास पद २६", text: "लखोरी सखि नृत्यत युगल किशोर । श्री मिथिलेश लली रघुनन्दन, नवल रसिक शिरमौर ॥\nचहुँदिशि अलिगन नृत्यत गावत, रस की उठत हिलोर । मध्य बिराजत युगल रसिक मणि, सखियन मन चित चोर ॥\nगुनशीला लखि युगल माधुरी, भइ निहाल तृण तोर ॥" },
-              { id: "sa_i12", label: "शयन आरती (पद ३७)", text: "शैन आरती करु हर्षाई । युगल सु छबि लखि लखि सुख पाई ॥\nसिय पिय राजत रतन पलंग पर, अंशन भुजा दिये लपटाई ।\nसुमन बर्षि सखि जय जय बोलत, दोउ छबि लखि तृण तोरि सिहाई ।\nगुनशीला रस रंग रंगीली जोरी अचल रहे मन भाई ॥" },
-              { id: "sa_i13", label: "अष्ट पार्षद एवं शुभ अभिलाषा", text: "सर्वेश्वरि श्री चारुशिला सुभगा गुनखानी । पद्म सुगन्धा बरारोहा हेमा सुखदानी ॥\nक्षेमा क्षेम स्वरूप लक्ष्मणा लक्षण रूपा । सुलोचना कमनीय प्रेम रस रूप अनूपा ॥\nश्रीप्रसाद हरिप्रिया श्रीजी आनद दानी । वागीशा अरु विश्वमोहिनीं सब सुख खानी ॥\nअतिशीला अति सरल सुशीला शील स्वरूपा । श्रीविमला अतिबिमल हृदय गुननिधि छबि रूपा ॥\nदोहा — जय जय जय प्रीतम प्रिया, सखियन जीवन प्रान ।\nपगे रहो रस में सदा, यह मम मन अरमान ॥" }
-            ]
-          }
-        ]
-      },
-      {
-        id: "kripanivas_ashtakal",
-        num: "५",
-        title: "श्रीकृपानिवासकृत अष्टकाल पदावली",
-        subtitle: "अथ अष्टकाल समय जजन विधि • राग-ताल सहित अष्टयाम पद",
-        hasTeeka: false,
-        sections: [
-          {
-            id: "kn_1", shortName: "१. मंगलाचरण व जागरण", title: "१. मंगलाचरण, जगावनि एवं मंगल आरती",
-            items: [
-              { id: "kn_i1", label: "श्रीहनुमान जी को मंगल वर्णन (चौताल)", text: "पूरण ब्रह्म सदा गुरुदेव देवन पति श्री हनुमत महराज ।\nजन मन रंजन सब दुख गंजन सुजन सुधारन काज ॥\nशरण उबारन दुरित विदारन दीनन के तारन जगत जहाज ।\nकृपानिवासी तेरी जनम जनम चेरी मेरी तौ तुम्हें प्रभु लाज ॥ १ ॥" },
-              { id: "kn_i2", label: "श्रीजानकी चरण वन्दना", text: "जानकी चरण हरण दुख द्वंद फंद जगशरण सुखद सदबंदन ।\nकरन मनोरथ तरन कुतमपथ दरनताप हिय चंदन ॥\nपावन परम पद भावन रसद सु उदधि बढ़ावन कुबुधि निकन्दन ।\nकृपानिवासी मन बसत समन श्रम दवन असदभ्रम फंदन ॥ २ ॥" },
-              { id: "kn_i3", label: "जगावनि पद", text: "जागो युग कमल नैन भोर भई बिगत रैन सुखमा ऐन सकल दासी बलिहारी ।\nप्रगटो मुख सर्वरीस जलद पटल पटवरीस प्रफुल विहंग चक्षु कुमुद प्रमदा अधिकारी ॥ १ ॥\nश्रीप्रसाद सुखप्रकास कृपानिवास भरि हुलास जागे सियराम रास रहसि रसबिहारी ॥ ८ ॥" },
-              { id: "kn_i4", label: "मंगल आरती (राग रामकली)", text: "मंगल आरति सहचरी । कंचन कोपर मंगल भरी ॥ १ ॥\nमंगल रूप धरैं पिय प्यारी । गावति सब मंगल अधिकारी ॥ २ ॥\nमंगल मूरति अवध बिहारी । सीतापति की मैं बलिहारी ॥\nमंगल सरजू अवधपुरी शुभ मंगल सखी सबै नरनारी ।\nमंगल हनुमत आनंदकारी । कृपानिवास मंगल अधिकारी ॥" }
-            ]
-          },
-          {
-            id: "kn_2", shortName: "२. मज्जन व शृंगार", title: "२. मज्जन समय, शृंगार एवं शृंगार आरती",
-            items: [
-              { id: "kn_i5", label: "मज्जन समय (चारिताल)", text: "प्यारी मंजन करत राम सँग सरयू सलिल सुगंध सुहाये ।\nकनक कलश कंचन चौकी पर पूजि यथा बिधि छाये ॥ १ ॥\nमन्त्र तन्त्र बद वेद विदुष सखी सम्मत मंगल गाये ।\nकृपानिवास मलयज कुमकुम सोंधे चर्च चढ़ाये ॥ २ ॥" },
-              { id: "kn_i6", label: "शृंगार आरती", text: "आरति करत श्रृंगार की सोहत पिय प्यारी । सकल सौंज साज साजै सखि कर कंचन थारी ॥\nक्रीट मुकुट रचि चन्द्रिका पीताम्बर सारी । गौर श्याम जोरी बनी शोभा अति भारी ॥\nअगणित बाजे बर बाजें निर्तत सब नारी । कृपानिवास राजै भले दासी बलिहारी ॥" },
-              { id: "kn_i7", label: "आशीर्वाद पद (राग ललित)", text: "सदा चिरजीवो रंग भरी जोरी । सदा विहार करो रंगमंदिर रंगकिशोर किशोरी ॥ १ ॥\nपियाकी चाह सु चात्रिक लौं रहो सियाकी मया स्वाति बरसोरी ।\nसिय मुख चंद सुधारस द्रवो नित पियकी आँखि चकोरी ॥ ३ ॥\nकृपानिवास उपास महल की टहल लगी सो लगोरी ॥ ४ ॥" }
-            ]
-          },
-          {
-            id: "kn_3", shortName: "३. राजभोग व संध्या", title: "३. राजभोग, उत्थापन एवं संध्या आरती",
-            items: [
-              { id: "kn_i8", label: "राजभोग आरती", text: "आरती जानकी लाल की कीजिये । आनंद कन्द चन्द कोटिन छवि नैन रसिक रस पीजिये ॥\nप्रेम थार कर सकल सौंज भरि समय समय सुख दीजिये ।\nकृपानिवास बिलास भवन मैं युगल रमण रस भीजिये ॥" },
-              { id: "kn_i9", label: "संध्या आरती (राग गौरी)", text: "आरती साजि सखीजन ल्याई । कनक थार सुकुमार जोति छबि जगमग मंदिर छाई ॥\nबाजत ताल तान बीनादिक घंट मृदंग बजाई । नाचत गावत कंकन किंकिन नूपुर मुख रसनाई ॥\nवारत जलपट प्राण निछावरि हरषि निरखि बलि जाई ।\nकृपानिवास श्री जानकी बल्लभ जैजै धुनि सरसाई ॥" }
-            ]
-          },
-          {
-            id: "kn_4", shortName: "४. ब्यारू व शयन", title: "४. ब्यारू आरती, शयन एवं समापन",
-            items: [
-              { id: "kn_i10", label: "शयन आरती", text: "सैन समय सुख आरती कीजै । लाड़िलि लाल निरखि छबि लीजै ॥\nयुगल चंद्र मुख चंद्र बिलोकत नैननि सों अमृत रस पीजै ।\nराम सिया सुख सेज पधारे महाप्रेम आनंद रस भीजै ।\nजयति प्रसाद निवास अली छबि एक पलक न्यारे नहिं हूजै ॥" },
-              { id: "kn_i11", label: "शयन पद (राग बिहाग)", text: "लाल अब सेज भवन पग धारो । सुरति समय सुख बिलसो नीके जिय के भाव उघारो ॥\nराम सिया रंग महल को पधारे । सुमन पाँवड़े चहल गंध रुचि सखिजन राग उचारे ॥\nकृपानिवास अली मन भावन तलप समीप निहारे ॥\n\n॥ इति कृपानिवासकृत पदावली समाप्तम् ॥" }
-            ]
-          }
-        ]
-      },
-      {
-        id: "agradas_sanskrit_ashtayam",
-        num: "६",
+        id: "agradas_sanskrit_ashtayam", num: "३",
         title: "श्री अग्रस्वामीजी कृत संस्कृत अष्टयाम सेवा",
-        subtitle: "श्रीमद् अग्रदेवाचार्य जी कृत • संस्कृत मूल एवं सरल हिन्दी अर्थ",
+        subtitle: "श्रीमद् अग्रस्वामीजी कृत • सभी ८ प्रसंग (संस्कृत मूल एवं अर्थ)",
         hasTeeka: true,
         sections: [
           {
-            id: "ag_1", shortName: "१. अष्टकाल व प्रातः स्मरण", title: "१. अष्टकाल परिचय एवं प्रातः स्मरण",
+            id: "ag_1", shortName: "१. अष्टकाल व प्रातः स्मरण", title: "१. अष्टकाल परिचय एवं प्रातः स्मरण (१–१८)",
             items: [
               { id: "ag_s1", label: "मंगलाचरण (श्लोक १)", text: "वन्देऽहं श्रीकृष्णदासपयोहारिपदाम्बुजम् ।\nयस्यानुग्रहमात्रेण कालाष्टसेवनं मतम् ॥ १ ॥", artha: "मैं श्रीस्वामी कृष्णदासजी पयोहारी महाराज के चरणकमलों की वन्दना करता हूँ, केवल जिनके अनुग्रह मात्र से ही चेतन को अष्टकाल की सेवा का अधिकार प्राप्त होता है।" },
               { id: "ag_s2", label: "श्लोक २", text: "निशान्तः प्रातः पूर्वाह्नो मध्याह्नमपराह्णकम् ।\nसायं प्रदोषो नक्तं च कालाष्टकमिदं विदुः ॥ २ ॥", artha: "निशान्त, प्रातः, पूर्वाह्न, मध्याह्न, अपराह्न, सायं, प्रदोष और नक्त—ये आठ काल अष्टयाम कहलाते हैं।" },
-              { id: "ag_s7", label: "श्लोक ७–८", text: "श्रीसीतारामपादाब्जे सेवा या मानसी परा ।\nतथा ब्रह्ममुहूर्तोक्तिरनन्यैर्व्यपदिश्यते ॥ ७ ॥\nब्राह्मे मुहूर्ते चोत्थाय साधको रामतत्परः ।\nस्मृत्वा गुरुञ्च रामञ्च सीतां लक्ष्मणमेव च ॥ ८ ॥", artha: "श्रीसीतारामजी के चरणकमलों की परा मानसी सेवा में अनन्य रसिक भक्तों का ही अधिकार है। उत्तम साधक ब्रह्ममुहूर्त में उठकर प्रथम श्रीगुरुमहाराज, श्रीसीताजी, श्रीरामजी एवं श्रीलक्ष्मणजी का ध्यान करे।" }
+              { id: "ag_s7", label: "श्लोक ७", text: "श्रीसीतारामपादाब्जे सेवा या मानसी परा ।\nतथा ब्रह्ममुहूर्तोक्तिरनन्यैर्व्यपदिश्यते ॥ ७ ॥", artha: "श्रीसीतारामजी के चरणकमलों की परा मानसी सेवा एवं ब्रह्ममुहूर्त से अष्टयाम पर्यन्त सेवा में अनन्य रसिक भक्तों का ही अधिकार है।" },
+              { id: "ag_s8", label: "श्लोक ८", text: "ब्राह्मे मुहूर्ते चोत्थाय साधको रामतत्परः ।\nस्मृत्वा गुरुञ्च रामञ्च सीतां लक्ष्मणमेव च ॥ ८ ॥", artha: "उत्तम साधक ब्रह्ममुहूर्त में उठकर प्रथम श्रीगुरुमहाराज का स्मरण कर श्रीसीताजी, श्रीरामजी एवं श्रीलक्ष्मणजी का ध्यान करे।" }
             ]
           },
           {
-            id: "ag_2", shortName: "२. अयोध्या व युगल ध्यान", title: "२. श्रीअयोध्या, कुञ्ज एवं युगल ध्यान",
+            id: "ag_2", shortName: "२. अयोध्या व कुञ्ज ध्यान", title: "२. श्रीअयोध्या ध्यान एवं कुञ्ज वर्णन (१९–४५)",
             items: [
-              { id: "ag_s19", label: "श्लोक १९–२१", text: "अयोध्यानगरञ्चैव एकविंशतियोजनम् ।\nललितकुण्डोद्भवं तत्र साकेतवनसन्निधौ ॥ १९ ॥\nसीतारामौ समासीनौ सख्यष्टकसुसेवितौ ।\nचामरैश्छत्रव्यजनैस्ताम्बूलैः पुष्पमाल्यकैः ॥ २१ ॥", artha: "इक्कीस योजन व्यापी श्रीअयोध्यानगरी में अष्टदल कमल की कर्णिका पर आठ सखियों द्वारा चामर, छत्र, व्यजन, ताम्बूल व पुष्पमालादि से सुसेवित श्रीसीतारामजी विराजमान हैं।" },
+              { id: "ag_s19", label: "श्लोक १९", text: "अयोध्यानगरञ्चैव एकविंशतियोजनम् ।\nललितकुण्डोद्भवं तत्र साकेतवनसन्निधौ ॥ १९ ॥", artha: "इक्कीस योजन व्यापी श्रीअयोध्यानगरी का ध्यान करे, जहाँ साकेतवन (अशोकवन) के समीप श्रीललितकुण्ड स्थित है।" },
+              { id: "ag_s21", label: "श्लोक २१", text: "सीतारामौ समासीनौ सख्यष्टकसुसेवितौ ।\nचामरैश्छत्रव्यजनैस्ताम्बूलैः पुष्पमाल्यकैः ॥ २१ ॥", artha: "अष्टदल कमल की कर्णिका पर आठ सखियों द्वारा चामर, छत्र, व्यजन, ताम्बूल व पुष्पमालादि से सुसेवित श्रीसीतारामजी विराजमान हैं।" }
+            ]
+          },
+          {
+            id: "ag_3", shortName: "३. ध्यान व स्नान-शृङ्गार", title: "३. श्रीजानकी ध्यान, स्नान एवं शृङ्गार (४६–७७)",
+            items: [
               { id: "ag_s64", label: "श्लोक ६४", text: "सौवर्णे भवने प्रशस्तशयने भ्राजिष्णुभूषान्वितौ\nसंजुष्टौ मिथिलावधूजनगणैः पूर्णेन्दुबिम्बाननौ ।\nअन्योन्यातुलसौकुमार्यविलसद्धेमाम्बुजेन्दीवरौ\nश्रीसीतारघुनन्दनौ नवरसप्रेमार्द्रताङ्गौ भजे ॥ ६४ ॥", artha: "श्रीकनकभवन के प्रशस्त शयन पर दिव्य आभूषणों से युक्त, मिथिला की वधूजनों से सेवित, स्वर्णकमल व नीलकमल सदृश सौकुमार्य वाले श्रीसीतारघुनन्दन को मैं भजता हूँ।" }
             ]
           },
           {
-            id: "ag_3", shortName: "३. भोग, जलक्रीड़ा व शयन", title: "३. राजभोग, जलक्रीड़ा, शयन एवं फलश्रुति",
+            id: "ag_4", shortName: "४. मृगया, भोग व राजसभा", title: "४. देवार्चन, मृगया, प्रातः भोग एवं राजसभा (७८–१०२)",
             items: [
-              { id: "ag_s101", label: "श्लोक १०१ व १०७", text: "रत्नसिंहासने स्थित्वा सीतया सह भोजनम् ।\nएवं विचार्य मतिमान्सुवासितजलैः पुनः ॥ १०१ ॥\nतदन्ते सरयूतीरे जलक्रीडाञ्च राघवः ।\nनौकामारोहणं कृत्वा चतुर्भ्रातृसखादिभिः ॥ १०७ ॥", artha: "रत्नसिंहासन पर श्रीसीताजी के साथ भोजन कर, तदनन्तर चारों भ्राताओं व सखाओं के साथ सजी हुई नौका पर आरूढ़ होकर श्रीसरयूजी में जलक्रीड़ा करते हैं।" },
-              { id: "ag_s139", label: "श्लोक १३९ व १६०", text: "यावकैरक्तपादां च सिञ्जन्मञ्जीरभूषणाम् ।\nशृङ्गारषोडशयुतां सीतां ध्यायेद्धृदम्बुजे ॥ १३९ ॥\nपादसंवाहनं तत्र कुर्यात्साधकसत्तमः ।\nअनुज्ञाप्य ततो धीमान्स्वयं स्वपिति दासवत् ॥ १६० ॥", artha: "महावर से रञ्जित चरणकमलों सहित षोडश शृङ्गारयुक्त श्रीसीताजी का ध्यान कर, रात्रि में चरण-संवाहन सेवा का चिन्तन करके साधक प्रभु की आज्ञा से अपने कुञ्ज में शयन करे।" },
-              { id: "ag_s170", label: "श्लोक १७०–१७१ (पञ्चसंस्कार)", text: "तापं पुण्ड्रं तथा नाम माला मन्त्रस्तथैव च ।\nअमी हि पञ्चसंस्काराः परमैकान्तिहेतवः ॥ १७० ॥\nधर्मार्थकाममोक्षाणां सर्वेषां मूर्ध्नि राजते ।\nप्रेमैकलभ्या सा भक्तिर्वैष्णवैः क्रियते सदा ॥ १७१ ॥", artha: "ताप, ऊर्ध्वपुण्ड्र, नाम, माला और मन्त्र—ये पञ्चसंस्कार परमैकान्ती अनन्य भक्ति के हेतु हैं। धर्म, अर्थ, काम और मोक्ष से ऊपर केवल प्रेम से प्राप्त होने वाली भक्ति को वैष्णव सदा करते हैं।" }
+              { id: "ag_s101", label: "श्लोक १०१", text: "रत्नसिंहासने स्थित्वा सीतया सह भोजनम् ।\nएवं विचार्य मतिमान्सुवासितजलैः पुनः ॥ १०१ ॥", artha: "रत्नसिंहासन पर श्रीसीताजी के साथ भोजन करते हैं—ऐसा मतिमान् साधक विचार कर सुवासित जल से आचमन करावे।" }
+            ]
+          },
+          {
+            id: "ag_5", shortName: "५. मध्याह्न व जलक्रीड़ा", title: "५. मध्याह्न सभा एवं सरयू जलक्रीड़ा (१०३–१२०)",
+            items: [
+              { id: "ag_s107", label: "श्लोक १०७", text: "तदन्ते सरयूतीरे जलक्रीडाञ्च राघवः ।\nनौकामारोहणं कृत्वा चतुर्भ्रातृसखादिभिः ॥ १०७ ॥", artha: "तदनन्तर चारों भ्राताओं व सखाओं के साथ सजी हुई नौका पर आरूढ़ होकर श्रीसरयूजी में जलक्रीड़ा करते हैं।" }
+            ]
+          },
+          {
+            id: "ag_6", shortName: "६. अपराह्न व प्रदोष", title: "६. अपराह्न शिक्षा, सायं एवं प्रदोष सेवा (१२१–१३५)",
+            items: [
+              { id: "ag_s128", label: "श्लोक १२८", text: "सखीभी रत्नदीपैश्च रचिता मङ्गलार्तिका ।\nपरितः पूर्णचन्द्राभैश्चामरैरुपवीजितः ॥ १२८ ॥", artha: "उस समय प्रिय सखियाँ रत्नदीपों से मङ्गल आरती करती हैं और सब ओर से पूर्णचन्द्र समान चामर डुलाए जाते हैं।" }
+            ]
+          },
+          {
+            id: "ag_7", shortName: "७. षोडश शृङ्गार, रास व शयन", title: "७. षोडश शृङ्गार, रास-विहार एवं शयन (१३६–१६०)",
+            items: [
+              { id: "ag_s139", label: "श्लोक १३९", text: "यावकैरक्तपादां च सिञ्जन्मञ्जीरभूषणाम् ।\nशृङ्गारषोडशयुतां सीतां ध्यायेद्धृदम्बुजे ॥ १३९ ॥", artha: "महावर से रञ्जित चरणकमलों व मधुर ध्वनि करते मञ्जीरों सहित षोडश शृङ्गारयुक्त श्रीसीताजी का हृदय-कमल में ध्यान करे।" },
+              { id: "ag_s160", label: "श्लोक १६०", text: "पादसंवाहनं तत्र कुर्यात्साधकसत्तमः ।\nअनुज्ञाप्य ततो धीमान्स्वयं स्वपिति दासवत् ॥ १६० ॥", artha: "श्रेष्ठ साधक चरण-संवाहन सेवा का चिन्तन कर प्रभु की आज्ञा से अपने कुञ्ज में दास के समान स्वयं शयन करे।" }
+            ]
+          },
+          {
+            id: "ag_8", shortName: "८. फलश्रुति व पञ्चसंस्कार", title: "८. फलश्रुति, पञ्चकाल एवं पञ्चसंस्कार (१६१–१७२)",
+            items: [
+              { id: "ag_s161", label: "श्लोक १६१", text: "एवं हि चिन्तयेद्यस्तु साधको रामकिङ्करः ।\nनित्यकैंकर्यतां प्राप्य तत्रैव निवसेद्ध्रुवम् ॥ १६१ ॥", artha: "जो रामकिङ्कर साधक इस प्रकार नित्य चिन्तन करता है, वह नित्य कैंकर्यता को प्राप्त होकर निश्चित रूप से दिव्य धाम में ही निवास करता है।" },
+              { id: "ag_s170", label: "श्लोक १७०", text: "तापं पुण्ड्रं तथा नाम माला मन्त्रस्तथैव च ।\nअमी हि पञ्चसंस्काराः परमैकान्तिहेतवः ॥ १७० ॥", artha: "ताप, ऊर्ध्वपुण्ड्र, नाम, माला और मन्त्र—ये ही पञ्चसंस्कार हैं, जो परमैकान्ती अनन्य भक्ति के हेतु हैं।" },
+              { id: "ag_s171", label: "श्लोक १७१", text: "धर्मार्थकाममोक्षाणां सर्वेषां मूर्ध्नि राजते ।\nप्रेमैकलभ्या सा भक्तिर्वैष्णवैः क्रियते सदा ॥ १७१ ॥", artha: "धर्म, अर्थ, काम और मोक्ष—सब फलों के ऊपर विराजमान, केवल प्रेम से प्राप्त होने वाली उस भक्ति को वैष्णव सदा करते हैं।" }
             ]
           }
         ]
@@ -1027,14 +640,13 @@
     ];
 
     // =========================================================================
-    // TAB 2: UTSAV PADAVALI (2 BOOKS PRESERVED FROM ORIGINAL)
+    // TAB 2: UTSAV PADAVALI (100% RESTORED: ALL 9 BADHAI + ALL 11 VIVAH SECTIONS)
     // =========================================================================
     const UTSAV_BOOKS = [
       {
-        id: "badhai",
-        num: "१",
+        id: "badhai", num: "१",
         title: "जन्मोत्सव बधाई पदावली",
-        subtitle: "आचार्य पीठ श्री लक्ष्मण किला, अयोध्या • ९ उप-श्रेणियाँ",
+        subtitle: "आचार्य पीठ श्री लक्ष्मण किला, अयोध्या • सभी ९ उप-श्रेणियाँ",
         hasTeeka: false,
         sections: [
           {
@@ -1044,59 +656,236 @@
               { id: "bd_r2", label: "पद २", raga: "राग आसावरी • तुलसीदास", text: "आजु सुदिन सुभ घरी सुहाई ।\nरूप सील गुन धाम राम नृप भवन प्रगट भये आई ।। १\nअति पुनीत मधुमास नखत ग्रह वार योग समुदाई ।\nहरषवन्त चर-अचर भूमिसुर, तनरुह पुलक जनाई ।। २\nजे रघुवीर चरन चिंतक, तिन्हकी गति प्रगट दिखाई ।\nअविरल अमल अनूप भगति दृढ़ 'तुलसिदास' तब पाई ।। १२" },
               { id: "bd_r3", label: "पद ३", raga: "राग जैतश्री • तुलसीदास", text: "सहेली सुन सोहिलो रे ।।\nसोहिलो, सोहिलो, सोहिलो, सोहिलो सब जग आज ।\nपूत सपूत कौसिला जायो, अचल भयो कुलराज ।। १\nसिव बिरंचि मुनि सिद्ध प्रसंसत, बड़े भूप के भाग ।\n'तुलसिदास' प्रभु सोहिलो गावत, उमगि-उमगि अनुराग ।। २५" },
               { id: "bd_r11", label: "पद ११", raga: "कृपानिवास", text: "दसरथ मन्दिर राम जनम सुनि, आये संकर जोगी ।\nमन तन योग साखि लाखन में, हैं आँखिन के रोगी ।। १\nतब नृप-रानी राम देखायो, सदा सुधर्म नियोगी ।\n'कृपानिवास' जगत से योगी, रामचरन रस भोगी ।। ७" },
-              { id: "bd_r25", label: "पद २५", raga: "अग्रअली", text: "रघुलाल पालने झूलें । लखि मातु मुदित मन हूलें ।।\nअरुण कमल कर चरण विलोचन आनन छवि सुख मूलें ।।\n'अग्रअली' सुनि मुनि-मन हरषत बरषत सुरतरु फूलैं ।।" }
+              { id: "bd_r25", label: "पद २५", raga: "अग्रअली", text: "रघुलाल पालने झूलें । लखि मातु मुदित मन हूलें ।।\nअरुण कमल कर चरण विलोचन आनन छवि सुख मूलें ।।\n'अग्रअली' सुनि मुनि-मन हरषत बरषत सुरतरु फूलैं ।।" },
+              { id: "bd_r68", label: "ध्रुपद ६८", raga: "राग भूपकल्याण • कान्हरदास", text: "बन्दनवार बाँधो री मलिनियाँ ।\nयहि घर में महारानी सुत जायो मेरो मन मगन भयो री ।।\n'कान्हरदास' अति आनन्द सुनिये सकल साधो री ।\nश्री अवध आनि प्रगट भये जगत जीवन राघो री ।।" }
             ]
           },
           {
             id: "bd_janaki", shortName: "२. श्री जानकी जन्म", title: "श्री जानकी जन्म बधाई पदावली",
             items: [
               { id: "bd_j1", label: "मंगल पद १", raga: "कृपानिवास", text: "मंगल गावो री हेली मन के भावने ।\nमिथिलापति केरी हेली शंकर दाहिने ।।\nसियराम मण्डप ललित भाँवरि समय सरस सोहावने ।\nयह आस 'कृपानिवास' उर की विपुल मंगल गावने ।।" },
+              { id: "bd_j2", label: "पद २", raga: "राग जैतश्री • अग्रअली", text: "अखिल लोक श्री उदय भई हैं, जनकराय पुर जाई ।\nनिरवोपम कन्या निमिकुल की सीता ऐसे नाई ।। १\nब्रह्म रुद्र अजहूँ पद आश्रित 'अग्रअली' बलि जाई ।। ३" },
               { id: "bd_j3", label: "पद ३", raga: "तुलसीदास", text: "आजु महा मंगल मिथिलापुर घर-घर बजत बधाई री ।\nकुँवरि किशोरी प्रगट भई हैं, सबहिन की सुखदाई री ।। १\nसुन्दर श्याम राम की प्यारी शोभा अधिक सुहाई री ।\n'तुलसिदास' बलिहारी छवि पर गावत भक्ति बधाई री ।। ४" },
-              { id: "bd_j4", label: "पद ४", raga: "नाभादास", text: "जा दिन सीता जनम भयो ।\nता दिन ते सबही लोगनि के मन को शूल गयो ।। १\nपरम उदार राम की प्यारी पदरज 'नाभौ' पावै ।। ४" },
+              { id: "bd_j4", label: "पद ४", raga: "नाभादास", text: "जा दिन सीता जनम भयो ।\nता दिन ते सबही लोगनि के मन को शूल गयो ।। १\nसुन्दर शील सुहाग भाग की महिमा कहत न आवै ।\nपरम उदार राम की प्यारी पदरज 'नाभौ' पावै ।। ४" },
+              { id: "bd_j14", label: "पद १४", raga: "रसिकअली", text: "बजत बधाई आज जनकपुर, मंगल मुद अधिकाई ।\nजाई सुता सुनैना रानी, सकल लोक सुखदाई ।। १\n'रसिकअली' जौ तुला तौलिये, कोटिन रति हरुवाई ।। १४" },
               { id: "bd_j26", label: "पद २६", raga: "अग्रअली", text: "सुनैना रानी बजत बधाई तेरे द्वार री ।\nप्रगटी सुता सुलच्छनि सुन्दरि, मिथिला अवध सिंगार री ।।\n'अग्रअली' की स्वामिनि प्रगटी, रसिकन हिय अनुराग री ।।" }
             ]
           },
           {
-            id: "bd_sakhis", shortName: "३. सखी, सरयू व हनुमान बधाई", title: "श्री चन्द्रकला, चारुशीला, सरयू, हनुमान एवं आचार्य बधाई",
+            id: "bd_chandra", shortName: "३. श्री चन्द्रकला जी", title: "श्री चन्द्रकला जी की बधाई",
             items: [
-              { id: "bd_c1", label: "श्री चन्द्रकला जी बधाई", raga: "जानकीवर", text: "जै जै श्रीचन्द्रकला सिय-प्यारी ।\nमाधव मास शुक्ल शम्भू तिथि मध्य दिवस प्रगटी मनहारी ।। १" },
-              { id: "bd_cs1", label: "श्री चारुशीला जी बधाई", raga: "बालअली", text: "बधइयाँ गुइयाँ हिलमिल गावो राज ।\nचन्द्रकान्तिजू की कोख सिरानी, सुता सुजनमी आज ।। १" },
+              { id: "bd_c1", label: "पद १", raga: "जानकीवर", text: "जै जै श्रीचन्द्रकला सिय-प्यारी ।\nमाधव मास शुक्ल शम्भू तिथि मध्य दिवस प्रगटी मनहारी ।। १\nश्री 'जानकिवर' ते लहहिं निरंतर, कृपा करहिं रघुबर सुखकारी ।। ४" },
+              { id: "bd_c2", label: "पद २", raga: "युगलप्रिया", text: "मिथिलापुर बजत बधाई ।\nश्री चन्द्रभानु घर बर नौबत झर, रंग भरी सुरनाई ।। १\nश्री 'युगलप्रिया' पालनो रतनमय मातु मुदित पौढ़ाई ।। ४" },
+              { id: "bd_c7", label: "पद ७", raga: "प्रेम मोद", text: "चन्द्रकला जू के नवल कुञ्ज में बाजत आज बधाई ।\nमाधव मास शुक्ल तिथि संभू सकल सखी तहँ आई ।। १" },
+              { id: "bd_c31", label: "पद ३१", raga: "युगलप्रिया", text: "अब मोहिं चन्द्रकला जू की आसा ।\nश्री जनकलली जू की मुख्य सहेली बिहरत सकल बिलासा ।।" }
+            ]
+          },
+          {
+            id: "bd_charu", shortName: "४. श्री चारुशीला जी", title: "श्री चारुशीला जी की बधाई",
+            items: [
+              { id: "bd_cs1", label: "पद १", raga: "बालअली", text: "बधइयाँ गुइयाँ हिलमिल गावो राज ।\nचन्द्रकान्तिजू की कोख सिरानी, सुता सुजनमी आज ।। १" },
+              { id: "bd_cs3", label: "पद ३", raga: "रसिकअली", text: "माधव मास पूर्ण तिथि के दिन मंगल मुद सरसाई ।\nजनकनन्दिनी की प्रिय सहचरि चारुशिला श्रुति गाई ।। १" },
+              { id: "bd_cs8", label: "पद ८", raga: "बधाई पद", text: "करु मन चारुशिला पद आस ।।\nपाद-पद्म की आस करत ही, छूटत जम की त्रास ।। १" },
+              { id: "bd_cs9", label: "पद ९", raga: "अलीविहारिणि", text: "करु मन चारुशिला पद ध्यान ।।\nअति मनहरन सरन सुखदायक, जावक युत छवि खान ।। १" }
+            ]
+          },
+          {
+            id: "bd_saryu", shortName: "५. श्री सरयू जी", title: "श्री सरयू जी की बधाई",
+            items: [
+              { id: "bd_s1", label: "पद १", raga: "युगलविहारिनी", text: "आजु शुभ जन्म श्री मानसर नन्दिनी ।\nतांडव नृत्य जब कियो शंकर परम प्रेम दृग, राम सु प्रवाह सुख कन्दिनी ।। १" },
+              { id: "bd_s2", label: "पद २", raga: "बधाई पद", text: "बधाई सुर बधू गाई । सरयू सरि जन्म सुखदाई ।।\nप्रगट भई राम दृग माई । सुमन बहु देव झरि लाई ।।" },
               { id: "bd_s7", label: "श्री सरयू स्तव", raga: "मधुरी", text: "जय जय वाशिष्ठी, हरिहर इष्टी, त्रिभुवन सृष्टी वैतरनी ।\nरसिकन सन्तुष्टी, हृष्टी पुष्टी, हरित अनिष्टी मुद भरनी ।।" },
-              { id: "bd_h2", label: "श्री हनुमान जी बधाई", raga: "तुलसीदास", text: "मंगल मूरति मारुत नन्दन । सकल अमंगल मूल निकंदन ।\nपवन तनय संतन हितकारी । हृदय विराजत अवध बिहारी ।।" },
-              { id: "bd_rm4", label: "स्वामी श्रीरामानन्द जी बधाई", raga: "सद्गुरु बधाई", text: "आजु बधाई श्री सतगुरु की गावो संत सु आई ।\nप्रगट भये साकेत धाम ते जगतारण सुखदाई ।।" }
+              { id: "bd_s11", label: "पद ११", raga: "मधुरी", text: "बधैया बाजै मुदमय आजै ।\nज्येष्ठ शुक्ल तिथि पूरनमासी, योग लगन भल भ्राजै ।।" }
+            ]
+          },
+          {
+            id: "bd_hanuman", shortName: "६. श्री हनुमान जी", title: "श्री हनुमान जी की बधाई",
+            items: [
+              { id: "bd_h1", label: "पद १", raga: "हित", text: "सब मिलि आवो री सजनी मंगल गाइये ।\nरानी अंजनी के भयो सुत बेगि बधावो जाइये ।।" },
+              { id: "bd_h2", label: "पद २", raga: "तुलसीदास", text: "मंगल मूरति मारुत नन्दन । सकल अमंगल मूल निकदन ।\nपवन तनय संतन हितकारी । हृदय विराजत अवध बिहारी ।।" },
+              { id: "bd_h5", label: "पद ५", raga: "बधाई पद", text: "ललन को अञ्जना दुलरातीं ।।\nभरि-भरि गोद मोद मुख चूमति, कलित केलि शिशु गातीं ।।" },
+              { id: "bd_h34", label: "पद ३४ (आरती)", raga: "कृपानिवास", text: "आरति हनुमत पवन कुँवर की । रसिक अनन्य रामव्रत धर की ।।\nसियपति भक्ति सदन सुख सागर । जुगल उपासक रस गुन नागर ।।" },
+              { id: "bd_h35", label: "पद ३५", raga: "कृपानिवास", text: "पालने झूलै रंग सों, अंजनी जी को छौना ।\nकनक जटित मनि पालना री मुक्ता फूँदना सोना ।।" }
+            ]
+          },
+          {
+            id: "bd_ramanand", shortName: "७. स्वामी श्रीरामानन्द जी", title: "स्वामी श्रीरामानन्द जी की बधाई",
+            items: [
+              { id: "bd_rm1", label: "पद १", raga: "रसरंग मणी", text: "आज परम मंगल द्विजवर घर हरि नर को अवतार लये ।\nमाघ मास सुचि पाख असित तिथि सातैं चित्रा नखत भये ।।" },
+              { id: "bd_rm2", label: "पद २", raga: "बधाई पद", text: "मंगल मास माघ सुखदाई ।\nमंगल पाख असित सातैं तिथि मंगलवार योग समुदाई ।।" },
+              { id: "bd_rm4", label: "पद ४", raga: "सद्गुरु बधाई", text: "आजु बधाई श्री सतगुरु की गावो संत सु आई ।\nप्रगट भये साकेत धाम ते जगतारण सुखदाई ।।" },
+              { id: "bd_rm60", label: "पद ६०", raga: "प्रेम मोद", text: "बन्दौं चरण कमल गुरुवर के रसमय सुपंद सोहायो ।\nभव-सरिता कहँ नाव सबन्हि को मनरुज हर रज पायो ।।" }
+            ]
+          },
+          {
+            id: "bd_yugal", shortName: "८. श्री युगलाष्टक व बधाई", title: "श्री युगलाष्टक एवं श्री युगलानन्यशरण जी की बधाई",
+            items: [
+              { id: "bd_y0", label: "श्री युगलाष्टक", raga: "संस्कृत श्लोक", text: "साधूनां प्रथमो विभाति युगलानन्यो वरो नेतरः ।\nदातॄणां प्रथमो विभाति युगलानन्यो वरो नेतरः ।।" },
+              { id: "bd_y2", label: "द्वितीय अष्टक", raga: "हरिगीतिका छन्द", text: "अति सुखद रूप अनूप मुनिवर भूपवत राजत सदा ।\nरतिनाथ जित नित मद रहित सु सकल हितकारक सदा ।।" },
+              { id: "bd_y3", label: "जन्मोत्सव बधाई", raga: "कान्ति", text: "आज महा मंगल रसिकन घर आनन्द उर उमगायो ।।\nबरषगाँठ रसिकाचारज की उत्सव साज सजायो ।।" },
+              { id: "bd_y9", label: "पद ९", raga: "कान्ति", text: "जयति-जयति हेमलते रसिक रंजनी ।\nरसिकाचारज अनूप, संतत थिक निज स्वरूप, ज्ञानवर विराग मधुर, भक्ति कंदनी ।।" }
+            ]
+          },
+          {
+            id: "bd_pari", shortName: "९. परिशिष्ट", title: "परिशिष्ट — चयनित बधाई पद",
+            items: [
+              { id: "bd_p1", label: "परिशिष्ट पद १", raga: "अग्रअली", text: "आजु पुर प्रगटे हैं रघुराज ।\nआनन्द भयो अखिल भुवननि में निर्तत देव समाज ।।" },
+              { id: "bd_p4", label: "परिशिष्ट पद ४", raga: "सूर", text: "आजु दशरथ के आँगन भीर ।\nये भू-भार उतारन कारन प्रगटे श्याम शरीर ।।" },
+              { id: "bd_p30", label: "परिशिष्ट पद ३०", raga: "अग्रअली", text: "रघुपति बालकेलि अति भावत ।\nपग घुँघरू रुनकार श्रवण सुनि चकित घुटुरुवनि धावत ।।" },
+              { id: "bd_p31", label: "परिशिष्ट पद ३१", raga: "तुलसी", text: "रघुवर बाल छबि कहौं बरनि ।\nसकल सुख की सींव कोटि मनोज सोभा हरनि ।।" }
             ]
           }
         ]
       },
       {
-        id: "vivah",
-        num: "२",
+        id: "vivah", num: "२",
         title: "श्री मैथिली विवाह पदावली",
-        subtitle: "स्वामी श्रीसीतारामशरण जी महाराज (लक्ष्मण किला) • विवाह प्रसंग",
+        subtitle: "स्वामी श्रीसीतारामशरण जी महाराज (लक्ष्मण किला) • सभी ११ उप-श्रेणियाँ",
         hasTeeka: false,
         sections: [
           {
-            id: "vv_1", shortName: "१. वन्दना, मटकोर व बारात", title: "आचार्य वन्दना, मटकोर एवं बारात परिछन",
+            id: "vv_1", shortName: "१. वन्दना व मिथिला महिमा", title: "आचार्य वन्दना, श्रीमिथिला महिमा एवं मण्डप रचना",
             items: [
-              { id: "vv_1_0", label: "आचार्य-वन्दना", raga: "दोहा", text: "बन्दौं गुरु परमेस जिनकी महिमा को कहै । थके गनेस महेस सारद सेष रमेस युत ॥\nजय जय जय श्रीजानकी जय जय अवध किसोर । जय जय दूलह वेष जू जय रसिकन सिरमौर ॥" },
-              { id: "vv_3_10", label: "मटकोर पद", raga: "श्रीनिधि", text: "आनन्द आज जनकपुर आनन्द आनन्द हे ।\nमाई हे सियाजू के आज मटकोर चहुँ दिशि आनन्द हे ॥" },
-              { id: "vv_4_25", label: "बारात आगमन", raga: "बारात पद", text: "अवध नगरिया से चलली बरितिया हे सुहावन लागे, जनक नगरिया भैले सोर हे ॥\nपरिछन चललीं सब सखिया सहेलिया हे सुहावन लागे, पहिरेली लहरा पटोर हे ॥" }
+              { id: "vv_1_0", label: "आचार्य-वन्दना", raga: "दोहा", text: "बन्दौं गुरु परमेस जिनकी महिमा को कहै ।\nथके गनेस महेस सारद सेष रमेस युत ॥\nजिनके पद नख प्रभा से हृदय सुहोत प्रकास ।\nनसत तिमिर सूझत हिये सिय पिय रहस विलास ॥\nजय जय जय श्रीजानकी जय जय अवध किसोर ।\nजय जय दूलह वेष जू जय रसिकन सिरमौर ॥" },
+              { id: "vv_1_1", label: "पद १", raga: "युगलप्रिया", text: "नमो श्रीअग्रस्वामि पद कंजु ।\nप्रिय बानी रसिकन मनमोदक बोधक बिपुल रासरस मंजु ॥\nप्रीति रीति परतीति लली पद 'युगलप्रिया' हिय तमसि विधुंज ॥" },
+              { id: "vv_1_2", label: "पद २ (श्रीमिथिला महिमा)", raga: "महिमा पद", text: "परम प्रिय पावन तिरहुत देस ॥\nजहँ जनमी विदेहतनया श्रीसीता मंजुल बेस ।\nजासों पावन भये रघुनन्दन रघुकुल कमल दिनेस ॥\nयाज्ञवल्क्य गौतम कणादमुनि कौशिक कपिल द्विजेस ।\nमंजुल चंचरीक विद्यापति गुंजत काव्य हमेस ॥" },
+              { id: "vv_1_m", label: "विवाह मण्डप रचना", raga: "चौपाई-दोहा", text: "पठए बोलि गुनी तिन्ह नाना । जे वितान विधि कुसल सुजाना ॥\nविधिहि बंदि तिन्ह कीन्ह अरंभा । विरचे कनक कदलि के खंभा ॥\nदोहा — हरित मनिन्ह के पत्र फल पदुमराग के फूल ।\nरचना देखि बिचित्र अति मन विरंचि कर मूल ॥" },
+              { id: "vv_1_3", label: "पद ३ (मंगल देवाराधन)", raga: "मोद", text: "मंगल करन गणेश देव प्रथम मनाइये ।\nदेव श्रीरामलाल दुलहा सिया दुलहिन योग सुयोग बनाइये ॥\nशंकर पद परम शुभंकर शिरनाइये ।\nदेव सिय रघुबर के संयोग सुयोग दिखाइये ॥" }
             ]
           },
           {
-            id: "vv_2", shortName: "२. कन्यादान, भाँवरी व झाँकी", title: "अठौङ्गर, कन्यादान, भाँवरी एवं मण्डप झाँकी",
+            id: "vv_2", shortName: "२. नहछू, तिलक व धनवट्टी", title: "श्रीरामलला नहछू, हरदी-तिलक एवं धनवट्टी",
             items: [
-              { id: "vv_5_67", label: "कन्यादान पद", raga: "कन्यादान", text: "धनि-धनि सुनयनाजी के अंगनमां दुलहिन दुलहनमां ॥\nमिथिला के मानसरोवर मण्डप अति पावन सुन्दर, ताहि बिच हंसिनि हंसनमां ॥" },
-              { id: "vv_5_70", label: "भाँवरी पद", raga: "मोद", text: "चारों दुलहा देहिं भामरिया ए, संग सोहति दुलही नागरिया ए ॥\nश्याम गौर गौर श्यामा चारों जोड़ा जोड़िया, हरे हरे होत चहुँओरिया ए ॥" },
-              { id: "vv_6_82", label: "मण्डप झाँकी", raga: "तुलसीदास", text: "दूलह राम सीय दुलही री ।\nघनदामिनि वर वरन हरन मन सुंदरता नखशिख निबही री ॥\nजीवन जनम लाहु लोचन फल है इतनोइ लह्यौ आजु सही री ॥" }
+              { id: "vv_2_4", label: "पद ४ (श्रीरामलला नहछू)", raga: "सोहर छन्द • तुलसीदास", text: "आदि सारदा गनपति गौरी मनाइय हो ।\nरामलला कर नहछू गाई सुनाइय हो ॥\nकोटिन्ह बाजन बाजहिं दसरथ के गृह हो ।\nदेवलोक सब देखहिं आनंद अति हिय हो ॥\nकटि कै छीन बरिनियाँ छाता पानिहि हो ।\nचन्द्रवदनि मृगलोचनि सब रसखानिहि हो ॥\nजे यह नहछू गावैं गाइ सुनावइ हो ।\nऋद्धि सिद्धि कल्यान मुक्ति नर पावइ हो ॥" },
+              { id: "vv_2_5", label: "पद ५ (हरदी-बुकावन)", raga: "मोद", text: "मंगल आजु सुहावन अति मन भावन हे ।\nजुगल संजोग बढ़ावन हरदी बुकावन हे ॥\nमिथिला सुख सरसावन रस बरसावन हे ।\nदम्पति पद दरसावन हरदी बुकावन हे ॥" },
+              { id: "vv_2_6", label: "पद ६ (तिलक चढ़ावन)", raga: "मोद", text: "आजु परम परमानन्द सजनी सोभा बरनि न जाय गे माई ।\nचारों कुमरजी के तिलक चढ़ावन विप्र मंडली आय गे माई ॥\nत्रिभुवन तिलकहिं तिलक देत लखि सुर नभ जय जय छाय गे माई ॥" },
+              { id: "vv_2_8", label: "पद ८ (धनवट्टी)", raga: "मोदलता", text: "मिथिला आजु सुमंगल सजनी घर घर आनन्द छाज ।\nअवध नृपति के ब्राह्मण अयलनि लगन बांटन केर काज ॥\nहरदि धान दूबि फेंटि सुबटलनि गह गहे बाजन बाज ।\nमोदलता मन मुदित समाति न आनन्द उर महँ आज ॥" }
             ]
           },
           {
-            id: "vv_3", shortName: "३. कोहबर, जेवनार व विदाई", title: "कोहबर, मधुर गारी, विदाई एवं मिथिला मंगल",
+            id: "vv_3", shortName: "३. मटकोर व उबटन", title: "मटकोर, कमला पूजन, हल्दी-उबटन एवं चुमावन",
             items: [
-              { id: "vv_7_110", label: "कोहबर पद", raga: "जन हरिनाथ", text: "कंचन महल मणिन केर दियरा कंचन लागल केवार रे, बनेबाँस केर कोहवर ।\nतापर सोवत रघुवर दुलहा सीता दुलहिनी संग वाम रे ॥" },
-              { id: "vv_8_122", label: "जेवनार गारी", raga: "कृपानिवास", text: "तुम सकुचत कस चितचोर दुलहा रामजी लला ॥\nगारी ससुर पुर सुनि रघुनन्दन हँसत सुलखि मुख मोर ।\nकृपानिवास हरषि सखि गावैं जुरि-जुरि सियाजू की ओर ॥" },
-              { id: "vv_11_p3", label: "मिथिला मंगल", raga: "पद ३१३", text: "आजु मिथिला नगरिया निहाल सखिया । चारों दुलहा में बड़का कमाल सखिया ॥\nमाथे मणि मौरिया कुण्डल सोहे कानवाँ । कारे कारे कजरारे जुलुमी नयनवाँ ॥\nजिनका लागि जोगी मुनि जोग जप कइले । से ही हमरा मिथिला में पाहुन बनि के अइले ॥" }
+              { id: "vv_3_10", label: "पद १० (मटकोर)", raga: "श्रीनिधि", text: "आनन्द आज जनकपुर आनन्द आनन्द हे ।\nमाई हे सियाजू के आज मटकोर चहुँ दिशि आनन्द हे ॥\nउमा रमा ब्रह्माणि सबै मिलि आनन्द हे ।\nमाई हे गावति मंगल गीत सुनत मन आनन्द हे ॥" },
+              { id: "vv_3_11", label: "पद ११", raga: "सनेहलता", text: "आँचर से झाँपि-झाँपि लेल तियगन हे ।\nचललीं सलोनी सिया कमला पूजन हे ॥\nगावथि सुमंगल गीत बाजत बाजन हे ।\nमुदित सनेहलता धिया मने मन हे ॥" },
+              { id: "vv_3_14", label: "पद १४", raga: "स्नेहलता", text: "आई कमला पूजन जाथि सिया ॥\nउमा, रमा, कमला, ब्रह्मानी जिनका सँ सभ प्रगटीया ।\nसे सीता कमला सँ माँगथि श्याम सुन्दर वर पीया ॥" },
+              { id: "vv_3_16", label: "पद १६", raga: "लोकगीत", text: "कहाँ के पीअर मटिया कहाँ के कोदारि हे ।\nकहाँ के सात सोहागिनि माँटी कोरे जाइ हे ॥\nकमला के पीअर मटिया सोने के कोदारि हे ।\nमिथिला के सात सोहागिनि माँटी कोरे जाइ हे ॥\nमाँटी के कोरौनी बाबा किये देव दान हे ॥" },
+              { id: "vv_3_22", label: "पद २२ (उबटावन)", raga: "मोद", text: "आनन्द आजु महा मिथिलापुर शोभा बरनि न जाइ ए माई ।\nचारो दुलहिनके अंग उबटावन हिलि-मिलि स्वासिनि आई ॥\nकंचन थार फुलेल ओ उबटन सुगंध दसोदिसि छाई ॥" },
+              { id: "vv_3_23", label: "पद २३ (चुमावन)", raga: "मोद", text: "सिय साँवली को सखियाँ चुमावति हैं, मन्द मन्द मुसुकावति हैं ॥\nदूबि धान धै धै सुभ अंगनि तिरछी नजरिया घुमावति हैं ।\n'मोद' के हियरा हलकत सजनी, जब तू हुमकि दद्यावति हैं ॥" }
+            ]
+          },
+          {
+            id: "vv_4", shortName: "४. बारात व परिछन", title: "बारात आगमन, मंगल गान एवं परिछन",
+            items: [
+              { id: "vv_4_0", label: "बारात आगमन", raga: "चौपाई-दोहा", text: "केकि कंठ दुति स्यामल अंगा । तड़ित बिनिंदक बसन सुरंगा ॥\nव्याह विभूषन विविध बनाए । मंगल सब सब भाँति सुहाए ॥\nदोहा — प्रभु मनसहि लयलीन मन चलत बाजि छबि पाव ।\nभूषित उड़गन तड़ित घन जनु वर बरहि नचाव ॥" },
+              { id: "vv_4_25", label: "पद २५", raga: "बारात पद", text: "अवध नगरिया से चलली बरितिया हे सुहावन लागे, जनक नगरिया भैले सोर हे ॥\nसब देवतन मिलि चल्ले बरिअतिया हे सुहावन लागे, बजवा बजेला घनघोर हे ॥\nपरिछन चललीं सब सखिया सहेलिया हे सुहावन लागे, पहिरेली लहरा पटोर हे ॥" },
+              { id: "vv_4_26", label: "पद २६", raga: "मोद", text: "देखो-देखो री सब चारों सुन्दर बर, राजा दशरथजी के लाल माई हे ।\nचारों कुमरि जोग आनि मिलौलनि, श्रीगौरी शंकर कृपाल ॥" },
+              { id: "vv_4_27", label: "पद २७", raga: "मोद", text: "रघुनन्दन आवहिं विलोकु सखियो, नजर वाली अपनी नजर सम्हार रखियो ।\nमाथे मनि मौरवा बिलोकु सखियो, केशर की खौरवा बिलोकु सखियो ॥" },
+              { id: "vv_4_29", label: "पद २९", raga: "मोद", text: "दुलहा आये दुअरिया ए देखो देखो गोरिया ।\nघोड़वा चढ़ल दुलहा आये दुअरिया, बाजा बजे घनघोरिया ॥\nपरिछन करें साजि सिया महतरिया, प्रेम मगन फिरि फिरिया ॥" },
+              { id: "vv_4_31", label: "पद ३१ (मंगल गान)", raga: "मोद", text: "मंगल आजु जनकपुर मंगल मंगल हे ।\nमंगल तनेऊ वितान गान धुनि मंगल हे ॥\nमंगल दुलहिनि चारु दुलह चारों मंगल हे ।\nमंगल व्याह उछाह मोद प्यारी मंगल हे ॥" },
+              { id: "vv_4_37", label: "पद ३७", raga: "मोद", text: "घोड़वा छमकावत आबै साँवला पहुनमां, देखु सहेलिया मोरि हे, मौरिया की अजब बहार ॥\nऊँचे रे लिलरवा पर लटकें लट घुंघुररवा, जुलुमी नयनमां कजरार ॥" },
+              { id: "vv_4_44", label: "पद ४४ (अन्दर प्रवेश)", raga: "स्नेहलता", text: "चलु धीरे-धीरे लालन लली के अँगना ॥\nकंचन के गच पर मरकत कियारी, गमला सजल सोभे हीरापना ।\nरहथि बसंत सदा मिथिला में, तीसों दिवस बारहो महीना ॥" },
+              { id: "vv_4_49", label: "पद ४९ (अन्दर परिछन)", raga: "मोद", text: "रानी ए रामजी अएलनि पहुनमां किछु आदरो करियौन ना ।\nसादर सविधि सँवारि के प्रेमासन धरिऔन ना ॥\nजानि पुत्र निज प्रेम से परिछन करि लीऔन ना ।\nपुलकित मोद विनोद सँ आशिष दय दीऔन ना ॥" }
+            ]
+          },
+          {
+            id: "vv_5", shortName: "५. अठौङ्गर, कन्यादान व भाँवरी", title: "कन्या निरीक्षण, अठौङ्गर, शाखोच्चार, कन्यादान एवं भाँवरी",
+            items: [
+              { id: "vv_5_55", label: "पद ५५ (कन्या निरीक्षण)", raga: "रामा", text: "एही वर भैंसुरा के कइसे देऊँ गारी हे ।\nभूषण बसन लायो बहुत सँवारी हे ॥\nचन्द्रहार है कल करत उजियारी हे ।\nकनक सिन्होरा जामें लाल सेन्दुर धारी हे ॥" },
+              { id: "vv_5_57", label: "पद ५७ (मण्डप पर दुलहिन)", raga: "सनेहलता", text: "सिय मुखचन्द छबि छाई चहुँओर हे ।\nप्रेम सिन्धु अंगना में उठत हिलोर हे ॥\nजदपि मदन सन अवध किशोर हे ।\nतदपि किशोरी मुख निरखि चकोर हे ॥" },
+              { id: "vv_5_59", label: "पद ५९ (अठौङ्गर)", raga: "मोद", text: "चितचोरवा आजु बन्हौलनि ए, सब शान गुमान गमौलनि ए ॥\nसोने के ऊखरवा मणिन के मुसरवा, आठे चोटे चउरवा बनौलनि ए ।\nचोरवा के भाग्य पर मोद बलिहरवा, शुभ अठौङ्गरवा गौलनि ए ॥" },
+              { id: "vv_5_60", label: "पद ६०", raga: "अठौङ्गर पद", text: "मिथिला के नतवा से बढ़ि गेलै शान रे ।\nहमरा नै चाहिय पाहुन जोग जप ध्यान रे ॥\nविश्वम्भर छथि विदित जहान रे ।\nलाड़िली के अंगना में कूटै छथि धान रे ॥" },
+              { id: "vv_5_62", label: "पद ६२ (दुलहिन नहछू)", raga: "मोद", text: "नहछू करत लखि नाउनी नवेली सुरतिय तरसै लगलनि, निरखि नाउनी के सुभाग ॥\nसिय पद कंज चूमि आनंद में झूमि हिय अति हरषै लगलनि, उमगि उमगि अनुराग ॥" },
+              { id: "vv_5_64", label: "पद ६४ (दुलहा नहछू)", raga: "मोद", text: "हे यो पाहुन कृपा कएक चरण पंकज कनेक दीय ।\nललित नख छीलि दुर्लभ लाभ शुभ लोचन के हम लीय ॥" },
+              { id: "vv_5_sh", label: "शाखोच्चार (वर व कन्या पक्ष)", raga: "हिन्दी वंश-वर्णन", text: "प्रथम विष्णु के नाभि कंज प्रगटेउ चतुरानन । तिन ते भये मरीचि ताहि सुत कश्यप तप धन ॥\nश्रीअज के भये महाभाग दशरथ कुल कुण्डल । श्रीराम, भरत, लषन, शत्रुघ्नलाल, सुख के देवैया चारों नवल जन प्रान हैं ॥\n—\nनिमि सुत श्रीमिथिराज ताहि सुत प्रथम जनक जू । स्वर्णरोम सुत ह्रस्वरोम के भये शिरध्वज ॥\nजानकी माण्डवी उर्मिला श्रुतिकीरतिजू, चारों दुलहिन आज अतिहिं सुहात हैं ॥" },
+              { id: "vv_5_67", label: "पद ६७ (कन्यादान)", raga: "कन्यादान पद", text: "धनि-धनि सुनयनाजी के अंगनमां दुलहिन दुलहनमां ॥\nमिथिला के मानसरोवर मण्डप अति पावन सुन्दर, ताहि बिच हंसिनि हंसनमां ॥" },
+              { id: "vv_5_68", label: "पद ६८", raga: "कन्यादान पद", text: "जँघिया चढ़ाय बाबा वैसला मण्डप पर बाचा करू न धीया दान हे ।\nवर करकंज तर लली कर ऊपर ताही में सोहत फूल पान हे ॥" },
+              { id: "vv_5_69", label: "पद ६९ (गठबन्धन)", raga: "सनेहलता", text: "त्रिभुवनपति रामचन्द्र वर सखि मन रंजन हे ।\nललना हे दुलहिन सिया सुकुमारि पड़ल गठबन्धन हे ॥" },
+              { id: "vv_5_70", label: "पद ७० (भाँवरी)", raga: "मोद", text: "चारों दुलहा देहिं भामरिया ए, संग सोहति दुलही नागरिया ए ॥\nश्याम गौर गौर श्यामा चारों जोड़ा जोड़िया, हरे हरे होत चहुँओरिया ए ॥" },
+              { id: "vv_5_71", label: "पद ७१", raga: "करील", text: "ई छैला अवध के अन्हरिया, हमार सिया पूनम अँजोर ॥\nसिय छवि छाँह छुअत बसनन्हि छनि, हरिवर होत सँवरिया ॥\nभाँवर देत जोरि अनुपम छवि, लखि करील बलिहरिया ॥" }
+            ]
+          },
+          {
+            id: "vv_6", shortName: "६. सिन्दूरदान, झाँकी व आरती", title: "सिन्दूरदान, चुमावन, मण्डप झाँकी एवं आरती",
+            items: [
+              { id: "vv_6_72", label: "पद ७२ (सिन्दूरदान)", raga: "कदमलता", text: "कौने नगर के सिन्दुरिया सिन्दुर बेचे आयल हे ।\nअवध नगर के सिन्दुरिया सिन्दुर बेचे आयल हे ।\nमिथिला नगर के कुमारी धीया सिन्दुर बेसाहल हे ॥" },
+              { id: "vv_6_73", label: "पद ७३", raga: "दामोदर", text: "प्रिय पाहुन सिन्दुर दान करू ।\nई अवसर नहिं लाज करक थिक एखन न किछु हठ मान करू ॥\nलिय सिन्दुर कर कमल मुदित चित हमर कथा किछु कान धरू ॥" },
+              { id: "vv_6_74", label: "पद ७४ (चुमावन)", raga: "चुमावन पद", text: "चुमावत हो ललना धीरे-धीरे ॥\nकंचन थार सम्हार सुआरति घुमावत हो ललना धीरे-धीरे ।\nमंगल गाइ सुनयनाजी आई चुमावत हो ललना धीरे-धीरे ॥" },
+              { id: "vv_6_75", label: "पद ७५ (मण्डप झाँकी)", raga: "तुलसीदास", text: "सोभित सीताराम कनक मण्डप तरे ।\nसिर सोने को मौर मंजु मुक्ता गरे ॥\nराम भये घनश्याम सिया भइ दामिनी ।\nतुलसी सीताराम सदा उर आनिये ॥" },
+              { id: "vv_6_81", label: "पद ८१", raga: "तुलसीदास", text: "राजति राम जानकी जोरी ।\nस्याम सरोज जलद सुन्दर वर दुलहिनि तड़ित वरन तनु गोरी ॥" },
+              { id: "vv_6_82", label: "पद ८२", raga: "तुलसीदास", text: "दूलह राम सीय दुलही री ।\nघनदामिनि वर वरन हरन मन सुंदरता नखशिख निबही री ॥\nजीवन जनम लाहु लोचन फल है इतनोइ लह्यौ आजु सही री ॥" },
+              { id: "vv_6_85", label: "पद ८५", raga: "बधाई झाँकी", text: "रामचन्द्र दुलहा सुहावन लागे अति मनभावन लागे हे ।\nमाथे मणि मौरिया सुहावन लागे अति मनभावन लागे हे ॥" },
+              { id: "vv_6_94", label: "पद ९४ (आरती)", raga: "मोदअली", text: "रंगीली आरती करू नीकी । नवल वर नौशय दुलहिनिजी की ॥\nमोदअली की सरबस ही की झाँकी सिया सियपी की ॥" },
+              { id: "vv_6_95", label: "पद ९५", raga: "देव", text: "आरती करिये सियवर की, नख शिख छविधर की ॥\nसिंहासन पर चौर दुरतु हैं, झाँझ बजत जय जय उचरतु हैं ॥" },
+              { id: "vv_6_96", label: "पद ९६", raga: "रामेश्वर", text: "सब मिलि आरती हे उतारु, माई हे राम सिया सुन्दर जोड़ी ।\nशोभे माथे मुकुट अरु चन्द्रिका, जगमग ज्योति है उजियार ॥" }
+            ]
+          },
+          {
+            id: "vv_7", shortName: "७. कोहबर व हास्य-विनोद", title: "द्वार छेकाई, कुलदेवता, जुआ, बाती मिलावन एवं कोहबर",
+            items: [
+              { id: "vv_7_97", label: "पद ९७ (द्वार छेकाई)", raga: "मोद", text: "द्वार की छेकाई नेग लूँगी मन भाई हाँ तब जाने दूँगी, कोहवर सदन सुहाई ॥\nमोद नहीं तो लीजै सिया शरणाई हाँ तब जाने दूँगी ॥" },
+              { id: "vv_7_99", label: "पद ९९ (कुलदेवता)", raga: "मोद", text: "यह आपकी कुलदेवता इन्हें सादर सीस नवैये ।\nकरजोरि सुविनय सुनइये, करुणा पर बलि-बलि जइये ॥" },
+              { id: "vv_7_101", label: "पद १०१ (जुआ)", raga: "मोद", text: "जुआ खेलो कुमर वर चार, बाजी लगाई के ।\nखेलत मोद अजित बर हारे सखियन दीनी हहार, ताली बजाइ के ॥" },
+              { id: "vv_7_102", label: "पद १०२ (बाती मिलावन)", raga: "मोद", text: "नौशय चारों नवल वर कोहबर राजहिं हे ।\nजुरि रही अलिन समाज हास्य रस छाजहिं हे ॥\nदीपकला भल जानहिं मोद सुवाम हैं । मनसों मनहिं मिलावन मेरो काम है ॥" },
+              { id: "vv_7_103", label: "पद १०३ (लहकौरी)", raga: "कोहबर पद", text: "लहकौरि करत पिय प्यारी ।\nजनक नगर की अली चतुर सब गावत रसकी गारी ॥" },
+              { id: "vv_7_109", label: "पद १०९ (घूँघट)", raga: "मोहनि", text: "पिय हँसि सिय को घूँघट टारो ॥\nउघरत ही अस छवि दरसी है, मोहि गयो लखि अवध दुलारो ॥" },
+              { id: "vv_7_110", label: "पद ११० (कोहबर)", raga: "जन हरिनाथ", text: "कंचन महल मणिन केर दियरा कंचन लागल केवार रे, बनेबाँस केर कोहवर ।\nतापर सोवत रघुवर दुलहा सीता दुलहिनी संग वाम रे ॥" },
+              { id: "vv_7_112", label: "पद ११२", raga: "कोहबर पद", text: "कहाँ केर कोहबर लाल ओ गुलाल हे । कहाँ केर कोहबर पान सँ छाड़ल हे ॥\nअवधक कोहबर लाल ओ गुलाल हे । मिथिलाक कोहबर पान सँ छाड़ल हे ॥" }
+            ]
+          },
+          {
+            id: "vv_8", shortName: "८. जेवनार व मधुर गारी", title: "जेवनार, बुझौवल, मधुर गारी एवं नित्य जेवनार",
+            items: [
+              { id: "vv_8_b", label: "जेवनार बुझौवल (१–४)", raga: "पहेली व उत्तर", text: "१. तीस चरण महि चलत नहिं श्रवण नयन छत्तीस । सो तुम्हरो रक्षा करें नौमुख देहिं असीस ॥ (उत्तर: सूर्य भगवान्)\n२. चकती सोहे बरुन पै बगहा पै असवार । पला सहित कवि गंग कहे शुभ हो राजकुमार ॥ (उत्तर: चक्र-कमण्डल-त्रिशूल; ब्रह्मा-रुद्र-नारायण; बैल-गरुड़-हंस)\n३. एक चिड़ैयां अटक लटक के नदी किनारे चरती है । चोंच तो उसकी सोने की है दुम से पानी पीती है ॥ (उत्तर: दीपक)\n४. बाप के नाम से पूत के नाम नाती नाम कुछ और । ई बुझौअल बुझ के दुलहा उठइहैं कौर ॥ (उत्तर: महुआ)" },
+              { id: "vv_8_116", label: "पद ११६", raga: "मोद", text: "धन धन जीवन लेखो री रघुवर छबि देखो ।\nजेवन आय महानृप दशरथ, चारों सुत लिय संग रे ॥" },
+              { id: "vv_8_122", label: "पद १२२", raga: "कृपानिवास", text: "तुम सकुचत कस चितचोर दुलहा रामजी लला ॥\nगारी ससुर पुर सुनि रघुनन्दन हँसत सुलखि मुख मोर ।\nकृपानिवास हरषि सखि गावैं जुरि-जुरि सियाजू की ओर ॥" },
+              { id: "vv_8_128", label: "पद १२८", raga: "नारायण", text: "मत मनिहऽ मनमें बुरा हमर सुनि बात हो रघुनन्दन ।\nई गारी हऽ ससुरारी के सौगात हो रघुनन्दन ॥" },
+              { id: "vv_8_132", label: "पद १३२ (नित्य जेवनार)", raga: "अग्रअली", text: "जेंवत कुँवर रसिक रघुनन्दन रस आगरि नागरि सिय प्यारी ।\nदम्पति एक थार महँ जेंवत मोद कन्द मुद भारी जू ।\nअग्रअली के जीवन दोऊ तृण तोरत बलिहारी जू ॥" },
+              { id: "vv_8_133", label: "पद १३३", raga: "अग्रअली", text: "मिलि जेंवत श्रीरघुबीर बने सखि संग लिये मिथिलेश लली ।\nकरि कौर सिया मुख देत पिया कहि स्वाद सराहत भाँति भली ॥" },
+              { id: "vv_8_139", label: "पद १३९ (अचमन)", raga: "रामसखे", text: "अचमन करत राम सिय प्यारी । श्यामा पान लिये कर ठाढ़ी रामा लिये जल झारी ॥\nरामसखे बलि बलि दम्पति छवि सुन्दर बदन निहारी ॥" },
+              { id: "vv_8_142", label: "पद १४२ (मिथिला के डोम)", raga: "रामा", text: "डोमवा कवरवा धैले ठाढ़े हो लाल ।\nएहो जूठन के बबुआ सुर नर मुनि तरसे से भगतन के होला अधिकार हो लाल ॥" }
+            ]
+          },
+          {
+            id: "vv_9", shortName: "९. विदाई व अवध आगमन", title: "विदाई बारहमासा, समदावन, अवध में परिछन-आरती एवं कंगन छोरन",
+            items: [
+              { id: "vv_9_144", label: "पद १४४ (विदाई बारहमासा)", raga: "बारहमासा", text: "अब छाड़ि ससुरारि कहाँ जैहौं, सरकार, पिया रहि जइअउ मिथिला नगरिया में ।\nआब आयल पूस मास, हिय अतिहिं हुलास, सब साजु सुख रास ससुररिया में ॥\nअगहन उत्सव रचायब, गारी दे दे के जेमायब, मुद अस कहाँ जस ससुररिया में ॥" },
+              { id: "vv_9_146", label: "पद १४६", raga: "विदाई पद", text: "नित नव ब्याह रचैता पाहुन बसि जैता । मिथिले में बसि जैता पाहुन कत जैता ॥\nअवध जो सारी सरहज लै जैता, अवध कि रहतै ओत मिथिले बनैता ॥" },
+              { id: "vv_9_153", label: "पद १५३ (समदावन)", raga: "लक्ष्मीपति", text: "बड़ा रे जतन सँ हम सियाजी के पोसलौं से हो रघुवर नेने जाय ।\nजनकनगर में रोदन उठैत छै अयोध्या में बाजत बधाइ ॥" },
+              { id: "vv_9_154", label: "पद १५४", raga: "बन्ना पद", text: "प्यारा राम बन्ना रघुनाथ सदा थे राजी रहिज्यौजी ।\nविनती म्हारी ध्यान से सुनो बन्ना श्रीराम । अवध जाय नित कीजियो एक हमारो काम ॥" },
+              { id: "vv_9_155", label: "पद १५५ (अवध में परिछन)", raga: "श्रीरघुराज", text: "सखि अलबेलो म्हारो प्राण पियारो ।\nआयो आजु अवध मिथिला ते कोशलनाथ अनोखो कुमारो ॥\nमातु करन लागी परिछन सब सियका घूँघट हुलसि उघारो ॥" },
+              { id: "vv_9_157", label: "पद १५७ (अवध में चुमावन)", raga: "अवध चुमावन", text: "आजु चुमावन सिया रघुवर को नाउनि देल हकार गे माइ ।\nचुमवए बैसली मातु कौशिल्या चुमवथि सीता श्रीराम गे माइ ॥" },
+              { id: "vv_9_159", label: "पद १५९ (अवध में आरती)", raga: "तुलसीदास", text: "मुदित मन आरती करै माता ।\nकनक बसन मनि वारि वारि करि पुलक प्रफुल्लित गाता ॥\nचिरजीवहु अवधेस सुवन सब तुलसीदास सुख दाता ॥" },
+              { id: "vv_9_160", label: "पद १६० (कंगन छोरन)", raga: "योगेश्वर", text: "गजब बनी गुण खानि ये सियाजू की कंगनियाँ ।\nछोरनि कला निधान कंगन छोरत हारे भूलि गये सब अभिमनियाँ ॥" }
+            ]
+          },
+          {
+            id: "vv_10", shortName: "१०. युगल छवि व कवित्त-सवैया", title: "दुलहिन-दुलहा छवि वर्णन, कवित्त, कुण्डलिया एवं सवैया",
+            items: [
+              { id: "vv_10_162", label: "पद १६२ (दुलहिन छवि)", raga: "सूरकिशोर", text: "अति छवि जनकलली की अलकें ।\nचिकनारी कारी घुँघुरारी चन्द्रबदन पर झलकें ॥\nसूरकिशोर लाल दशरथ को देख देख मन ललकें ॥" },
+              { id: "vv_10_168", label: "पद १६८", raga: "हेमलता", text: "प्रियाजू के नैनन की बलिहारी ।\nभाव भरे रस भरे मनोहर मुदप्रद अवधबिहारी ॥" },
+              { id: "vv_10_173", label: "पद १७३", raga: "दुलहिन महिमा", text: "सियाजू रानिन में महारानी, और सबै रौतानी ॥\nसंत जनन की इष्ट देवता राम प्रिया जग जानी ॥" },
+              { id: "vv_10_194", label: "पद १९४ (दुलहा छवि)", raga: "अग्रअली", text: "ये छवि पर वारौं अमित वर चन्दा ॥\nश्याम गौर भुज अंश दिये हैं लसत सखिन सुखकन्दा ।\nअग्रअली के प्राण जीवन धन जनकलली रघुनन्दा ॥" },
+              { id: "vv_10_197", label: "पद १९७", raga: "युगलप्रिया", text: "जादू भरी राम तुमरी नजरिया ।\nजेहि चितवत तेहि बस करि राखत सुन्दर श्याम राम धनुधरिया ॥" },
+              { id: "vv_10_212", label: "पद २१२", raga: "रसिकअली", text: "आली री सिया को बनरा अजब रंगीलो ॥\nमाथे मणि मौर सोहैं मोतिन के लर पोहैं, लसत कपोल गोहैं कलँगी झुकीलो ॥" },
+              { id: "vv_10_314", label: "पद ३१४", raga: "सुहाग पद", text: "सियारानी का अचल सुहाग रहे, राजाराम के सिर पर ताज रहे ॥\nनित बना रहे नित बनी रहे, नित बना बनी में बनी रहे ।\nनित कनक बिहारी बिराज रहे, नित अलियों का ये समाज रहे ॥" },
+              { id: "vv_10_k1", label: "कवित्त १", raga: "बिन्दु कवि", text: "जोड़ी गई गाँठ पट पीत चुनरी के साथ, जोहत ही मोहे मन जड़ित जड़ाव री ।\nबिन्दु कवि आनन सिया को देखि दूलहजू, ठांव ही खड़े रहे न आगे बढ़्यो पाँव री ।\nभूलि गई मण्डप कलश खम्भ जानकीजू, साँवरे शरीर को ही देन लगी भाँवरी ॥ १ ॥" },
+              { id: "vv_10_k4", label: "कवित्त ४", raga: "मोद", text: "प्यारीजू कमल तामें प्रीतम सुगंध लसैं, प्रीतम यदि कमल प्यारी सरस रस भीना है ।\nमोद मंजु प्यारी छवि प्रीतम श्रृंगार सीय, सोने की अंगूठी राम नीलमणि नगीना है ॥ ४ ॥" },
+              { id: "vv_10_k6", label: "कवित्त ६", raga: "कवित्त", text: "दामिनी सी गोरी अभिरामिनी करोरी रति, स्वामिनी हैं मोरी गति गामिनी गजेश की ।\nप्रीति रस बोरी हँसि हेरि दृग कोरी, करें राम चितचोरी श्रीकिशोरी मिथिलेश की ॥ ६ ॥" },
+              { id: "vv_10_ku1", label: "कुण्डलिया १", raga: "कुण्डलिया", text: "अँखियाँ छबि अँखियाँ लखी बरसत रस जनु मेह । सजन सजाती समुझिकै सरस्यो सरस सनेह ॥\nसमुझावत शुभ सीख सयानी संग की सखियाँ । नहिं मानत मधुरी बात एक मदमाती अँखियाँ ॥ १ ॥" },
+              { id: "vv_10_s1", label: "सवैया १", raga: "सवैया", text: "सुखकन्द नहीं मिसरी में नहीं नहिं दाखन चाखन माखनमें ।\nसुख हैं सुख तो सुख एकहिं हैं इन प्यारे औ प्यारीकी आँखनमें ॥ १ ॥" },
+              { id: "vv_10_s18", label: "सवैया १८", raga: "सवैया", text: "दोऊ दुहूँ की मनोहर माधुरी देखि रहें जु निमेष बिसारी ।\nपीको लगै प्रिय पीत पटुको भटूको लगैं प्रिय साँवरि सारी ॥ १८ ॥" }
+            ]
+          },
+          {
+            id: "vv_11", shortName: "११. श्रीराम कलेवा व परिशिष्ट", title: "श्रीराम कलेवा (रामनाथ प्रधान कृत) एवं परिशिष्ट",
+            items: [
+              { id: "vv_11_1", label: "श्रीराम कलेवा — मंगलाचरण व निमंत्रण", raga: "छन्द", text: "जै गणपति गिरिजा गिरजापति जयति सरस्वति माता ।\nजय गुरुदेव केशरीनन्दन चरण कमल सुख दाता ॥\nभोर भये अपने कुमार को जनक बेगि बुलवाये ।\nविनय सुनाय राय दशरथ सों पाय रजाय सचेतू । आनहु चारिहुँ राजकुमारन करन कलेऊ हेतू ॥" },
+              { id: "vv_11_2", label: "श्रीराम कलेवा — दूलह श्रृंगार व तुरंग", raga: "दोहा-छन्द", text: "रघुनन्दन शिर पाग जरकसी लसी त्रिभंगी बाँधी । तिमि नौरंगी झुकी कलंगी रुचि रुचि पै जनु साधी ॥\nदोहा — वरनि सकै को राम को अनुपम दूलह वेष । जेहि लखि शिव-सनकादि को रहत न तनहिं सरेख ॥\nजगवन्दन रघुनन्दन को बाजी, समुद भरत को, चम्पा रिपुहन को, लक्खी घोड़ा लषन लाल को बाँको विकट चलाको ॥" },
+              { id: "vv_11_3", label: "श्रीराम कलेवा — सुनैना द्वारा कलेवा", raga: "छन्द", text: "करि आरती वारि मणि भूषण सादर पाँय पखारे । चारि रङ्ग के चार सिंहासन चारिहु वर बैठारे ॥\nकञ्चन थारी मृदुल सोहारी परसी विविध मिठाई । रुचि अनुरूप भूप सुत जेंवत पवन डुलावें सासू ॥" },
+              { id: "vv_11_4", label: "श्रीराम कलेवा — सिद्धि महल व प्रेम संवाद", raga: "छन्द-दोहा", text: "तेहि अवसर सुधि पाय सखी युत लक्ष्मीनिधि की नारी । नाम सिद्धि परसिद्धि जासु गुण रूप सील उजियारी ॥\nबोले वचन भक्त भय भंजन — जो कोउ प्रीति करै मेरे पर, प्राण समान सदा तेहि राखौं ओगुण एक न मानौं ॥\nदोहा — निज पैंतालिस बरसकी, उमरि जाति परमान । कियो कलेवा ग्रन्थ यह, रामनाथ परधान ॥" },
+              { id: "vv_11_p1", label: "परिशिष्ट — जयमाल पद", raga: "जयमाल", text: "अब पेन्हूँ गले जयमाल भला रघुवंशी लला ।\nसिया मोरी छोटी न पावे गला रघुवंशी लला ॥\nझुकि जाहू जासे सिया पावे गला रघुवंशी लला ॥" },
+              { id: "vv_11_p2", label: "परिशिष्ट — पद ३०८", raga: "विवाह झाँकी", text: "आभा अभिराम हो गौर और श्याम हो सिया जू बनी हैं बनी, बना बनें राम हो !\nस्वर्ण अंगूठी जनकनन्दिनी रघुबर श्याम नगीना हो । रूप और नाम हो फूलें आठों याम हो ॥" },
+              { id: "vv_11_p3", label: "परिशिष्ट — पद ३१३", raga: "मिथिला मंगल", text: "आजु मिथिला नगरिया निहाल सखिया । चारों दुलहा में बड़का कमाल सखिया ॥\nमाथे मणि मौरिया कुण्डल सोहे कानवाँ । कारे कारे कजरारे जुलुमी नयनवाँ ॥\nजिनका लागि जोगी मुनि जोग जप कइले । से ही हमरा मिथिला में पाहुन बनि के अइले ॥" }
             ]
           }
         ]
@@ -1104,58 +893,78 @@
     ];
 
     // =========================================================================
-    // TAB 3: ACHARYA VANI (5 BOOKS INCLUDING YUGALPRIYA, DHYAN MANJARI, PREMLATA)
+    // TAB 3: ACHARYA VANI (100% RESTORED FROM ORIGINAL INDEX.HTML + PREMLATA)
     // =========================================================================
     const DEFAULT_VANI_BOOKS = [
       {
-        id: "yugalpriya_padavali",
-        num: "१",
+        id: "yugalpriya_padavali", num: "१",
         title: "श्रीयुगलप्रिया पदावली",
-        subtitle: "रसिक पदावली • भैरो, विवाह, होरी, झूलन व रास पद",
+        subtitle: "सभी ८ श्रेणियाँ एवं १६ रसिक पद (भैरो, विवाह, होरी, झूलन, रास)",
         hasTeeka: false,
         sections: [
           {
-            id: "yp_1", shortName: "१. भैरो व अवध-मिथिला", title: "मंगलाचरण, जागरण एवं अवध-मिथिला महिमा",
+            id: "yp_1", shortName: "१. भैरो व जागरण", title: "भैरो व जागरण पद",
             items: [
-              { id: "yp_pad_1", label: "पद १", raga: "राग भैरो", text: "नमो श्रीअग्रस्वामि पदकंजु ।\nप्रिय वानी रसिकन मन मोदक बोधक विपुल रास रस मंजु ॥\nप्रीति रीति परतीति लली पद युगलप्रिया हिय तमसि विधुंज ॥ १ ॥" },
-              { id: "yp_pad_2", label: "पद २", raga: "राग भैरो", text: "जै श्री चन्द्रकला अलबेली ॥ अति सुकुमारि रूप गुन आगरि नागरि गर्व गहेली ॥\nकांचनवन कमला प्रमोदवन लीला लहरि रीझेली । युगलप्रिया अनुराग सदा संबंध राग की डेली ॥ २ ॥" },
-              { id: "yp_pad_5", label: "पद ५", raga: "राग बसंत", text: "मन बस्यो अवध की गलियाँ । महल विचित्र कनकमनि मंडित निरखि मनोरथ फलियाँ ॥\nनृप सुत युगलप्रिया के जीवन जनकरायजू की ललियाँ ॥ ५ ॥" },
-              { id: "yp_pad_10", label: "पद १०", raga: "राग ललित", text: "प्रीतम प्यारी सिय सुकुमारी जागे दोऊ भोर ॥ आलस भरे ऐंडात परसपर अखियाँ अति चितचोर ॥\nयुगलप्रिया दोउ अवधि विहारी जो कछु कहिय सो थोर ॥ १० ॥" }
+              { id: "yp_pad_1", label: "पद १", raga: "राग भैरो", text: "नमो श्रीअग्रस्वामि पदकंजु ।\nप्रिय वानी रसिकन मन मोदक बोधक विपुल रास रस मंजु ॥\nरसिकवर्य रसिकन मत मंडन खंडन असद विषै भ्रम पुञ्ज ।\nनमो श्री जैति जैति प्रमोद बन पिय प्यारी संग रहसि निकुञ्ज ॥\nनमो श्री जैति जानकीवल्लभ नाम रसिक रसनावलि गुंज ।\nप्रीति रीति परतीति लली पद युगलप्रिया हिय तमसि विधुंज ॥ १ ॥" },
+              { id: "yp_pad_2", label: "पद २", raga: "राग भैरो", text: "जै श्री चन्द्रकला अलबेली ॥ अति सुकुमारि रूप गुन आगरि नागरि गर्व गहेली ॥\nनिमि कुल प्रगटि संग सिय प्यारी प्रियकारी रस केली । चंद्रप्रभाजू के सुकृत कल्पतरु उलही लता नवेली ॥\nकांचनवन कमला प्रमोदवन लीला लहरि रीझेली । मोहनि जंत्र बीन स्वर टेरति प्रीतम चित्त बिथेली ॥\nसरनागत पालिनि रसमालिनि चालिनि गजगति हेली । युगलप्रिया अनुराग सदा संबंध राग की डेली ॥ २ ॥" },
+              { id: "yp_pad_10", label: "पद १०", raga: "राग ललित", text: "प्रीतम प्यारी सिय सुकुमारी जागे दोऊ भोर ॥ आलस भरे ऐंडात परसपर अखियाँ अति चितचोर ॥\nनासामनि बेसरि अधरन पर हलत सरस दुहुंओर । मनहुँ शुक्र सुरगुरु विचरत हैं कंज कोश के कोर ॥\nरूप गर्विता नव नागरि पिय नागर श्याम किशोर । युगलप्रिया दोउ अवधि विहारी जो कछु कहिय सो थोर ॥ १० ॥" }
             ]
           },
           {
-            id: "yp_2", shortName: "२. विवाह, होरी व झूलन", title: "विवाह छवि, होरी-धमार, झूलन एवं शरद-रास",
+            id: "yp_2", shortName: "२. अवध-मिथिला महिमा", title: "अवध एवं मिथिला महिमा",
             items: [
-              { id: "yp_pad_19", label: "पद १९", raga: "राग कलंगड़ा", text: "जादू भरी राम तुमरी नजरिया । जेहि चितवत तेहि बस करि राखत सुन्दर श्याम राम धनुधरिया ॥\nयुगलप्रिया मिथिलापुर वासिन फसी जाल बिच मानो मछरिया ॥ १९ ॥" },
-              { id: "yp_pad_25", label: "पद २५", raga: "राग सिंधु भैरवी", text: "कांचन वन कमला के तीर रंग होरी साज सजाई । चलिये श्रीरघुवंश लाडिले जनकललीजू बुलाई ॥\nयुगलप्रिया निरखति गलबहियां उमगि मृदंग बजाई ॥ २५ ॥" },
-              { id: "yp_pad_69", label: "पद ६९", raga: "राग मलार", text: "रंग झूलें अवधविहारी हो सरयू तट संग लिये सिय प्यारी । सावन कुञ्ज सुहावन पावन रतन भूमि हरियारी ॥\nयुगलप्रिया रसमत्त परस्पर दंपति लीलाधारी ॥ ६९ ॥" },
-              { id: "yp_pad_115", label: "पद ११५", raga: "राग बहार", text: "जै श्री जानकी वल्लभलाल । मणिमंदिर श्रीकनक महल में विपुल रंगीली बाल ॥\nयुगलप्रिया रिझवति दोउ लालन छवि लखि भई निहाल ॥ ११५ ॥" }
+              { id: "yp_pad_3", label: "पद ३", raga: "राग येमन", text: "मिथिला बिनु नाते नहिं दरसे । पढ़े गुनै समुझै समुझावै पोथी लादै खरसे ॥\nलसति अनादि थली मणि भूमी मुक्ति फिरै घर घर से । विहरत सदा रसिक रघुनंदन लली चरणरज परसे ॥\nरसिकन गति अकथ कहानी सङ्ग लहै तो सरसे । अग्रस्वामि रस रीति मिलन को युगलप्रिया जिय तरसे ॥ ३ ॥" },
+              { id: "yp_pad_4", label: "पद ४", raga: "राग बसंत", text: "मन अटकि रहयो यमुना की कुञ्ज । मिथिला की भूमि रस वहति पुञ्ज ॥\nरविनंदिनि नाहि अनादि थली । हिमवंत सुता निमिवंस पली ॥ एक रूप सियाजू के साथ रहै । द्रव रसिक जनन हिय ताप दहै ॥\nसबकी न कहौ रसिकन के मते । जिन अग्रस्वामि रस रंग रते ॥ लखि युगलप्रिया तहँ रास धाम । जमुना जमुना रट अष्टजाम ॥ ४ ॥" },
+              { id: "yp_pad_5", label: "पद ५", raga: "राग बसंत", text: "मन बस्यो अवध की गलियाँ । महल विचित्र कनकमनि मंडित निरखि मनोरथ फलियाँ ॥\nकंचन कोट फटिक मनि चित्रित नग जगमग छवि छलियाँ । खाई निर्मल जल परिपूरित मिलि सरजू रंग रलियाँ ॥\nचहुंदिशि बन प्रमोद कंचनमय भूमि विराजत भलियाँ । नृप सुत युगलप्रिया के जीवन जनकरायजू की ललियाँ ॥ ५ ॥" },
+              { id: "yp_pad_6", label: "पद ६", raga: "राग गौरी", text: "अवध की भूमि सोहावन जानी । अरुण पीत सित मणिमय राजति रसिकन दृग लपटानी ॥\nश्रीसरयू सब सरित सिरोमनि वेद पुरान बखानी । जहां नित्य विलसत पिय प्यारी बन प्रमोद सुख खानी ॥\nजिनके युगल विहार कथा निति तिन यह पथ पहिचानी । युगलप्रिया निशि बासर ध्यावति रीझि रीझि सुखमानी ॥ ६ ॥" }
+            ]
+          },
+          {
+            id: "yp_3", shortName: "३. विवाह, होरी व वसंत", title: "विवाह छवि, होरी-धमार एवं वसंत",
+            items: [
+              { id: "yp_pad_19", label: "पद १९", raga: "राग कलंगड़ा पर्ज खेमटा", text: "जादू भरी राम तुमरी नजरिया । जेहि चितवत तेहि बस करि राखत सुन्दर श्याम राम धनुधरिया ॥\nजुलफन युत मुखचन्द्र प्रकाशित नासामणि लटकन मन हरिया । युगलप्रिया मिथिलापुर वासिन फसी जाल बिच मानो मछरिया ॥ १९ ॥" },
+              { id: "yp_pad_22", label: "पद २२", raga: "राग सोरठ जलद तिताला", text: "रङ्ग भरो ब्याहन आया बना मेरो श्याम सलोना री । दशरथ राजकुमार ललन के अङ्ग अङ्ग टोना री ॥\nतैसी बनी दीप दामिनि अङ्ग लज्जित सोना री । युगलप्रिया छवि सुधा पिवो करि अँखिया दोना री ॥ २२ ॥" },
+              { id: "yp_pad_25", label: "पद २५", raga: "राग सिंधु भैरवी", text: "कांचन वन कमला के तीर रंग होरी साज सजाई । चलिये श्रीरघुवंश लाडिले जनकललीजू बुलाई ॥\nकुञ्ज रसाल विचित्र मनिनमय रचित परम सुखदाई । सदा बसंतलता द्रुम फूल्यौ भूलत लखि गुमराई ॥\nगावत रंग उमंग भरे पिय आनप्रिया ढिग जाई । श्याम कपोल खुल्यो सुन्दरता लली गुलाल लगाई ॥\nवाजत साज अनेक जंत्र मिलि गावति अलि समुदाई । युगलप्रिया निरखति गलबहियां उमगि मृदंग बजाई ॥ २५ ॥" },
+              { id: "yp_pad_48", label: "पद ४८", raga: "राग हिंडोल वसंत धमार", text: "आजु दोउ विहरत बन में राम रसिक सिया प्यारी । वन प्रमोद अति मोद पाय वसंतरितु संपति प्रगट कियो छवि भारी ॥\nयूथ यूथ नव नागरि आगरि विमलादिक तहाँ गान करति मनहारी । युगलप्रिया पुर नारि उमगि आई मेवा भरि-भरि कर कञ्चन की थारी ॥ ४८ ॥" }
+            ]
+          },
+          {
+            id: "yp_4", shortName: "४. झूलन, शरद-रास व सिद्धांत", title: "पावस-झूलन, शरद-रास, दीपावली एवं भक्ति-सिद्धांत",
+            items: [
+              { id: "yp_pad_69", label: "पद ६९", raga: "राग मलार", text: "रंग झूलें अवधविहारी हो सरयू तट संग लिये सिय प्यारी । सावन कुञ्ज सुहावन पावन रतन भूमि हरियारी ॥\nनिज निज कुञ्जन ते बनि आई नित्य सखी अधिकारी । गावहिं सरसाती बरसाती दरशाती सुख भारी ॥\nकबहुँ झुलावत प्यारी प्रीतम कबहुक प्रीतम प्यारी । युगलप्रिया रसमत्त परस्पर दंपति लीलाधारी ॥ ६९ ॥" },
+              { id: "yp_pad_104", label: "पद १०४", raga: "राग काधरा", text: "अलि छवि देखु शरद की यामिनी । विमल अकाश चन्द्र परिपूरण रासकुञ्ज चलिये गजगामिनि ॥\nदेखी जाय विपिन अद्भुत मण्डल विभाग मणि भूमि सुना मिनि । नटवर अद्भुतवेष रसिकमणि अद्भुत चन्द्रकलादिक भामिनि ॥\nअद्भुत अवध रंगमणि महलै अद्भुत श्रीसरयू वर कामिनि । नटति परस्पर वाहाँ जोरी अद्भुत युगलप्रिया की स्वामिनि ॥ १०४ ॥" },
+              { id: "yp_pad_105", label: "पद १०५", raga: "ध्रुपद चौतारो", text: "रैनि दिवारी की बनी है आजु प्यारी छवि भारी पिय प्यारी खेलै चौपरि संग अली । चली हैं विपुलनारी थारें करकंजधारी बाजैं अनुहारि गावै अवध रंग गली ॥\nहास विलास परस्पर करतारी देत निज निज दांव भाव सर्वअंग भली । युगलप्रिया लोचन रसाल मृदु मुसकाते जीती है किशोरी पिय रंग की अनंगडली ॥ १०५ ॥" },
+              { id: "yp_pad_108", label: "पद १०८", raga: "राग बहार चौतारो", text: "येई अवधधाम येई विपिनप्रमोद काम । येई रंगमहल येई सरजुकुञ्ज प्यारी । येई युगलनाम येई रूपगौर स्याम युगल चंद्रकलादि वाम रहसि पुञ्जवारी ॥\nयेई युगलरीति के प्रतीति मीति पालक जो रसिक नरेस अग्रस्वामी बलिहारी । चरनकमलमंजु रसिकभ्रमपुञ्ज युगलप्रिया तिन रसिकन चरन उरधारी ॥ १०८ ॥" },
+              { id: "yp_pad_115", label: "पद ११५", raga: "राग बहार चौतारो", text: "जै श्री जानकी वल्लभलाल । मणिमंदिर श्रीकनक महल में विपुल रंगीली बाल ॥\nकोउ गावति कोउ बीन बजावति कोउ मृदंग कठताल । युगलप्रिया रिझवति दोउ लालन छवि लखि भई निहाल ॥ ११५ ॥\n\n॥ इति श्रीयुगलप्रियाकृत पदावली समाप्तम् ॥" }
             ]
           }
         ]
       },
       {
-        id: "lalit_madhuri",
-        num: "२",
+        id: "lalit_madhuri", num: "२",
         title: "ललित माधुरी",
         subtitle: "श्री जनकदुलारी शरण 'अलिविहारिनी' कृत • श्रीप्रीतिरसरूपवर्णन",
         hasTeeka: false,
         sections: [
           {
-            id: "lm_all", shortName: "संपूर्ण पाठ", title: "ललित माधुरी (दोहा एवं चौपाई)",
+            id: "lm_all", shortName: "संपूर्ण पाठ", title: "ललित माधुरी (श्रीप्रीतिरसरूपवर्णन)",
             items: [
               { id: "lm_0", label: "मंगलाचरण", text: "॥ श्रीवैदेहीप्राणवल्लभो विजयतेतराम् ॥\n॥ श्रीमती सर्वेश्वरी चारुशीलादेव्यै नमः ॥" },
-              { id: "lm_c1", label: "चौपाई १", text: "जयति जानकीवल्लभ प्यारे। यहि सुमिरन यहि ध्यान हमारे ॥\nहे श्रीलली लाल रघुनन्दन। श्यामा श्याम रसिक चितचन्दन ॥" },
-              { id: "lm_d1", label: "दोहा १–३", text: "ललित नाम सियलाल के, ललित सुपरिकर जाल।\nललित बिहार श्रीकृपावती, ललित लाड़िली लाल ॥ १ ॥\nअलिविहारिनी नाम मम, सखी रूप मम जान।\nजनकदुलारी शरण यह, ऊपर नाम बखान ॥ ३ ॥" },
-              { id: "lm_d8", label: "दोहा ८ व १५", text: "रसिकन से नातो सही, रसिक हमारी जाति।\nरसिक हमारे प्राण प्रिय, रसिक हमारी पाँति ॥ ८ ॥\nचंद मिटै सूरज मिटै, ब्रह्मा विष्णु पुरारि।\nअलि विहारिनी सिया पिय, नित्य अखंड विहार ॥ १५ ॥" },
-              { id: "lm_d38", label: "दोहा ३१ व ३८", text: "प्रीति विवश सियलाल जू, प्रीति विवश गुरु मान।\nप्रीति विवश श्रृंगार सुख, प्रीति रहित दुख जान ॥ ३१ ॥\nजो यह पढ़िहैं प्रेम सों, भाव भेद रसरूप।\nततसुख स्वसुख तत्व को, पइहैं स्वाद अनूप ॥ ३८ ॥" }
+              { id: "lm_c1", label: "चौपाई १", text: "जयति जानकीवल्लभ प्यारे। यहि सुमिरन यहि ध्यान हमारे ॥\nहे श्रीवैदेही बल्लभ जू। हे रसिकेन्द्र शरण सुलभ जू ॥\nहे श्रीयुगलकिशोर किशोरी। रति मनमथ लाजत लखि जोरी ॥\nहे श्रीलली लाल रघुनन्दन। श्यामा श्याम रसिक चितचन्दन ॥" },
+              { id: "lm_d1", label: "दोहा १", text: "ललित नाम सियलाल के, ललित सुपरिकर जाल।\nललित बिहार श्रीकृपावती, ललित लाड़िली लाल ॥१॥" },
+              { id: "lm_d2", label: "दोहा २", text: "श्रीआचारज महल में, श्रीचारुशीलाजू मान।\nश्रीकृपावती सद्गुरु सुगम, हैं सब सुख की खान ॥२॥" },
+              { id: "lm_d3", label: "दोहा ३", text: "अलिविहारिनी नाम मम, सखी रूप मम जान।\nजनकदुलारी शरण यह, ऊपर नाम बखान ॥३॥" },
+              { id: "lm_d8", label: "दोहा ८", text: "रसिकन से नातो सही, रसिक हमारी जाति।\nरसिक हमारे प्राण प्रिय, रसिक हमारी पाँति ॥८॥" },
+              { id: "lm_d15", label: "दोहा १५", text: "चंद मिटै सूरज मिटै, ब्रह्मा विष्णु पुरारि।\nअलि विहारिनी सिया पिय, नित्य अखंड विहार ॥१५॥" },
+              { id: "lm_d23", label: "दोहा २३", text: "गुरु कह नाते जगत के, त्यागि त्यागि गहो सार।\nसीता तेरी स्वामिनी, रघुनन्दन उरहार ॥२३॥" },
+              { id: "lm_d31", label: "दोहा ३१", text: "प्रीति विवश सियलाल जू, प्रीति विवश गुरु मान।\nप्रीति विवश श्रृंगार सुख, प्रीति रहित दुख जान ॥३१॥" },
+              { id: "lm_d38", label: "दोहा ३८", text: "जो यह पढ़िहैं प्रेम सों, भाव भेद रसरूप।\nततसुख स्वसुख तत्व को, पइहैं स्वाद अनूप ॥३८॥" }
             ]
           }
         ]
       },
       {
-        id: "ashtasakhi_vandana",
-        num: "३",
+        id: "ashtasakhi_vandana", num: "३",
         title: "अष्टसखी वन्दना",
         subtitle: "स्वामी श्रीअग्रदेवाचार्य कृत • संस्कृत स्तोत्र",
         hasTeeka: false,
@@ -1163,41 +972,18 @@
           {
             id: "agv_all", shortName: "संपूर्ण स्तोत्र", title: "स्वामी श्रीअग्रदेवाचार्य कृत अष्टसखी वन्दना",
             items: [
-              { id: "agv_0", label: "मंगलाचरण", text: "श्री प्रियापरतन्त्राय श्रीजानकीबल्लभाय नमः ।\nवन्दे गुरुं गुणनिधिं गुणतः परंच श्रीजानकी रघुवरं हि पुनः कृपालुम् ॥" },
-              { id: "agv_2", label: "श्लोक २–३", text: "रसिकानामाचार्यातां वीणावादनतत्पराम् ।\nदम्पत्योः केलिमर्मज्ञां वन्दे चन्द्रकलां सखीम् ॥ २ ॥\nचारुशीलां सखीं वन्दे सर्वाभरणभूषिताम् ।\nगानविद्याप्रवीणानां कुशलां रसरूपिकाम् ॥ ३ ॥" },
-              { id: "agv_12", label: "फलश्रुति (श्लोक १२)", text: "एतासां यूथमुख्यानामग्रदासेन वन्दनाम् ।\nकृतां यश्च पठेन्नित्यं स भावसुखमश्नुते ॥ १२ ॥" }
+              { id: "agv_0", label: "मंगलाचरण", text: "श्री प्रियापरतन्त्राय श्रीजानकीबल्लभाय नमः\nवन्दे गुरुं गुणनिधिं गुणतः परंच श्रीजानकी रघुवरं हि पुनः कृपालुम् ॥" },
+              { id: "agv_2", label: "श्लोक २", text: "रसिकानामाचार्यातां वीणावादनतत्पराम् ।\nदम्पत्योः केलिमर्मज्ञां वन्दे चन्द्रकलां सखीम् ॥ २ ॥" },
+              { id: "agv_3", label: "श्लोक ३", text: "चारुशीलां सखीं वन्दे सर्वाभरणभूषिताम् ।\nगानविद्याप्रवीणानां कुशलां रसरूपिकाम् ॥ ३ ॥" },
+              { id: "agv_12", label: "श्लोक १२", text: "एतासां यूथमुख्यानामग्रदासेन वन्दनाम् ।\nकृतां यश्च पठेन्नित्यं स भावसुखमश्नुते ॥ १२ ॥" }
             ]
           }
         ]
       },
       {
-        id: "dhyan_manjari",
-        num: "४",
-        title: "श्रीसीतारामध्यानमञ्जरी (सटीक)",
-        subtitle: "स्वामी श्रीअग्रदासजी कृत • मकरन्दमाधुरी टीका सहित",
-        hasTeeka: true,
-        sections: [
-          {
-            id: "dm_1", shortName: "१. मंगलाचरण व अयोध्या ध्यान", title: "१. मंगलाचरण एवं श्रीअयोध्या दिव्य धाम ध्यान",
-            items: [
-              { id: "dm_i1", label: "मंगलाचरण", text: "॥ श्रीजानकीवल्लभो विजयते ॥\nश्रीगुरुचरणसरोज रज निज मन मुकुर सुधारि ।\nबरनौं ध्यानमञ्जरी, श्रीसीताराम निहारि ॥", artha: "श्री गुरुदेव के चरणकमलों की रज से अपने मन रूपी दर्पण को स्वच्छ करके मैं श्रीसीताराम जी के दिव्य ध्यान स्वरूप 'ध्यानमञ्जरी' का वर्णन करता हूँ।" },
-              { id: "dm_i2", label: "अयोध्या एवं कनकभवन ध्यान", text: "अवधपुरी अति पावनी, सरयू तीर सुहाय ।\nकनकभवन मणिमय लसै, जहँ सियराम सदाँय ॥", artha: "श्रीसरयूजी के पावन तट पर दिव्य अवधपुरी सुशोभित है, जिसके मध्य रत्न-जटित श्रीकनकभवन में श्रीसीतारामजी नित्य विराजमान हैं।" }
-            ]
-          },
-          {
-            id: "dm_2", shortName: "२. श्रीसीताराम युगल रूप ध्यान", title: "२. श्रीराम एवं श्रीजानकी नख-शिख रूप ध्यान",
-            items: [
-              { id: "dm_i3", label: "श्रीरघुवर रूप ध्यान", text: "श्यामल तनु पीताम्बरी, मुकुट लसै सिर चारु ।\nभृकुटी बंक विलोचनी, मंद हास सुखसारु ॥", artha: "नीलकमल सदृश श्यामल श्रीअंग पर पीताम्बर और मस्तक पर रत्नजटित मुकुट सुशोभित है। बाँकी भृकुटी और मंद मुस्कान रसिक जनों के सुख का सार है।" },
-              { id: "dm_i4", label: "श्रीजानकी रूप ध्यान", text: "बाम भाग सिय सुन्दरी, कनक बरन अभिराम ।\nनीलाम्बर तनु राजहीं, सब सुखमा को धाम ॥", artha: "श्रीरामजी के वाम भाग में स्वर्ण-कांति वाली श्रीसीताजी नीलाम्बर धारण किए विराजमान हैं, जो समस्त सौन्दर्य और सुखों की धाम हैं।" }
-            ]
-          }
-        ]
-      },
-      {
-        id: "premlata_padavali",
-        num: "५",
-        title: "प्रेमलता पदावली",
-        subtitle: "परमहंस श्री सियालाल शरणजी महाराज 'श्री प्रेमलताजू' • ४१८ पदों का संकलन",
+        id: "premlata_padavali", num: "४",
+        title: "प्रेमलता पदावली (प्रमुख पद)",
+        subtitle: "परमहंस श्री सियालाल शरणजी महाराज 'श्री प्रेमलताजू'",
         hasTeeka: false,
         sections: [
           {
@@ -1216,25 +1002,11 @@
             ]
           },
           {
-            id: "pl_3", shortName: "३. नाम-महिमा व वैराग्य", title: "३. श्रीसीताराम नाम महिमा एवं रसिक सिद्धांत",
-            items: [
-              { id: "pl_i6", label: "पद २०२", text: "राम रस पीओ रे भैया ॥ टेक ॥\nशमन ताप दुख दोष नशावन, भव रुज हरनैया ॥ १ ॥\nश्रीसियराम नाम रटना सम, सरस नहीं गुण दैया ॥ ३ ॥\nप्रेमलता चित चेति निरन्तर, भजु सिय जनक जमैया ॥ ७ ॥" },
-              { id: "pl_i7", label: "पद गजल २०६", text: "कलि नाम सियाराम को केवल अधार है । मन लाय सदा प्रेम से रटु बार बार है ॥ टेक ॥\nअलि प्रेमलता मनुष जन्म पाय नेम से । रटता न राम नाम तौ जीवन पै छार है ॥ ७ ॥" },
-              { id: "pl_i8", label: "पद २४०", text: "जगत सब राम नाम आधीन ॥ टेक ॥\nभक्ति मुक्ति सुख सुकृत सु साधन, कर्म धर्म गुण तीन ।\nबसत सुखी सियराम नाम महँ, जिमि अगाध जल मीन ॥ १ ॥" }
-            ]
-          },
-          {
-            id: "pl_4", shortName: "४. होली व झूलन", title: "४. अथ होली एवं अथ झूलन पद",
+            id: "pl_3", shortName: "३. होली, झूलन व विनय", title: "३. होली, झूलन एवं श्री जानकी जी की विनय",
             items: [
               { id: "pl_i9", label: "होली पद ३२०", text: "होरी खेलो सम्हारि मेरी प्यारे पिया ॥ टेक ॥\nतुम्ह अवधेश कुमार छबीले, मैं मिथिला धिप केरि धिया ॥ १ ॥\nअबिर गुलाल अघट इत कुम कुम, केशर रँग भरि हौज दिया ॥ ३ ॥\nप्रेमलता पिय भागि परैहौ, सहित सहाय सु लै लै जिया ॥ ४ ॥" },
-              { id: "pl_i10", label: "झूलन पद ३४३ (राग कजरी)", text: "रिमझिम रिमझिम बरषत बादर हरषत सिय सँग झूलत राम ॥ टेक ॥\nगोर श्याम सुन्दर बर जोरी, श्रीसियराम किशोर किशोरी, झूलत झमकि लेत चित चोरी, कोटिनि निवछावर रतिकाम ॥ ४ ॥\nप्रेमलता अलि अमित अपारा, सेवहिं दम्पति चरण उदारा, निरखहिं भरि भरि नयन बिहारा, निशिदिन रटहिं नाम सुख धाम ॥ ५ ॥" }
-            ]
-          },
-          {
-            id: "pl_5", shortName: "५. श्री जानकी जी की विनय", title: "५. अथ श्री जानकी जी की विनय (पद ३६६–४१८)",
-            items: [
-              { id: "pl_i11", label: "पद ३६६", text: "भरोसो सब बिधि जनक लली को ॥ टेक ॥\nअब न शोच परलोक लोक को, नाश्यो संशय जी को ॥ १ ॥\nमोको तो सिय नाम कामतरु, जग सुख लागत फीको ॥ २ ॥\nरसना रटु सिय राम कह्यो मोहिं, पैहै स्वाद अमी को ।\nपरम अधार सु मंत्र मोद प्रद, प्रेमलता युवती को ॥ ५ ॥" },
-              { id: "pl_i12", label: "पद ३८७", text: "जय जय जय मिथिलेश किशोरी ॥ टेक ॥\nरूप राशि सुख खानि सुनैनी, पिय मुख चन्द्र चकोरी ॥ १ ॥\nपरम कृपालु प्रणत दुख भञ्जनि, कोमलता रस बोरी ।\nप्रेमलता अलि शरण पाहि अब, सिय स्वामिनि गति तोरी ॥ ६ ॥" }
+              { id: "pl_i10", label: "झूलन पद ३४३", text: "रिमझिम रिमझिम बरषत बादर हरषत सिय सँग झूलत राम ॥ टेक ॥\nगोर श्याम सुन्दर बर जोरी, श्रीसियराम किशोर किशोरी, झूलत झमकि लेत चित चोरी, कोटिनि निवछावर रतिकाम ॥ ४ ॥" },
+              { id: "pl_i11", label: "श्री जानकी विनय (पद ३६६)", text: "भरोसो सब बिधि जनक लली को ॥ टेक ॥\nअब न शोच परलोक लोक को, नाश्यो संशय जी को ॥ १ ॥\nमोको तो सिय नाम कामतरु, जग सुख लागत फीको ॥ २ ॥" }
             ]
           }
         ]
@@ -1242,28 +1014,20 @@
     ];
 
     // =========================================================================
-    // TAB 4: AARTI SANGRAH (रस-प्रेम भरी आरती संग्रह)
+    // TAB 4: AARTI SANGRAH
     // =========================================================================
     const AARTI_SECTIONS = [
       {
         id: "aa_1", shortName: "१. युगल सरकार आरती", title: "श्री सीताराम युगल सरकार की आरती",
         items: [
           { id: "aa_i1", label: "मंगल आरती", raga: "रस-प्रेम भरी आरती", text: "आरती कीजै श्रीसीताराम जी की ।\nजनक लली रघुराज कुँवर जी की ॥\nकनक थार में कपूर की बाती, जगमग जोति उजियारी जी की ।\nचँवर छत्र अरु व्यजन डुलावत, सखी समाज बलिहारी जी की ॥\nमंद हँसनि चितवनि मृदु बोलनि, युगल रूप सुखकारी जी की ।\nदासानुदास चरण रज याँचत, छवि निरखत मनहारी जी की ॥" },
-          { id: "aa_i2", label: "शृंगार आरती", raga: "कृपानिवास", text: "आरति करत श्रृंगार की सोहत पिय प्यारी ।\nसकल सौंज साज साजै सखि कर कंचन थारी ॥\nक्रीट मुकुट रचि चन्द्रिका पीताम्बर सारी ।\nगौर श्याम जोरी बनी शोभा अति भारी ॥\nअगणित बाजे बर बाजें निर्तत सब नारी ।\nकृपानिवास राजै भले दासी बलिहारी ॥" },
-          { id: "aa_i3", label: "राजभोग आरती", raga: "कृपानिवास", text: "आरती जानकी लाल की कीजिये ।\nआनंद कन्द चन्द कोटिन छवि नैन रसिक रस पीजिये ॥\nप्रेम थार कर सकल सौंज भरि समय समय सुख दीजिये ।\nकृपानिवास बिलास भवन मैं युगल रमण रस भीजिये ॥" }
+          { id: "aa_i2", label: "शृंगार आरती", raga: "कृपानिवास", text: "आरति करत श्रृंगार की सोहत पिय प्यारी ।\nसकल सौंज साज साजै सखि कर कंचन थारी ॥\nक्रीट मुकुट रचि चन्द्रिका पीताम्बर सारी ।\nगौर श्याम जोरी बनी शोभा अति भारी ॥\nअगणित बाजे बर बाजें निर्तत सब नारी ।\nकृपानिवास राजै भले दासी बलिहारी ॥" }
         ]
       },
       {
-        id: "aa_2", shortName: "२. संध्या व शयन आरती", title: "संध्या एवं शयन आरती",
+        id: "aa_2", shortName: "२. श्री हनुमान जी की आरती", title: "श्री हनुमान जी की आरती",
         items: [
-          { id: "aa_i4", label: "संध्या आरती", raga: "राग गौरी", text: "आरती साजि सखीजन ल्याई । कनक थार सुकुमार जोति छबि जगमग मंदिर छाई ॥\nबाजत ताल तान बीनादिक घंट मृदंग बजाई । नाचत गावत कंकन किंकिन नूपुर मुख रसनाई ॥\nवारत जलपट प्राण निछावरि हरषि निरखि बलि जाई ।\nकृपानिवास श्री जानकी बल्लभ जैजै धुनि सरसाई ॥" },
-          { id: "aa_i5", label: "शयन आरती", raga: "गुनशीला", text: "शैन आरती करु हर्षाई । युगल सु छबि लखि लखि सुख पाई ॥\nसिय पिय राजत रतन पलंग पर, अंशन भुजा दिये लपटाई ।\nसुमन बर्षि सखि जय जय बोलत, दोउ छबि लखि तृण तोरि सिहाई ।\nगुनशीला रस रंग रंगीली जोरी अचल रहे मन भाई ॥" }
-        ]
-      },
-      {
-        id: "aa_3", shortName: "३. श्री हनुमान जी की आरती", title: "श्री हनुमान जी की आरती",
-        items: [
-          { id: "aa_i6", label: "श्री हनुमत आरती", raga: "कृपानिवास", text: "आरति हनुमत पवन कुँवर की । रसिक अनन्य रामव्रत धर की ॥\nसियपति भक्ति सदन सुख सागर । जुगल उपासक रस गुन नागर ॥\nलंक जारि सिय सुधि लै आये । रघुवर उर आनंद बढ़ाये ॥\nकृपानिवास शरण तुम्हारी । सदा रहहु प्रभु मंगलकारी ॥" }
+          { id: "aa_i6", label: "श्री हनुमत आरती", raga: "कृपानिवास", text: "आरति हनुमत पवन कुँवर की । रसिक अनन्य रामव्रत धर की ॥\nसियपति भक्ति सदन सुख सागर । जुगल उपासक रस गुन नागर ॥" }
         ]
       }
     ];
@@ -1272,13 +1036,13 @@
     // STATE & PERSISTENCE
     // =========================================================================
     function loadSavedSession() {
-      try { return JSON.parse(localStorage.getItem('sr_resume_session_v3') || 'null'); } catch (e) { return null; }
+      try { return JSON.parse(localStorage.getItem('sr_resume_session_v4') || 'null'); } catch (e) { return null; }
     }
     const savedSession = loadSavedSession();
 
     let state = {
       activeTab: (savedSession && savedSession.activeTab) || 'ashtayam',
-      openBookId: (savedSession && savedSession.openBookId) || null, // null = show Granth Library Cards
+      openBookId: (savedSession && savedSession.openBookId) || null,
       sectionIdx: (savedSession && typeof savedSession.sectionIdx === 'number') ? savedSession.sectionIdx : 0,
       readingMode: (savedSession && savedSession.readingMode) || 'section',
       showAllTeeka: false,
@@ -1290,15 +1054,28 @@
       customVanis: JSON.parse(localStorage.getItem('sr_customVanis') || '[]')
     };
 
-    function getAllVaniBooks() { return [...DEFAULT_VANI_BOOKS, ...state.customVanis]; }
-
+    function getAllVaniBooks() {
+      const books = DEFAULT_VANI_BOOKS.map(b => {
+        if (b.id === 'premlata_padavali' && Array.isArray(window.PREMLATA_PARTS) && window.PREMLATA_PARTS.length > 0) {
+          const sortedParts = [...window.PREMLATA_PARTS].sort((a, b) => (a.order || 0) - (b.order || 0));
+          const totalPads = sortedParts.reduce((acc, s) => acc + (s.items ? s.items.length : 0), 0);
+          return {
+            ...b,
+            title: "प्रेमलता पदावली",
+            subtitle: `परमहंस श्री सियालाल शरणजी महाराज 'श्री प्रेमलताजू' • ${totalPads} पद (अखंड पाठ)`,
+            sections: sortedParts
+          };
+        }
+        return b;
+      });
+      return [...books, ...state.customVanis];
+    }
     function getBooksForTab(tab) {
       if (tab === 'ashtayam') return ASHTAYAM_BOOKS;
       if (tab === 'utsav') return UTSAV_BOOKS;
       if (tab === 'vani') return getAllVaniBooks();
       return null;
     }
-
     function getCurrentBook() {
       if (state.activeTab === 'aarti') {
         return { id: 'aarti_sangrah', title: 'रस-प्रेम भरी आरती संग्रह', subtitle: 'प्रातः मंगल से शयन आरती तक', hasTeeka: false, sections: AARTI_SECTIONS };
@@ -1314,22 +1091,16 @@
       saveSessionTimer = setTimeout(() => {
         try {
           const main = document.getElementById('mainScroll');
-          localStorage.setItem('sr_resume_session_v3', JSON.stringify({
-            activeTab: state.activeTab,
-            openBookId: state.openBookId,
-            sectionIdx: state.sectionIdx,
-            readingMode: state.readingMode,
+          localStorage.setItem('sr_resume_session_v4', JSON.stringify({
+            activeTab: state.activeTab, openBookId: state.openBookId,
+            sectionIdx: state.sectionIdx, readingMode: state.readingMode,
             scrollTop: main ? main.scrollTop : 0
           }));
         } catch (e) {}
       }, 150);
     }
-
     function dismissResumeBanner() { document.getElementById('resumeBanner').classList.add('hidden'); }
 
-    // =========================================================================
-    // WAKE LOCK & AUTO-SCROLL
-    // =========================================================================
     let wakeLockSentinel = null, wakeLockDesired = false;
     async function toggleWakeLock() {
       const btn = document.getElementById('btnWakeLock');
@@ -1337,128 +1108,83 @@
       if (wakeLockDesired) {
         wakeLockDesired = false;
         try { if (wakeLockSentinel) { await wakeLockSentinel.release(); wakeLockSentinel = null; } } catch (e) {}
-        btn.classList.remove('wake-btn-active');
-        showToast('स्क्रीन लॉक सामान्य किया गया');
+        btn.classList.remove('wake-btn-active'); showToast('स्क्रीन लॉक सामान्य किया गया');
       } else {
         try {
           wakeLockSentinel = await navigator.wakeLock.request('screen');
-          wakeLockDesired = true;
-          btn.classList.add('wake-btn-active');
-          showToast('स्क्रीन चालू रहेगी');
+          wakeLockDesired = true; btn.classList.add('wake-btn-active'); showToast('स्क्रीन चालू रहेगी');
         } catch (err) { showToast('स्क्रीन चालू रखने की अनुमति नहीं मिल सकी'); }
       }
     }
 
-    const AUTO_SPEEDS = [
-      { label: 'धीमा', pxPerFrame: 0.45 },
-      { label: 'मध्यम', pxPerFrame: 0.95 },
-      { label: 'तेज़', pxPerFrame: 1.7 }
-    ];
+    const AUTO_SPEEDS = [{ label: 'धीमा', pxPerFrame: 0.45 }, { label: 'मध्यम', pxPerFrame: 0.95 }, { label: 'तेज़', pxPerFrame: 1.7 }];
     let autoScrollActive = false, autoSpeedIdx = 0, autoScrollRaf = null, isScrubbing = false;
 
     function stopAutoScroll() {
       if (autoScrollActive) {
-        autoScrollActive = false;
-        cancelAnimationFrame(autoScrollRaf);
+        autoScrollActive = false; cancelAnimationFrame(autoScrollRaf);
         const btn = document.getElementById('btnAutoScroll');
         const speedBtn = document.getElementById('btnAutoSpeed');
         if (btn) { btn.textContent = '▶'; btn.classList.remove('active-play'); }
         if (speedBtn) speedBtn.classList.add('hidden');
       }
     }
-
     function toggleAutoScroll() {
       const main = document.getElementById('mainScroll');
       const btn = document.getElementById('btnAutoScroll');
       const speedBtn = document.getElementById('btnAutoSpeed');
       if (autoScrollActive) { stopAutoScroll(); showToast('ऑटो-स्क्रॉल रोका गया'); return; }
       if (main.scrollHeight <= main.clientHeight + 5) { showToast('यह पृष्ठ पहले से पूरा दिखाई दे रहा है'); return; }
-      autoScrollActive = true;
-      btn.textContent = '⏸';
-      btn.classList.add('active-play');
-      speedBtn.textContent = AUTO_SPEEDS[autoSpeedIdx].label;
-      speedBtn.classList.remove('hidden');
+      autoScrollActive = true; btn.textContent = '⏸'; btn.classList.add('active-play');
+      speedBtn.textContent = AUTO_SPEEDS[autoSpeedIdx].label; speedBtn.classList.remove('hidden');
       let exactTop = main.scrollTop;
       function loop() {
         if (!autoScrollActive) return;
         const maxScroll = main.scrollHeight - main.clientHeight;
         if (main.scrollTop >= maxScroll - 1) { stopAutoScroll(); showToast('पाठ समाप्त हुआ'); return; }
-        exactTop += AUTO_SPEEDS[autoSpeedIdx].pxPerFrame;
-        main.scrollTop = exactTop;
+        exactTop += AUTO_SPEEDS[autoSpeedIdx].pxPerFrame; main.scrollTop = exactTop;
         autoScrollRaf = requestAnimationFrame(loop);
       }
       autoScrollRaf = requestAnimationFrame(loop);
     }
-
     function cycleAutoSpeed() {
       autoSpeedIdx = (autoSpeedIdx + 1) % AUTO_SPEEDS.length;
       document.getElementById('btnAutoSpeed').textContent = AUTO_SPEEDS[autoSpeedIdx].label;
       showToast(`ऑटो-स्क्रॉल गति: ${AUTO_SPEEDS[autoSpeedIdx].label}`);
     }
+    function stepScroll(dir) { stopAutoScroll(); const main = document.getElementById('mainScroll'); main.scrollBy({ top: dir * Math.round(main.clientHeight * 0.62), behavior: 'smooth' }); }
+    function scrollToTopSmooth() { stopAutoScroll(); document.getElementById('mainScroll').scrollTo({ top: 0, behavior: 'smooth' }); }
 
-    function stepScroll(dir) {
-      stopAutoScroll();
-      const main = document.getElementById('mainScroll');
-      main.scrollBy({ top: dir * Math.round(main.clientHeight * 0.62), behavior: 'smooth' });
-    }
-    function scrollToTopSmooth() {
-      stopAutoScroll();
-      document.getElementById('mainScroll').scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    // =========================================================================
-    // UTILITIES & UI ACTIONS
-    // =========================================================================
     function showToast(msg) {
-      const el = document.getElementById('toast');
-      el.textContent = msg;
-      el.classList.add('show');
-      clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+      const el = document.getElementById('toast'); el.textContent = msg; el.classList.add('show');
+      clearTimeout(window._toastTimer); window._toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
     }
-
-    function escapeHtml(str) {
-      return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-    }
-
+    function escapeHtml(str) { return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
     function highlight(text, query) {
       const safe = escapeHtml(text).replace(/\n/g, '<br>');
       if (!query || !query.trim()) return safe;
       const q = query.trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
       return safe.replace(new RegExp(`(${q})`, 'gi'), '<mark class="hl">$1</mark>');
     }
-
     function applyThemeAndFont() {
       const root = document.getElementById('appRoot');
-      root.setAttribute('data-theme', state.theme);
-      root.style.setProperty('--doha-size', state.fontSize + 'px');
-      localStorage.setItem('sr_theme', state.theme);
-      localStorage.setItem('sr_fontSize', state.fontSize);
+      root.setAttribute('data-theme', state.theme); root.style.setProperty('--doha-size', state.fontSize + 'px');
+      localStorage.setItem('sr_theme', state.theme); localStorage.setItem('sr_fontSize', state.fontSize);
     }
-
     function cycleTheme() {
       const order = ['cream', 'light', 'dark'];
       const labels = { cream: 'पारंपरिक पोथी थीम', light: 'दिन थीम', dark: 'रात्रि थीम' };
-      state.theme = order[(order.indexOf(state.theme) + 1) % order.length];
-      applyThemeAndFont();
-      showToast(labels[state.theme]);
+      state.theme = order[(order.indexOf(state.theme) + 1) % order.length]; applyThemeAndFont(); showToast(labels[state.theme]);
     }
-
     function adjustFontSize(delta) {
-      state.fontSize = Math.min(28, Math.max(14, state.fontSize + delta));
-      applyThemeAndFont();
-      showToast(`अक्षर आकार: ${Math.round(state.fontSize)}px`);
+      state.fontSize = Math.min(28, Math.max(14, state.fontSize + delta)); applyThemeAndFont(); showToast(`अक्षर आकार: ${Math.round(state.fontSize)}px`);
     }
-
     function toggleSearch() {
-      const wrap = document.getElementById('searchBarWrap');
-      wrap.classList.toggle('hidden');
-      if (!wrap.classList.contains('hidden')) document.getElementById('searchInput').focus();
-      else clearSearch();
+      const wrap = document.getElementById('searchBarWrap'); wrap.classList.toggle('hidden');
+      if (!wrap.classList.contains('hidden')) document.getElementById('searchInput').focus(); else clearSearch();
     }
     function handleSearch(val) { state.searchQuery = val; renderMain(); }
     function clearSearch() { state.searchQuery = ''; document.getElementById('searchInput').value = ''; renderMain(); }
-
     function openShareAppModal() { document.getElementById('shareAppModal').classList.remove('hidden'); }
     function closeShareAppModal() { document.getElementById('shareAppModal').classList.add('hidden'); }
     function shareAppOnWhatsApp() {
@@ -1466,20 +1192,11 @@
       window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
     }
 
-    // =========================================================================
-    // BOOKMARKS
-    // =========================================================================
     function updateBookmarkBadge() {
-      const badge = document.getElementById('bmBadge');
-      if (!badge) return;
-      if (state.bookmarks.length > 0) {
-        badge.textContent = state.bookmarks.length;
-        badge.classList.remove('hidden');
-      } else badge.classList.add('hidden');
+      const badge = document.getElementById('bmBadge'); if (!badge) return;
+      if (state.bookmarks.length > 0) { badge.textContent = state.bookmarks.length; badge.classList.remove('hidden'); } else badge.classList.add('hidden');
     }
-
     function isBookmarked(id) { return state.bookmarks.some(b => b.id === id); }
-
     function toggleBookmarkById(encodedJson) {
       try {
         const item = JSON.parse(decodeURIComponent(encodedJson));
@@ -1487,190 +1204,81 @@
         if (idx >= 0) { state.bookmarks.splice(idx, 1); showToast('बुकमार्क से हटाया गया'); }
         else { state.bookmarks.unshift(item); showToast('बुकमार्क में सहेजा गया'); }
         localStorage.setItem('sr_bookmarks', JSON.stringify(state.bookmarks));
-        updateBookmarkBadge();
-        renderMain();
+        updateBookmarkBadge(); renderMain();
         const bmModal = document.getElementById('bookmarksModal');
-        if (bmModal && !bmModal.classList.contains('hidden')) {
-          document.getElementById('bookmarksModalBody').innerHTML = renderBookmarksContent();
-        }
+        if (bmModal && !bmModal.classList.contains('hidden')) document.getElementById('bookmarksModalBody').innerHTML = renderBookmarksContent();
       } catch (e) {}
     }
-
     function renderCardActions(bmObj) {
       const saved = isBookmarked(bmObj.id);
-      const payload = encodeURIComponent(JSON.stringify(bmObj));
-      return `<button onclick="toggleBookmarkById('${payload}')" class="card-action-btn ${saved ? 'bookmarked' : ''}" title="${saved ? 'बुकमार्क हटाएँ' : 'बुकमार्क करें'}">${saved ? '★' : '☆'}</button>`;
+      return `<button onclick="toggleBookmarkById('${encodeURIComponent(JSON.stringify(bmObj))}')" class="card-action-btn ${saved ? 'bookmarked' : ''}">${saved ? '★' : '☆'}</button>`;
     }
-
-    function openBookmarksModal() {
-      document.getElementById('bookmarksModalBody').innerHTML = renderBookmarksContent();
-      document.getElementById('bookmarksModal').classList.remove('hidden');
-    }
+    function openBookmarksModal() { document.getElementById('bookmarksModalBody').innerHTML = renderBookmarksContent(); document.getElementById('bookmarksModal').classList.remove('hidden'); }
     function closeBookmarksModal() { document.getElementById('bookmarksModal').classList.add('hidden'); }
-
     function jumpToBookmark(tab, bookId, secIdx, elementId) {
-      closeBookmarksModal();
-      state.activeTab = tab;
-      state.openBookId = bookId || null;
-      state.sectionIdx = secIdx || 0;
-      updateNavButtons();
-      renderMain();
-      requestAnimationFrame(() => {
-        const el = document.getElementById(elementId);
-        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      });
+      closeBookmarksModal(); state.activeTab = tab; state.openBookId = bookId || null; state.sectionIdx = secIdx || 0;
+      updateNavButtons(); renderMain();
+      requestAnimationFrame(() => { const el = document.getElementById(elementId); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' }); });
     }
 
-    // =========================================================================
-    // NAVIGATION & TEEKA TOGGLE
-    // =========================================================================
-    function updateNavButtons() {
-      document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.toggle('active', btn.dataset.tab === state.activeTab));
-    }
-
+    function updateNavButtons() { document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.toggle('active', btn.dataset.tab === state.activeTab)); }
     function switchTab(tab) {
-      stopAutoScroll();
-      state.activeTab = tab;
-      state.openBookId = null; // Open Granth Library List for the tab
-      state.sectionIdx = 0;
-      state.showAllTeeka = false;
-      updateNavButtons();
-      renderMain();
-      document.getElementById('mainScroll').scrollTop = 0;
-      saveReadingSession();
+      stopAutoScroll(); state.activeTab = tab; state.openBookId = null; state.sectionIdx = 0; state.showAllTeeka = false;
+      updateNavButtons(); renderMain(); document.getElementById('mainScroll').scrollTop = 0; saveReadingSession();
     }
-
     function openBook(bookId) {
-      stopAutoScroll();
-      state.openBookId = bookId;
-      state.sectionIdx = 0;
-      state.showAllTeeka = false;
-      state.expandedTeekas = {};
-      renderMain();
-      document.getElementById('mainScroll').scrollTop = 0;
-      saveReadingSession();
+      stopAutoScroll(); state.openBookId = bookId; state.sectionIdx = 0; state.showAllTeeka = false; state.expandedTeekas = {};
+      renderMain(); document.getElementById('mainScroll').scrollTop = 0; saveReadingSession();
     }
-
-    function backToLibrary() {
-      stopAutoScroll();
-      state.openBookId = null;
-      state.sectionIdx = 0;
-      renderMain();
-      document.getElementById('mainScroll').scrollTop = 0;
-      saveReadingSession();
-    }
-
-    function selectSection(idx) {
-      stopAutoScroll();
-      state.sectionIdx = idx;
-      renderMain();
-      document.getElementById('mainScroll').scrollTop = 0;
-      saveReadingSession();
-    }
-
-    function setReadingMode(mode) {
-      stopAutoScroll();
-      state.readingMode = mode;
-      renderMain();
-      document.getElementById('mainScroll').scrollTop = 0;
-      saveReadingSession();
-    }
-
-    function toggleAllTeeka() {
-      state.showAllTeeka = !state.showAllTeeka;
-      state.expandedTeekas = {};
-      renderMain();
-      showToast(state.showAllTeeka ? 'सभी टीका/अर्थ दिखाए गए' : 'सभी टीका/अर्थ छुपाए गए');
-    }
-
+    function backToLibrary() { stopAutoScroll(); state.openBookId = null; state.sectionIdx = 0; renderMain(); document.getElementById('mainScroll').scrollTop = 0; saveReadingSession(); }
+    function selectSection(idx) { stopAutoScroll(); state.sectionIdx = idx; renderMain(); document.getElementById('mainScroll').scrollTop = 0; saveReadingSession(); }
+    function setReadingMode(mode) { stopAutoScroll(); state.readingMode = mode; renderMain(); document.getElementById('mainScroll').scrollTop = 0; saveReadingSession(); }
+    function toggleAllTeeka() { state.showAllTeeka = !state.showAllTeeka; state.expandedTeekas = {}; renderMain(); showToast(state.showAllTeeka ? 'सभी टीका/अर्थ दिखाए गए' : 'सभी टीका/अर्थ छुपाए गए'); }
     function toggleSingleTeeka(itemId) {
       const currentlyOpen = state.showAllTeeka ? state.expandedTeekas[itemId] !== false : !!state.expandedTeekas[itemId];
       state.expandedTeekas[itemId] = !currentlyOpen;
-      const box = document.getElementById(`teeka_${itemId}`);
-      const btn = document.getElementById(`btn_teeka_${itemId}`);
-      if (box && btn) {
-        const nowOpen = !currentlyOpen;
-        box.classList.toggle('hidden', !nowOpen);
-        btn.classList.toggle('open', nowOpen);
-        btn.textContent = nowOpen ? 'टीका छुपाएँ ▲' : 'टीका देखें ▼';
-      }
+      const box = document.getElementById(`teeka_${itemId}`), btn = document.getElementById(`btn_teeka_${itemId}`);
+      if (box && btn) { const nowOpen = !currentlyOpen; box.classList.toggle('hidden', !nowOpen); btn.classList.toggle('open', nowOpen); btn.textContent = nowOpen ? 'टीका छुपाएँ ▲' : 'टीका देखें ▼'; }
     }
-
     function navigateSection(dir) {
-      const book = getCurrentBook();
-      if (!book || !book.sections) return;
-      const next = state.sectionIdx + dir;
-      if (next >= 0 && next < book.sections.length) selectSection(next);
+      const book = getCurrentBook(); if (!book || !book.sections) return;
+      const next = state.sectionIdx + dir; if (next >= 0 && next < book.sections.length) selectSection(next);
     }
-
     function updateDockBar() {
-      const prevBtn = document.getElementById('btnPrevSection');
-      const nextBtn = document.getElementById('btnNextSection');
-      const labelEl = document.getElementById('currentSectionLabel');
+      const prevBtn = document.getElementById('btnPrevSection'), nextBtn = document.getElementById('btnNextSection'), labelEl = document.getElementById('currentSectionLabel');
       const book = getCurrentBook();
       if (!book || !book.sections) {
         const tabNames = { ashtayam: 'अष्टयाम ग्रंथ सूची', utsav: 'उत्सव ग्रंथ सूची', vani: 'आचार्य वाणी सूची', aarti: 'आरती संग्रह' };
-        labelEl.textContent = tabNames[state.activeTab] || 'ग्रंथ सूची';
-        prevBtn.disabled = true;
-        nextBtn.disabled = true;
+        labelEl.textContent = tabNames[state.activeTab] || 'ग्रंथ सूची'; prevBtn.disabled = true; nextBtn.disabled = true;
       } else {
         const curSec = book.sections[state.sectionIdx] || book.sections[0];
-        labelEl.textContent = curSec.shortName;
-        prevBtn.disabled = state.sectionIdx <= 0;
-        nextBtn.disabled = state.sectionIdx >= book.sections.length - 1;
+        labelEl.textContent = curSec.shortName; prevBtn.disabled = state.sectionIdx <= 0; nextBtn.disabled = state.sectionIdx >= book.sections.length - 1;
       }
     }
-
     function syncScrollUI() {
-      const main = document.getElementById('mainScroll');
-      const scrubber = document.getElementById('scrollScrubber');
-      const pctEl = document.getElementById('scrollPercentText');
-      const backTopBtn = document.getElementById('btnBackTop');
+      const main = document.getElementById('mainScroll'), scrubber = document.getElementById('scrollScrubber'), pctEl = document.getElementById('scrollPercentText'), backTopBtn = document.getElementById('btnBackTop');
       const maxScroll = Math.max(0, main.scrollHeight - main.clientHeight);
       const pct = maxScroll > 0 ? Math.min(100, Math.max(0, (main.scrollTop / maxScroll) * 100)) : 0;
-      if (!isScrubbing) scrubber.value = pct;
-      pctEl.textContent = `${Math.round(pct)}%`;
-      if (backTopBtn) backTopBtn.classList.toggle('hidden', main.scrollTop < 180);
-      saveReadingSession();
+      if (!isScrubbing) scrubber.value = pct; pctEl.textContent = `${Math.round(pct)}%`;
+      if (backTopBtn) backTopBtn.classList.toggle('hidden', main.scrollTop < 180); saveReadingSession();
     }
 
-    // =========================================================================
-    // CUSTOM VANI MODAL
-    // =========================================================================
     function openVaniModal() { document.getElementById('vaniModal').classList.remove('hidden'); }
     function closeVaniModal() { document.getElementById('vaniModal').classList.add('hidden'); }
     function saveCustomVani() {
-      const author = document.getElementById('vaniAuthor').value.trim();
-      const title = document.getElementById('vaniTitle').value.trim();
-      const rawBody = document.getElementById('vaniBody').value.trim();
+      const author = document.getElementById('vaniAuthor').value.trim(), title = document.getElementById('vaniTitle').value.trim(), rawBody = document.getElementById('vaniBody').value.trim();
       if (!author || !title || !rawBody) { showToast('कृपया आचार्य, शीर्षक और पाठ भरें'); return; }
-      const blocks = rawBody.split(/\n\s*\n/).map(b => b.trim()).filter(Boolean);
-      const id = 'vani_c_' + Date.now();
-      state.customVanis.push({
-        id, num: "★", title, subtitle: author, hasTeeka: false,
-        sections: [{ id: id + '_s0', shortName: 'संपूर्ण पाठ', title, items: blocks.map((txt, i) => ({ id: `${id}_${i}`, label: `पद ${i + 1}`, text: txt })) }]
-      });
+      const blocks = rawBody.split(/\n\s*\n/).map(b => b.trim()).filter(Boolean), id = 'vani_c_' + Date.now();
+      state.customVanis.push({ id, num: "★", title, subtitle: author, hasTeeka: false, sections: [{ id: id + '_s0', shortName: 'संपूर्ण पाठ', title, items: blocks.map((txt, i) => ({ id: `${id}_${i}`, label: `पद ${i + 1}`, text: txt })) }] });
       localStorage.setItem('sr_customVanis', JSON.stringify(state.customVanis));
-      document.getElementById('vaniAuthor').value = '';
-      document.getElementById('vaniTitle').value = '';
-      document.getElementById('vaniBody').value = '';
-      closeVaniModal();
-      openBook(id);
-      showToast('नई आचार्य वाणी जोड़ी गई');
+      document.getElementById('vaniAuthor').value = ''; document.getElementById('vaniTitle').value = ''; document.getElementById('vaniBody').value = '';
+      closeVaniModal(); openBook(id); showToast('नई आचार्य वाणी जोड़ी गई');
     }
 
     function renderFooter() {
-      return `
-        <footer class="mt-6 mb-2 pt-3 text-center border-t" style="border-color: var(--border-soft);">
-          <p class="font-serif-dev text-[12.5px] font-bold" style="color: var(--text-accent);">॥ श्री जानकीवल्लभो विजयते ॥</p>
-          <p class="text-[11px] mt-0.5 font-medium" style="color: var(--text-secondary);">श्री राम जानकी मंदिर, देवगढ़ (राजसमन्द)</p>
-        </footer>
-      `;
+      return `<footer class="mt-6 mb-2 pt-3 text-center border-t" style="border-color: var(--border-soft);"><p class="font-serif-dev text-[12.5px] font-bold" style="color: var(--text-accent);">॥ श्री जानकीवल्लभो विजयते ॥</p><p class="text-[11px] mt-0.5 font-medium" style="color: var(--text-secondary);">श्री राम जानकी मंदिर, देवगढ़ (राजसमन्द)</p></footer>`;
     }
 
-    // =========================================================================
-    // RENDERERS: GRANTH LIBRARY VIEW & BOOK READER VIEW
-    // =========================================================================
     function renderLibraryView(tabTitle, tabSubtitle, books, showAddVaniBtn) {
       let html = `
         <div class="pothi-banner p-3.5 mb-3.5 text-center">
@@ -1681,7 +1289,6 @@
         </div>
         <div class="space-y-2.5">
       `;
-
       books.forEach(b => {
         html += `
           <div onclick="openBook('${b.id}')" class="granth-card">
@@ -1699,9 +1306,7 @@
           </div>
         `;
       });
-
-      html += `</div>`;
-      return html + renderFooter();
+      return html + `</div>` + renderFooter();
     }
 
     function renderBookReader(book, showBackBtn) {
@@ -1713,39 +1318,22 @@
           <h2 class="font-serif-dev text-[17.5px] font-bold mt-0.5" style="color: var(--text-accent);">${escapeHtml(book.title)}</h2>
           <p class="text-[11.5px] mt-0.5" style="color: var(--text-secondary);">${escapeHtml(book.subtitle)}</p>
           <div class="mt-2.5 flex items-center justify-center gap-2 flex-wrap">
-            ${book.sections.length > 1 ? `
-              <div class="mode-switch">
-                <button class="mode-btn ${state.readingMode === 'section' ? 'active' : ''}" onclick="setReadingMode('section')">प्रसंग अनुसार</button>
-                <button class="mode-btn ${state.readingMode === 'all' ? 'active' : ''}" onclick="setReadingMode('all')">संपूर्ण पाठ</button>
-              </div>
-            ` : ''}
+            ${book.sections.length > 1 ? `<div class="mode-switch"><button class="mode-btn ${state.readingMode === 'section' ? 'active' : ''}" onclick="setReadingMode('section')">प्रसंग अनुसार</button><button class="mode-btn ${state.readingMode === 'all' ? 'active' : ''}" onclick="setReadingMode('all')">संपूर्ण पाठ</button></div>` : ''}
             ${book.hasTeeka ? `<button onclick="toggleAllTeeka()" class="artha-toggle-btn ${state.showAllTeeka ? 'open' : ''}">${state.showAllTeeka ? 'सभी टीका छुपाएँ' : 'सभी टीका देखें'}</button>` : ''}
           </div>
         </div>
       `;
-
       if (book.sections.length > 1) {
         html += `<div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-2 mb-1">`;
-        book.sections.forEach((sec, idx) => {
-          html += `<button class="chapter-chip ${idx === state.sectionIdx ? 'active' : ''}" onclick="selectSection(${idx})">${escapeHtml(sec.shortName)}</button>`;
-        });
+        book.sections.forEach((sec, idx) => { html += `<button class="chapter-chip ${idx === state.sectionIdx ? 'active' : ''}" onclick="selectSection(${idx})">${escapeHtml(sec.shortName)}</button>`; });
         html += `</div>`;
       }
-
-      const secsToRender = (state.readingMode === 'all' || q)
-        ? book.sections.map((s, i) => ({ ...s, origIdx: i }))
-        : [{ ...book.sections[Math.min(state.sectionIdx, book.sections.length - 1)], origIdx: Math.min(state.sectionIdx, book.sections.length - 1) }];
-
+      const secsToRender = (state.readingMode === 'all' || q) ? book.sections.map((s, i) => ({ ...s, origIdx: i })) : [{ ...book.sections[Math.min(state.sectionIdx, book.sections.length - 1)], origIdx: Math.min(state.sectionIdx, book.sections.length - 1) }];
       let count = 0;
       secsToRender.forEach(sec => {
         const items = sec.items.filter(it => !q || it.text.toLowerCase().includes(q) || (it.artha && it.artha.toLowerCase().includes(q)) || (it.label && it.label.toLowerCase().includes(q)));
         if (!items.length) return;
-        html += `
-          <div class="mt-3 mb-2 flex items-center gap-2">
-            <span class="w-1.5 h-5 rounded-full shrink-0" style="background: var(--gold);"></span>
-            <h3 class="font-serif-dev text-[14.5px] font-bold" style="color: var(--text-accent);">${escapeHtml(sec.title)}</h3>
-          </div>
-        `;
+        html += `<div class="mt-3 mb-2 flex items-center gap-2"><span class="w-1.5 h-5 rounded-full shrink-0" style="background: var(--gold);"></span><h3 class="font-serif-dev text-[14.5px] font-bold" style="color: var(--text-accent);">${escapeHtml(sec.title)}</h3></div>`;
         items.forEach(item => {
           count++;
           const isOpen = state.showAllTeeka ? state.expandedTeekas[item.id] !== false : !!state.expandedTeekas[item.id];
@@ -1768,28 +1356,20 @@
           `;
         });
       });
-
       if (!count) html += `<div class="dev-card p-6 text-center my-6 text-[13px]" style="color: var(--text-secondary);">कोई पाठ नहीं मिला।</div>`;
       return html + renderFooter();
     }
 
     function renderBookmarksContent() {
-      if (!state.bookmarks.length) {
-        return `<div class="p-6 text-center"><div class="text-3xl mb-2">🔖</div><p class="font-serif-dev text-[14px] font-semibold">अभी कोई प्रसंग बुकमार्क नहीं किया गया है।</p></div>`;
-      }
+      if (!state.bookmarks.length) return `<div class="p-6 text-center"><div class="text-3xl mb-2">🔖</div><p class="font-serif-dev text-[14px] font-semibold">अभी कोई प्रसंग बुकमार्क नहीं किया गया है।</p></div>`;
       return state.bookmarks.map(item => `
         <article class="dev-card p-3 mb-2.5">
           <div class="flex items-start justify-between gap-2 pb-1.5 mb-2 border-b" style="border-color: var(--border-soft);">
-            <div>
-              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full" style="background: var(--chip-bg); color: var(--chip-text);">${escapeHtml(item.type)}</span>
-              <h4 class="font-serif-dev text-[13.5px] font-bold mt-1">${escapeHtml(item.title)}</h4>
-            </div>
+            <div><span class="text-[10px] font-bold px-2 py-0.5 rounded-full" style="background: var(--chip-bg); color: var(--chip-text);">${escapeHtml(item.type)}</span><h4 class="font-serif-dev text-[13.5px] font-bold mt-1">${escapeHtml(item.title)}</h4></div>
             ${renderCardActions(item)}
           </div>
           <div class="doha-block doha-text text-[15px] mb-2">${escapeHtml(item.content).replace(/\n/g, '<br>')}</div>
-          <div class="flex justify-end">
-            <button onclick="jumpToBookmark('${item.tab}', '${item.bookId || ''}', ${item.secIdx || 0}, '${item.id}')" class="text-[11px] font-semibold px-2.5 py-1 rounded-full" style="background: var(--chip-bg); color: var(--chip-text);">पाठ पर जाएँ →</button>
-          </div>
+          <div class="flex justify-end"><button onclick="jumpToBookmark('${item.tab}', '${item.bookId || ''}', ${item.secIdx || 0}, '${item.id}')" class="text-[11px] font-semibold px-2.5 py-1 rounded-full" style="background: var(--chip-bg); color: var(--chip-text);">पाठ पर जाएँ →</button></div>
         </article>
       `).join('');
     }
@@ -1797,71 +1377,41 @@
     function renderMain() {
       const container = document.getElementById('mainScroll');
       const curBook = getCurrentBook();
-      if (state.activeTab === 'aarti') {
-        container.innerHTML = renderBookReader(curBook, false);
-      } else if (curBook) {
-        container.innerHTML = renderBookReader(curBook, true);
-      } else {
-        if (state.activeTab === 'ashtayam') {
-          container.innerHTML = renderLibraryView('श्री सीताराम अष्टयाम ग्रंथालय', 'आठों प्रहर की दिव्य मानसी सेवा एवं पदावली', ASHTAYAM_BOOKS, false);
-        } else if (state.activeTab === 'utsav') {
-          container.innerHTML = renderLibraryView('उत्सव पदावली संग्रह', 'जन्मोत्सव बधाई एवं श्री मैथिली विवाह पदावली', UTSAV_BOOKS, false);
-        } else if (state.activeTab === 'vani') {
-          container.innerHTML = renderLibraryView('रसिक आचार्य वाणी संग्रह', 'श्रीयुगलप्रिया, ललित माधुरी, ध्यानमञ्जरी एवं प्रेमलता पदावली', getAllVaniBooks(), true);
-        }
+      if (state.activeTab === 'aarti') container.innerHTML = renderBookReader(curBook, false);
+      else if (curBook) container.innerHTML = renderBookReader(curBook, true);
+      else {
+        if (state.activeTab === 'ashtayam') container.innerHTML = renderLibraryView('श्री सीताराम अष्टयाम ग्रंथालय', 'आठों प्रहर की दिव्य मानसी सेवा एवं पदावली', ASHTAYAM_BOOKS, false);
+        else if (state.activeTab === 'utsav') container.innerHTML = renderLibraryView('उत्सव पदावली संग्रह', 'जन्मोत्सव बधाई एवं श्री मैथिली विवाह पदावली', UTSAV_BOOKS, false);
+        else if (state.activeTab === 'vani') container.innerHTML = renderLibraryView('रसिक आचार्य वाणी संग्रह', 'श्रीयुगलप्रिया, ललित माधुरी, अष्टसखी वन्दना एवं प्रेमलता पदावली', getAllVaniBooks(), true);
       }
-      updateDockBar();
-      requestAnimationFrame(syncScrollUI);
+      updateDockBar(); requestAnimationFrame(syncScrollUI);
     }
 
-    // =========================================================================
-    // EVENTS: COPY PROTECTION, SCRUBBER, TOUCH SWIPE
-    // =========================================================================
-    const mainScrollEl = document.getElementById('mainScroll');
-    const scrubberEl = document.getElementById('scrollScrubber');
-
-    function isEditableTarget(el) {
-      return el && (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA' || el.isContentEditable);
-    }
+    const mainScrollEl = document.getElementById('mainScroll'), scrubberEl = document.getElementById('scrollScrubber');
+    function isEditableTarget(el) { return el && (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA' || el.isContentEditable); }
     mainScrollEl.addEventListener('contextmenu', e => { if (!isEditableTarget(e.target)) { e.preventDefault(); showToast('पाठ की सुरक्षा हेतु कॉपी करना बंद है।'); } });
     document.addEventListener('copy', e => { if (!isEditableTarget(e.target)) { e.preventDefault(); showToast('पाठ की सुरक्षा हेतु कॉपी करना बंद है।'); } });
     document.addEventListener('cut', e => { if (!isEditableTarget(e.target)) { e.preventDefault(); showToast('पाठ की सुरक्षा हेतु कॉपी करना बंद है।'); } });
-
     mainScrollEl.addEventListener('scroll', syncScrollUI, { passive: true });
     scrubberEl.addEventListener('input', e => {
-      stopAutoScroll();
-      isScrubbing = true;
-      const val = parseFloat(e.target.value);
-      const maxScroll = Math.max(0, mainScrollEl.scrollHeight - mainScrollEl.clientHeight);
-      mainScrollEl.scrollTop = (val / 100) * maxScroll;
-      document.getElementById('scrollPercentText').textContent = `${Math.round(val)}%`;
+      stopAutoScroll(); isScrubbing = true;
+      const val = parseFloat(e.target.value), maxScroll = Math.max(0, mainScrollEl.scrollHeight - mainScrollEl.clientHeight);
+      mainScrollEl.scrollTop = (val / 100) * maxScroll; document.getElementById('scrollPercentText').textContent = `${Math.round(val)}%`;
     });
     scrubberEl.addEventListener('change', () => { isScrubbing = false; syncScrollUI(); });
 
     let touchStartX = 0, touchStartY = 0;
-    mainScrollEl.addEventListener('touchstart', e => {
-      if (e.touches.length === 1) { touchStartX = e.touches[0].clientX; touchStartY = e.touches[0].clientY; }
-    }, { passive: true });
+    mainScrollEl.addEventListener('touchstart', e => { if (e.touches.length === 1) { touchStartX = e.touches[0].clientX; touchStartY = e.touches[0].clientY; } }, { passive: true });
     mainScrollEl.addEventListener('touchend', e => {
       if (e.changedTouches.length === 1) {
-        const dx = e.changedTouches[0].clientX - touchStartX;
-        const dy = e.changedTouches[0].clientY - touchStartY;
+        const dx = e.changedTouches[0].clientX - touchStartX, dy = e.changedTouches[0].clientY - touchStartY;
         if (Math.abs(dx) > 65 && Math.abs(dx) > Math.abs(dy) * 1.6) navigateSection(dx < 0 ? 1 : -1);
       }
     }, { passive: true });
 
-    // Initialize App
-    applyThemeAndFont();
-    updateNavButtons();
-    updateBookmarkBadge();
-    renderMain();
-
+    applyThemeAndFont(); updateNavButtons(); updateBookmarkBadge(); renderMain();
     if (savedSession && (savedSession.scrollTop > 20 || savedSession.openBookId)) {
-      requestAnimationFrame(() => {
-        if (typeof savedSession.scrollTop === 'number') mainScrollEl.scrollTop = savedSession.scrollTop;
-        syncScrollUI();
-        document.getElementById('resumeBanner').classList.remove('hidden');
-      });
+      requestAnimationFrame(() => { if (typeof savedSession.scrollTop === 'number') mainScrollEl.scrollTop = savedSession.scrollTop; syncScrollUI(); document.getElementById('resumeBanner').classList.remove('hidden'); });
     }
   </script>
 </body>
