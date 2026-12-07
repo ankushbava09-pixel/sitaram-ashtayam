@@ -439,6 +439,10 @@
   <script src="aarti.js"></script>
   <script src="yugalpriya.js"></script>
   <script src="agradas_ashtayam.js"></script>
+  <script src="agradas_padavali_1.js"></script>
+  <script src="agradas_padavali_2.js"></script>
+  <script src="agradas_padavali_3.js"></script>
+  <script src="agradas_padavali_4.js"></script>
   <script src="nabha_1.js"></script>
   <script src="nabha_2.js"></script>
   <script src="nabha_3.js"></script>
@@ -677,6 +681,18 @@
           {
             id: "nb_placeholder", shortName: "रामाष्टयाम", title: "श्री नाभादास जी कृत रामाष्टयाम",
             items: [{ id: "nb_0", label: "सूचना", text: "कृपया nabha_1.js से nabha_5.js फ़ाइलें अपलोड करें।" }]
+          }
+        ]
+      },
+      {
+        id: "agradas_ashtayam_padavali", num: "५",
+        title: "श्री अग्रस्वामी अष्टयाम पदावली",
+        subtitle: "स्वामी श्रीअग्रदेवाचार्य जी कृत • अष्टयाम एवं उत्सव पदावली (पद १–१२९)",
+        hasTeeka: false,
+        sections: [
+          {
+            id: "agp_placeholder", shortName: "अग्रस्वामी पदावली", title: "श्री अग्रस्वामी अष्टयाम पदावली",
+            items: [{ id: "agp_0", label: "सूचना", text: "कृपया agradas_padavali_1.js से agradas_padavali_4.js फ़ाइलें अपलोड करें।" }]
           }
         ]
       }
@@ -1129,6 +1145,10 @@
         }
         if (b.id === 'nabha_ramashtayam' && Array.isArray(window.NABHA_PARTS) && window.NABHA_PARTS.length > 0) {
           const sorted = [...window.NABHA_PARTS].sort((a, b) => (a.order || 0) - (b.order || 0));
+          return { ...b, sections: sorted };
+        }
+        if (b.id === 'agradas_ashtayam_padavali' && Array.isArray(window.AGRADAS_PADAVALI_PARTS) && window.AGRADAS_PADAVALI_PARTS.length > 0) {
+          const sorted = [...window.AGRADAS_PADAVALI_PARTS].sort((a, b) => (a.order || 0) - (b.order || 0));
           return { ...b, sections: sorted };
         }
         return b;
