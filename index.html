@@ -471,6 +471,7 @@
   <script src="vivah_8.js"></script>
   <script src="vivah_9.js"></script>
   <script src="vivah_10.js"></script>
+  <script src="vivah_ras_padavali.js"></script>
   <script src="premlata_1.js"></script>
   <script src="premlata_2.js"></script>
   <script src="premlata_3.js"></script>
@@ -948,6 +949,18 @@
             ]
           }
         ]
+      },
+      {
+        id: "vivah_ras_padavali", num: "३",
+        title: "श्री सीताराम विवाह-रस पदावली",
+        subtitle: "श्री राम जानकी मंदिर, देवगढ़ • ६ खंड (२० पद) एवं १० विवाह बधाई लोकगीत",
+        hasTeeka: false,
+        sections: [
+          {
+            id: "vr_placeholder", shortName: "विवाह-रस पदावली", title: "श्री सीताराम विवाह-रस पदावली",
+            items: [{ id: "vr_0", label: "सूचना", text: "कृपया vivah_ras_padavali.js फ़ाइल अपलोड करें।" }]
+          }
+        ]
       }
     ];
 
@@ -1165,6 +1178,9 @@
           const sorted = [...window.VIVAH_PARTS].sort((a, b) => (a.order || 0) - (b.order || 0));
           const total = sorted.reduce((acc, s) => acc + (s.items ? s.items.length : 0), 0);
           return { ...b, subtitle: `स्वामी श्रीसीतारामशरण जी महाराज (लक्ष्मण किला) • ${total} पद (अखंड पाठ)`, sections: sorted };
+        }
+        if (b.id === 'vivah_ras_padavali' && Array.isArray(window.VIVAH_RAS_SECTIONS) && window.VIVAH_RAS_SECTIONS.length > 0) {
+          return { ...b, sections: window.VIVAH_RAS_SECTIONS };
         }
         return b;
       });
@@ -1479,8 +1495,8 @@
       if (state.activeTab === 'aarti') container.innerHTML = renderBookReader(curBook, false);
       else if (curBook) container.innerHTML = renderBookReader(curBook, true);
       else {
-        if (state.activeTab === 'ashtayam') container.innerHTML = renderLibraryView('श्री सीताराम अष्टयाम ग्रंथालय', 'आठों प्रहर की दिव्य मानसी सेवा एवं पदावली', ASHTAYAM_BOOKS, false);
-        else if (state.activeTab === 'utsav') container.innerHTML = renderLibraryView('उत्सव पदावली संग्रह', 'जन्मोत्सव बधाई एवं श्री मैथिली विवाह पदावली', UTSAV_BOOKS, false);
+        if (state.activeTab === 'ashtayam') container.innerHTML = renderLibraryView('श्री सीताराम अष्टयाम ग्रंथालय', 'आठों प्रहर की दिव्य मानसी सेवा एवं पदावली', getAllAshtayamBooks(), false);
+        else if (state.activeTab === 'utsav') container.innerHTML = renderLibraryView('उत्सव पदावली संग्रह', 'जन्मोत्सव बधाई एवं श्री मैथिली विवाह पदावली', getAllUtsavBooks(), false);
         else if (state.activeTab === 'vani') container.innerHTML = renderLibraryView('रसिक आचार्य वाणी संग्रह', 'श्रीयुगलप्रिया, ललित माधुरी, अष्टसखी वन्दना एवं प्रेमलता पदावली', getAllVaniBooks(), true);
       }
       updateDockBar(); requestAnimationFrame(syncScrollUI);
