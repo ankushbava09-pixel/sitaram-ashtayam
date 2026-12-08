@@ -23,24 +23,26 @@
 
   <style>
     :root {
-      --bg-app: #F6ECD7;
-      --bg-card: #FFFBF0;
-      --bg-surface: #EFE1C4;
-      --bg-header-grad: linear-gradient(135deg, #5C0F12 0%, #8C1D18 55%, #A63A14 100%);
-      --text-primary: #2A160C;
-      --text-secondary: #68442E;
-      --text-accent: #8C1D18;
-      --border-soft: #DFC69B;
-      --border-gold: #C8962E;
-      --gold: #C8962E;
-      --chip-bg: #EFE0C1;
-      --chip-text: #6B1214;
-      --chip-active-bg: #8C1D18;
+      --bg-app: #F8F0DF;
+      --bg-card: #FFFDF7;
+      --bg-surface: #F2E4C8;
+      --bg-header-grad: linear-gradient(135deg, #4A0B0E 0%, #7C1519 52%, #9B2C16 100%);
+      --text-primary: #261209;
+      --text-secondary: #6B442B;
+      --text-accent: #7C1519;
+      --border-soft: #E3CBA0;
+      --border-gold: #C9952C;
+      --gold: #C9952C;
+      --gold-light: #F6DF9F;
+      --chip-bg: #F3E4C6;
+      --chip-text: #651013;
+      --chip-active-bg: linear-gradient(135deg, #7C1519, #A32E14);
       --chip-active-text: #FFFDF5;
-      --nav-bg: #FCF4E3;
-      --nav-active-pill: #F5DEC0;
-      --dock-bg: rgba(252, 244, 227, 0.96);
-      --fab-bg: rgba(255, 251, 240, 0.94);
+      --nav-bg: rgba(255, 250, 238, 0.97);
+      --nav-active-pill: linear-gradient(135deg, #F6E2BA, #EED096);
+      --dock-bg: rgba(253, 246, 232, 0.96);
+      --fab-bg: rgba(255, 253, 247, 0.95);
+      --shadow-card: 0 4px 16px rgba(92, 46, 18, 0.08);
       --doha-size: 17.5px;
     }
 
@@ -48,42 +50,46 @@
       --bg-app: #F8FAFC;
       --bg-card: #FFFFFF;
       --bg-surface: #F1F5F9;
-      --bg-header-grad: linear-gradient(135deg, #7C2D12 0%, #B45309 100%);
+      --bg-header-grad: linear-gradient(135deg, #6B1D14 0%, #A63A14 100%);
       --text-primary: #1E293B;
       --text-secondary: #526072;
       --text-accent: #9A3412;
       --border-soft: #E2E8F0;
       --border-gold: #D97706;
       --gold: #D97706;
+      --gold-light: #FDE68A;
       --chip-bg: #E2E8F0;
       --chip-text: #334155;
-      --chip-active-bg: #9A3412;
+      --chip-active-bg: linear-gradient(135deg, #9A3412, #C2410C);
       --chip-active-text: #FFFFFF;
-      --nav-bg: #FFFFFF;
+      --nav-bg: rgba(255, 255, 255, 0.97);
       --nav-active-pill: #FFEDD5;
       --dock-bg: rgba(255, 255, 255, 0.96);
-      --fab-bg: rgba(255, 255, 255, 0.94);
+      --fab-bg: rgba(255, 255, 255, 0.95);
+      --shadow-card: 0 4px 14px rgba(15, 23, 42, 0.06);
     }
 
     [data-theme="dark"] {
-      --bg-app: #15110E;
-      --bg-card: #211A15;
-      --bg-surface: #2B221B;
-      --bg-header-grad: linear-gradient(135deg, #2B0B0C 0%, #4E1812 100%);
-      --text-primary: #F2E6D5;
-      --text-secondary: #BCA58E;
-      --text-accent: #EAB308;
-      --border-soft: #3D3026;
-      --border-gold: #B48324;
-      --gold: #D99B26;
-      --chip-bg: #2E241D;
-      --chip-text: #E5D3BE;
-      --chip-active-bg: #D97706;
-      --chip-active-text: #15110E;
-      --nav-bg: #1C1612;
-      --nav-active-pill: #3A2718;
-      --dock-bg: rgba(33, 26, 21, 0.96);
-      --fab-bg: rgba(43, 34, 27, 0.94);
+      --bg-app: #140F0C;
+      --bg-card: #1F1813;
+      --bg-surface: #2A2019;
+      --bg-header-grad: linear-gradient(135deg, #24080A 0%, #4E1412 100%);
+      --text-primary: #F5E9D6;
+      --text-secondary: #C2AA91;
+      --text-accent: #F0B93A;
+      --border-soft: #3D2F24;
+      --border-gold: #B88628;
+      --gold: #DFA32C;
+      --gold-light: #5C4218;
+      --chip-bg: #2D221B;
+      --chip-text: #EAD9C3;
+      --chip-active-bg: linear-gradient(135deg, #B45309, #D97706);
+      --chip-active-text: #140F0C;
+      --nav-bg: rgba(26, 20, 16, 0.97);
+      --nav-active-pill: #3E2A19;
+      --dock-bg: rgba(31, 24, 19, 0.96);
+      --fab-bg: rgba(42, 32, 25, 0.95);
+      --shadow-card: 0 4px 18px rgba(0, 0, 0, 0.35);
     }
 
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -91,34 +97,55 @@
     body {
       margin: 0; padding: 0;
       font-family: 'Noto Sans Devanagari', 'Kohinoor Devanagari', 'Nirmala UI', 'Mangal', sans-serif;
-      background: #1A1411; color: var(--text-primary);
+      background: #1A120E; color: var(--text-primary);
       min-height: 100vh; display: flex; justify-content: center; align-items: center; overflow-x: hidden;
     }
 
     .font-serif-dev { font-family: 'Noto Serif Devanagari', 'Kohinoor Devanagari', 'Nirmala UI', 'Mangal', Georgia, serif; }
 
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
     .phone-frame {
       width: 100%; height: 100vh; height: 100dvh;
       background-color: var(--bg-app);
-      background-image: radial-gradient(rgba(200, 150, 46, 0.06) 1px, transparent 0);
-      background-size: 20px 20px;
+      background-image:
+        radial-gradient(rgba(201, 149, 44, 0.08) 1px, transparent 0),
+        radial-gradient(rgba(124, 21, 25, 0.03) 1px, transparent 0);
+      background-size: 22px 22px;
+      background-position: 0 0, 11px 11px;
       display: flex; flex-direction: column; position: relative; overflow: hidden;
       transition: background-color 0.25s ease, color 0.25s ease;
     }
 
+    /* Responsive Tablet & Desktop View */
     @media (min-width: 640px) {
-      body { background: radial-gradient(circle at top, #31231B 0%, #120D0A 100%); padding: 16px 0; }
+      body {
+        background: radial-gradient(circle at top, #3B1A14 0%, #140B08 100%);
+        padding: 18px;
+      }
       .phone-frame {
-        width: 430px; height: min(870px, 95vh); border-radius: 36px;
-        border: 8px solid #2A201A;
-        box-shadow: 0 28px 70px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(212, 175, 55, 0.22);
+        width: min(680px, 94vw);
+        height: min(900px, 94vh);
+        border-radius: 28px;
+        border: 3px solid rgba(201, 149, 44, 0.45);
+        box-shadow: 0 30px 80px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 232, 179, 0.12);
       }
     }
 
     .app-header {
       background: var(--bg-header-grad); color: #FFFDF5;
-      padding: 10px 12px 11px 14px; border-bottom: 2px solid var(--border-gold);
-      box-shadow: 0 4px 14px rgba(60, 12, 12, 0.25); z-index: 20; flex-shrink: 0;
+      padding: 11px 14px 12px 14px;
+      border-bottom: 2.5px solid var(--border-gold);
+      box-shadow: 0 6px 20px rgba(58, 10, 12, 0.32);
+      z-index: 20; flex-shrink: 0; position: relative;
+    }
+    .app-header::after {
+      content: ""; position: absolute; left: 0; right: 0; bottom: -5px; height: 2px;
+      background: linear-gradient(90deg, transparent, rgba(246, 223, 159, 0.6), transparent);
+      pointer-events: none;
     }
 
     .wake-btn-active {
@@ -127,13 +154,13 @@
     }
 
     .resume-banner {
-      background-color: var(--bg-surface); border-bottom: 1px solid var(--border-soft);
+      background: var(--bg-surface); border-bottom: 1px solid var(--border-soft);
       color: var(--text-primary); padding: 7px 14px; font-size: 12px;
       display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-shrink: 0; z-index: 18;
     }
 
     .app-scroll {
-      flex: 1; overflow-y: auto; overflow-x: hidden; padding-bottom: 28px; position: relative;
+      flex: 1; overflow-y: auto; overflow-x: hidden; padding-bottom: 32px; position: relative;
       user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
     }
     input, textarea, select { user-select: text; -webkit-user-select: text; -webkit-touch-callout: default; }
@@ -142,63 +169,105 @@
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
-    .dev-card {
-      background-color: var(--bg-card); border: 1px solid var(--border-soft);
-      border-radius: 14px; box-shadow: 0 3px 10px rgba(92, 52, 24, 0.07); position: relative;
-    }
-
+    /* Royal Hero Banner on Library Screens */
     .pothi-banner {
-      background: linear-gradient(180deg, var(--bg-surface) 0%, var(--bg-card) 100%);
-      border: 1.5px solid var(--border-gold); border-radius: 16px;
-      box-shadow: inset 0 0 0 3px var(--bg-card), inset 0 0 0 4px rgba(200, 150, 46, 0.35), 0 4px 12px rgba(92, 52, 24, 0.08);
+      background: linear-gradient(160deg, var(--bg-card) 0%, var(--bg-surface) 100%);
+      border: 1.5px solid var(--border-gold);
+      border-radius: 20px;
+      box-shadow: inset 0 0 0 3px var(--bg-card), inset 0 0 0 4px rgba(201, 149, 44, 0.35), 0 8px 24px rgba(92, 46, 18, 0.1);
+      animation: fadeSlideUp 0.28s ease-out;
+      position: relative; overflow: hidden;
     }
 
+    .deity-medallion {
+      width: 78px; height: 78px; border-radius: 50%;
+      padding: 3px;
+      background: linear-gradient(135deg, #F6DF9F, #C9952C, #7C1519);
+      box-shadow: 0 6px 18px rgba(124, 21, 25, 0.25);
+      margin: 4px auto 8px auto;
+    }
+    .deity-medallion img {
+      width: 100%; height: 100%; border-radius: 50%; object-fit: cover;
+      border: 2px solid var(--bg-card); display: block;
+    }
+
+    .prahar-pill {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 3px 11px; border-radius: 999px;
+      font-size: 11px; font-weight: 700;
+      background: var(--chip-bg); color: var(--text-accent);
+      border: 1px solid rgba(201, 149, 44, 0.45);
+      margin-bottom: 6px;
+    }
+
+    /* Premium Granth / Section Cards */
     .granth-card {
       background: linear-gradient(135deg, var(--bg-card) 0%, var(--bg-surface) 100%);
-      border: 1.5px solid var(--border-soft); border-left: 5px solid var(--text-accent);
-      border-radius: 14px; padding: 13px 14px; cursor: pointer;
-      display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      box-shadow: 0 3px 10px rgba(92, 52, 24, 0.07); transition: transform 0.16s ease, border-color 0.2s ease;
+      border: 1px solid var(--border-soft);
+      border-left: 5px solid var(--text-accent);
+      border-radius: 16px; padding: 14px 15px; cursor: pointer;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      box-shadow: var(--shadow-card);
+      transition: transform 0.16s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+      animation: fadeSlideUp 0.25s ease-out;
     }
     .granth-card:active { transform: scale(0.985); }
-    .granth-card:hover { border-color: var(--border-gold); }
+    .granth-card:hover {
+      border-color: var(--border-gold);
+      box-shadow: 0 8px 22px rgba(124, 21, 25, 0.12);
+    }
 
     .granth-num-badge {
-      width: 32px; height: 32px; border-radius: 50%;
-      background: linear-gradient(135deg, #8C1D18, #C8962E); color: #FFFDF5;
-      font-family: 'Noto Serif Devanagari', serif; font-weight: 700; font-size: 13px;
+      width: 36px; height: 36px; border-radius: 12px;
+      background: linear-gradient(135deg, #7C1519 0%, #C9952C 100%);
+      color: #FFFDF5;
+      font-family: 'Noto Serif Devanagari', serif; font-weight: 700; font-size: 14px;
       display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+      box-shadow: 0 3px 8px rgba(124, 21, 25, 0.25);
+    }
+
+    /* Premium Pothi Reading Cards */
+    .dev-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-top: 2.5px solid rgba(201, 149, 44, 0.55);
+      border-radius: 16px;
+      box-shadow: var(--shadow-card);
+      position: relative;
+      animation: fadeSlideUp 0.22s ease-out;
     }
 
     .doha-text {
       font-family: 'Noto Serif Devanagari', 'Kohinoor Devanagari', 'Nirmala UI', 'Mangal', Georgia, serif;
-      font-size: var(--doha-size); line-height: 1.9; color: var(--text-primary);
+      font-size: var(--doha-size); line-height: 1.95; color: var(--text-primary);
     }
-    .doha-block { padding-left: 12px; border-left: 3px solid var(--gold); }
+    .doha-block { padding-left: 13px; border-left: 3px solid var(--gold); }
 
     .chapter-chip {
-      background-color: var(--chip-bg); color: var(--chip-text);
+      background: var(--chip-bg); color: var(--chip-text);
       border: 1px solid var(--border-soft); border-radius: 999px;
-      padding: 5px 12px; font-size: 12px; font-weight: 600; white-space: nowrap; cursor: pointer;
+      padding: 6px 13px; font-size: 12px; font-weight: 600; white-space: nowrap; cursor: pointer;
+      transition: all 0.18s ease;
     }
     .chapter-chip.active {
-      background-color: var(--chip-active-bg); color: var(--chip-active-text);
-      border-color: var(--border-gold); box-shadow: 0 2px 6px rgba(140, 29, 24, 0.22);
+      background: var(--chip-active-bg); color: var(--chip-active-text);
+      border-color: var(--border-gold); box-shadow: 0 3px 10px rgba(124, 21, 25, 0.25);
     }
 
     .mode-switch {
       display: inline-flex; background-color: var(--chip-bg);
-      border: 1px solid var(--border-soft); border-radius: 999px; padding: 2px;
+      border: 1px solid var(--border-soft); border-radius: 999px; padding: 3px;
     }
     .mode-btn {
-      font-size: 11.5px; font-weight: 600; padding: 4px 12px; border-radius: 999px;
+      font-size: 11.5px; font-weight: 600; padding: 4px 13px; border-radius: 999px;
       border: none; background: transparent; color: var(--text-secondary); cursor: pointer;
+      transition: all 0.18s ease;
     }
-    .mode-btn.active { background-color: var(--chip-active-bg); color: var(--chip-active-text); }
+    .mode-btn.active { background: var(--chip-active-bg); color: var(--chip-active-text); }
 
     .reading-dock {
       background: var(--dock-bg); border-top: 1.5px solid var(--border-soft);
-      backdrop-filter: blur(8px); padding: 6px 12px; flex-shrink: 0; z-index: 22;
+      backdrop-filter: blur(10px); padding: 7px 14px; flex-shrink: 0; z-index: 22;
     }
 
     input[type="range"].scroll-scrubber {
@@ -207,70 +276,189 @@
     }
     input[type="range"].scroll-scrubber::-webkit-slider-thumb {
       -webkit-appearance: none; appearance: none; width: 16px; height: 16px; border-radius: 50%;
-      background: var(--text-accent); border: 2px solid #FFFDF8; box-shadow: 0 1px 4px rgba(0,0,0,0.3); cursor: pointer;
+      background: var(--text-accent); border: 2px solid #FFFDF8; box-shadow: 0 1px 5px rgba(0,0,0,0.3); cursor: pointer;
     }
 
     .dock-nav-btn {
-      display: inline-flex; align-items: center; gap: 3px; padding: 5px 10px;
+      display: inline-flex; align-items: center; gap: 3px; padding: 5px 11px;
       border-radius: 999px; font-size: 12px; font-weight: 600;
       background-color: var(--chip-bg); color: var(--chip-text); border: 1px solid var(--border-soft); cursor: pointer;
     }
     .dock-nav-btn:disabled { opacity: 0.4; cursor: not-allowed; }
 
     .floating-scroll-panel {
-      position: absolute; right: 8px; bottom: 146px;
+      position: absolute; right: 8px; bottom: 148px;
       display: flex; flex-direction: column; align-items: center; gap: 6px; z-index: 25;
     }
     .fab-mini {
-      width: 34px; height: 34px; border-radius: 50%; background: var(--fab-bg); color: var(--text-accent);
-      border: 1px solid var(--border-gold); box-shadow: 0 3px 10px rgba(0,0,0,0.14);
+      width: 35px; height: 35px; border-radius: 50%; background: var(--fab-bg); color: var(--text-accent);
+      border: 1.5px solid var(--border-gold); box-shadow: 0 4px 12px rgba(0,0,0,0.15);
       display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 13px; font-weight: 700;
+      transition: transform 0.15s ease;
     }
+    .fab-mini:active { transform: scale(0.92); }
     .fab-mini.active-play { background: var(--text-accent); color: #FFFFFF; }
     .speed-pill {
-      font-size: 9.5px; font-weight: 700; padding: 2px 6px; border-radius: 999px;
+      font-size: 9.5px; font-weight: 700; padding: 2px 7px; border-radius: 999px;
       background: var(--text-accent); color: #FFFFFF; cursor: pointer;
     }
 
     .card-action-btn {
       padding: 4px 8px; border-radius: 999px; color: var(--text-secondary);
-      cursor: pointer; font-size: 17px; line-height: 1; border: none; background: transparent;
+      cursor: pointer; font-size: 18px; line-height: 1; border: none; background: transparent;
     }
     .card-action-btn.bookmarked { color: #D97706; }
 
     .bottom-nav {
-      background-color: var(--nav-bg); border-top: 1.5px solid var(--border-gold);
-      display: grid; grid-template-columns: repeat(4, 1fr); padding: 5px 4px 7px 4px; flex-shrink: 0; z-index: 20;
+      background: var(--nav-bg); border-top: 2px solid var(--border-gold);
+      backdrop-filter: blur(10px);
+      display: grid; grid-template-columns: repeat(4, 1fr); padding: 6px 6px 8px 6px; flex-shrink: 0; z-index: 20;
+      box-shadow: 0 -4px 16px rgba(92, 46, 18, 0.08);
     }
     .nav-btn {
-      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
       background: transparent; border: none; color: var(--text-secondary); font-size: 11px; font-weight: 600; cursor: pointer; padding: 2px 0;
+      transition: color 0.18s ease;
     }
-    .nav-btn .nav-pill { padding: 3px 14px; border-radius: 999px; display: flex; align-items: center; justify-content: center; }
+    .nav-btn .nav-pill {
+      padding: 4px 16px; border-radius: 999px; display: flex; align-items: center; justify-content: center;
+      transition: all 0.2s ease;
+    }
     .nav-btn.active { color: var(--text-accent); font-weight: 700; }
-    .nav-btn.active .nav-pill { background-color: var(--nav-active-pill); box-shadow: inset 0 0 0 1px rgba(200, 150, 46, 0.35); }
+    .nav-btn.active .nav-pill {
+      background: var(--nav-active-pill);
+      box-shadow: inset 0 0 0 1px rgba(201, 149, 44, 0.5), 0 2px 6px rgba(124, 21, 25, 0.12);
+    }
 
     .toast-bar {
-      position: absolute; bottom: 148px; left: 50%; transform: translateX(-50%) translateY(16px);
+      position: absolute; bottom: 150px; left: 50%; transform: translateX(-50%) translateY(16px);
       background: #2A160C; color: #FFFBF0; border: 1px solid var(--border-gold);
-      padding: 7px 15px; border-radius: 999px; font-size: 12px; opacity: 0; pointer-events: none;
+      padding: 8px 16px; border-radius: 999px; font-size: 12px; opacity: 0; pointer-events: none;
       transition: all 0.25s ease; z-index: 60; white-space: nowrap;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.3);
     }
     .toast-bar.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
     mark.hl { background: #FDE047; color: #1C1917; border-radius: 3px; padding: 0 2px; }
 
     .artha-box {
-      margin-top: 10px; padding: 10px 12px; border-radius: 10px;
+      margin-top: 10px; padding: 11px 13px; border-radius: 12px;
       background-color: var(--bg-surface); border: 1px dashed var(--border-gold);
-      font-size: 14.5px; line-height: 1.8; color: var(--text-primary);
+      font-size: 14.5px; line-height: 1.85; color: var(--text-primary);
     }
     .artha-toggle-btn {
       display: inline-flex; align-items: center; gap: 4px; font-size: 11.5px; font-weight: 600;
-      padding: 4px 10px; border-radius: 999px; background-color: var(--chip-bg); color: var(--chip-text);
+      padding: 4px 11px; border-radius: 999px; background-color: var(--chip-bg); color: var(--chip-text);
       border: 1px solid var(--border-gold); cursor: pointer;
     }
-    .artha-toggle-btn.open { background-color: var(--chip-active-bg); color: var(--chip-active-text); }
+    .artha-toggle-btn.open { background: var(--chip-active-bg); color: var(--chip-active-text); }
+
+    /* Golden Reading Progress Bar */
+    .reading-progress-bar {
+      height: 2.5px;
+      width: 0%;
+      background: linear-gradient(90deg, #C9952C, #F6DF9F, #C9952C);
+      transition: width 0.12s linear;
+      flex-shrink: 0;
+      z-index: 21;
+    }
+
+    /* Subtle Floral Corner Ornaments */
+    .floral-corner {
+      position: absolute;
+      width: 26px;
+      height: 26px;
+      color: var(--gold);
+      opacity: 0.45;
+      pointer-events: none;
+    }
+    .floral-tl { top: 6px; left: 6px; }
+    .floral-tr { top: 6px; right: 6px; transform: scaleX(-1); }
+    .floral-bl { bottom: 6px; left: 6px; transform: scaleY(-1); }
+    .floral-br { bottom: 6px; right: 6px; transform: scale(-1, -1); }
+
+    /* Focus Mode (Ekagra Pathan Mode) */
+    .focus-mode .app-header,
+    .focus-mode .bottom-nav,
+    .focus-mode .resume-banner {
+      display: none !important;
+    }
+    .focus-mode .doha-text {
+      line-height: 2.15;
+    }
+    .exit-focus-btn {
+      position: absolute;
+      top: 10px;
+      right: 12px;
+      z-index: 35;
+      background: rgba(124, 21, 25, 0.92);
+      color: #FFFDF5;
+      border: 1.5px solid var(--border-gold);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 11.5px;
+      font-weight: 700;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+      cursor: pointer;
+    }
+
+    /* Center-Aligned Reading Option */
+    .text-centered .doha-block {
+      text-align: center;
+      border-left: none;
+      padding-left: 0;
+      padding-top: 6px;
+    }
+
+    /* Nitya Path Shortcuts & Daily Doha */
+    .shortcut-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border-gold);
+      color: var(--text-accent);
+      border-radius: 12px;
+      padding: 6px 10px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      box-shadow: 0 2px 6px rgba(92, 46, 18, 0.06);
+      transition: transform 0.15s ease;
+    }
+    .shortcut-btn:active { transform: scale(0.96); }
+
+    .daily-doha-box {
+      background: linear-gradient(135deg, var(--bg-card) 0%, var(--bg-surface) 100%);
+      border: 1px dashed var(--border-gold);
+      border-radius: 14px;
+      padding: 11px 14px;
+      margin-bottom: 14px;
+      text-align: center;
+    }
+
+    .reader-tool-btn {
+      display: inline-flex; align-items: center; gap: 4px;
+      font-size: 11px; font-weight: 700;
+      padding: 4px 10px; border-radius: 999px;
+      background: var(--chip-bg); color: var(--chip-text);
+      border: 1px solid var(--border-soft); cursor: pointer;
+    }
+    .reader-tool-btn.active {
+      background: var(--chip-active-bg); color: var(--chip-active-text);
+      border-color: var(--border-gold);
+    }
+
+    .audio-player-wrap {
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border-soft);
+    }
+    .audio-player-wrap audio {
+      width: 100%;
+      height: 36px;
+      border-radius: 999px;
+    }
   </style>
 </head>
 <body>
@@ -308,6 +496,9 @@
           <button onclick="cycleTheme()" title="थीम बदलें" class="p-1.5 rounded-full hover:bg-white/15 transition">
             <svg class="w-[17px] h-[17px]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"></circle><path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/></svg>
           </button>
+          <button onclick="openMandirInfoModal()" title="मंदिर एवं ऐप परिचय" class="p-1.5 rounded-full hover:bg-white/15 transition">
+            <svg class="w-[17px] h-[17px]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 8h.01M12 12v4"/></svg>
+          </button>
           <button onclick="openShareAppModal()" title="ऐप शेयर / होम स्क्रीन पर जोड़ें" class="p-1.5 rounded-full hover:bg-white/15 transition">
             <svg class="w-[16px] h-[16px]" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/></svg>
           </button>
@@ -321,6 +512,8 @@
         </div>
       </div>
     </header>
+    <div id="readingProgressBar" class="reading-progress-bar"></div>
+    <button id="btnExitFocus" onclick="toggleFocusMode()" class="exit-focus-btn hidden">✕ एकाग्र मोड बंद करें</button>
 
     <div id="resumeBanner" class="resume-banner hidden">
       <div class="flex items-center gap-2 min-w-0">
@@ -429,6 +622,36 @@
             </ol>
           </div>
         </div>
+      </div>
+    </div>
+
+    <!-- Quick Jump (Pad Suchi) Modal -->
+    <div id="quickJumpModal" class="hidden absolute inset-0 bg-black/60 z-40 flex items-end sm:items-center justify-center p-2.5">
+      <div class="dev-card w-full max-w-md max-h-[78%] flex flex-col shadow-2xl overflow-hidden">
+        <div class="flex items-center justify-between px-4 py-3 border-b shrink-0" style="border-color: var(--border-soft); background: var(--bg-surface);">
+          <h3 class="font-serif-dev text-[15.5px] font-bold" style="color: var(--text-accent);">☰ तुरंत पद-सूची</h3>
+          <button onclick="closeQuickJumpModal()" class="p-1.5 rounded-full text-sm font-bold" style="color: var(--text-secondary);">✕</button>
+        </div>
+        <div id="quickJumpBody" class="p-3 overflow-y-auto flex-1 space-y-1.5"></div>
+      </div>
+    </div>
+
+    <!-- Mandir Info Modal -->
+    <div id="mandirInfoModal" class="hidden absolute inset-0 bg-black/60 z-40 flex items-end sm:items-center justify-center p-3">
+      <div class="dev-card w-full max-w-sm p-5 shadow-2xl text-center">
+        <div class="flex justify-end">
+          <button onclick="closeMandirInfoModal()" class="p-1 text-sm font-bold" style="color: var(--text-secondary);">✕</button>
+        </div>
+        <div class="deity-medallion" style="width:72px;height:72px;margin-top:-8px;">
+          <img src="icon.png" onerror="this.parentElement.style.display='none'" alt="श्री सीताराम सरकार" />
+        </div>
+        <div class="text-[11px] font-bold mt-2" style="color: var(--gold);">॥ श्री जानकीवल्लभो विजयते ॥</div>
+        <h3 class="font-serif-dev text-[18px] font-bold mt-1" style="color: var(--text-accent);">श्री राम जानकी मंदिर, देवगढ़</h3>
+        <p class="text-[12.5px] font-semibold mt-0.5" style="color: var(--text-secondary);">जिला — राजसमन्द (राजस्थान)</p>
+        <div class="mt-3.5 p-3 rounded-xl border text-[13px] leading-relaxed" style="background: var(--bg-surface); border-color: var(--border-soft); color: var(--text-primary);">
+          यह ऐप पूर्णतः <strong>निःशुल्क</strong>, <strong>विज्ञापन-मुक्त</strong> एवं श्री सीताराम सरकार की <strong>नित्य सेवा</strong> को समर्पित है।
+        </div>
+        <button onclick="closeMandirInfoModal()" class="mt-4 px-5 py-2 rounded-full text-[12.5px] font-bold text-white" style="background: linear-gradient(135deg, #7C1519, #A32E14);">॥ जय श्री सीताराम ॥</button>
       </div>
     </div>
 
@@ -1117,6 +1340,8 @@
       searchQuery: '',
       theme: localStorage.getItem('sr_theme') || 'cream',
       fontSize: parseFloat(localStorage.getItem('sr_fontSize')) || 17.5,
+      textAlign: localStorage.getItem('sr_textAlign') || 'left',
+      focusMode: false,
       bookmarks: JSON.parse(localStorage.getItem('sr_bookmarks') || '[]'),
       customVanis: JSON.parse(localStorage.getItem('sr_customVanis') || '[]')
     };
@@ -1284,6 +1509,7 @@
     function applyThemeAndFont() {
       const root = document.getElementById('appRoot');
       root.setAttribute('data-theme', state.theme); root.style.setProperty('--doha-size', state.fontSize + 'px');
+      root.classList.toggle('text-centered', state.textAlign === 'center');
       localStorage.setItem('sr_theme', state.theme); localStorage.setItem('sr_fontSize', state.fontSize);
     }
     function cycleTheme() {
@@ -1375,6 +1601,7 @@
       const maxScroll = Math.max(0, main.scrollHeight - main.clientHeight);
       const pct = maxScroll > 0 ? Math.min(100, Math.max(0, (main.scrollTop / maxScroll) * 100)) : 0;
       if (!isScrubbing) scrubber.value = pct; pctEl.textContent = `${Math.round(pct)}%`;
+      const pbar = document.getElementById('readingProgressBar'); if (pbar) pbar.style.width = `${pct}%`;
       if (backTopBtn) backTopBtn.classList.toggle('hidden', main.scrollTop < 180); saveReadingSession();
     }
 
@@ -1394,15 +1621,128 @@
       return `<footer class="mt-6 mb-2 pt-3 text-center border-t" style="border-color: var(--border-soft);"><p class="font-serif-dev text-[12.5px] font-bold" style="color: var(--text-accent);">॥ श्री जानकीवल्लभो विजयते ॥</p><p class="text-[11px] mt-0.5 font-medium" style="color: var(--text-secondary);">श्री राम जानकी मंदिर, देवगढ़ (राजसमन्द)</p></footer>`;
     }
 
+    const FLORAL_SVG = `<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 28 C2 12, 12 2, 28 2"/><path d="M6 22 C6 12, 12 6, 22 6" opacity="0.7"/><circle cx="7" cy="7" r="2.2" fill="currentColor"/><path d="M13 4 Q15 9 11 11 Q9 7 13 4 Z" fill="currentColor" opacity="0.6"/><path d="M4 13 Q9 15 11 11 Q7 9 4 13 Z" fill="currentColor" opacity="0.6"/></svg>`;
+    function getFloralCorners() {
+      return `<span class="floral-corner floral-tl">${FLORAL_SVG}</span><span class="floral-corner floral-tr">${FLORAL_SVG}</span><span class="floral-corner floral-bl">${FLORAL_SVG}</span><span class="floral-corner floral-br">${FLORAL_SVG}</span>`;
+    }
+
+    const DAILY_DOHAS = [
+      { text: "श्री गुरु पद रज सीस धरि, सुमिरि अवध सुख धाम।\nमंगल समय प्रबंध यह, बरनौं सिय रघुराम ॥", src: "लघु अष्टयाम" },
+      { text: "ललित नाम सियलाल के, ललित सुपरिकर जाल।\nललित बिहार श्रीकृपावती, ललित लाड़िली लाल ॥", src: "ललित माधुरी" },
+      { text: "चंद मिटै सूरज मिटै, ब्रह्मा विष्णु पुरारि।\nअलि विहारिनी सिया पिय, नित्य अखंड विहार ॥", src: "ललित माधुरी" },
+      { text: "दासानुदास निरखि छबि, मन में होत निहाल।\nसिय रघुवर की कृपा सों, पावत टहल रसाल ॥", src: "लघु अष्टयाम" },
+      { text: "गुरु कह नाते जगत के, त्यागि त्यागि गहो सार।\nसीता तेरी स्वामिनी, रघुनन्दन उरहार ॥", src: "ललित माधुरी" },
+      { text: "अष्ट पहर की केलि यह, बरनी परम पुनीत।\nदासानुदास हिय बसहु, सिय रघुवर मनमीत ॥", src: "लघु अष्टयाम" },
+      { text: "प्रीति विवश सियलाल जू, प्रीति विवश गुरु मान।\nप्रीति विवश श्रृंगार सुख, प्रीति रहित दुख जान ॥", src: "ललित माधुरी" }
+    ];
+    function getTodaysDoha() {
+      const now = new Date();
+      const dayOfYear = Math.floor((now - new Date(now.getFullYear(), 0, 0)) / 86400000);
+      return DAILY_DOHAS[dayOfYear % DAILY_DOHAS.length];
+    }
+
+    function openTodaysSeva() {
+      const h = new Date().getHours();
+      if (h >= 4 && h < 8) { state.activeTab = 'ashtayam'; state.openBookId = 'mool_ashtayam_prabandh'; state.sectionIdx = 0; }
+      else if (h >= 8 && h < 11) { state.activeTab = 'ashtayam'; state.openBookId = 'mool_ashtayam_prabandh'; state.sectionIdx = 1; }
+      else if (h >= 11 && h < 15) { state.activeTab = 'ashtayam'; state.openBookId = 'mool_ashtayam_prabandh'; state.sectionIdx = 2; }
+      else if (h >= 15 && h < 18) { state.activeTab = 'ashtayam'; state.openBookId = 'laghu_ashtayam'; state.sectionIdx = 4; }
+      else if (h >= 18 && h < 21) { state.activeTab = 'aarti'; state.openBookId = null; state.sectionIdx = 0; }
+      else { state.activeTab = 'ashtayam'; state.openBookId = 'laghu_ashtayam'; state.sectionIdx = 6; }
+      updateNavButtons(); renderMain(); document.getElementById('mainScroll').scrollTop = 0; saveReadingSession();
+    }
+
+    function openNityaShortcut(type) {
+      if (type === 'laghu') {
+        state.activeTab = 'ashtayam'; state.openBookId = 'laghu_ashtayam'; state.sectionIdx = 0;
+        updateNavButtons(); renderMain(); document.getElementById('mainScroll').scrollTop = 0;
+      } else if (type === 'mangalashtak') {
+        state.activeTab = 'ashtayam'; state.openBookId = 'mool_ashtayam_prabandh'; state.sectionIdx = 0;
+        updateNavButtons(); renderMain();
+        requestAnimationFrame(() => { const el = document.getElementById('mp_m_ashtak'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' }); });
+      } else if (type === 'aarti') {
+        switchTab('aarti'); return;
+      }
+      saveReadingSession();
+    }
+
+    function toggleFocusMode() {
+      state.focusMode = !state.focusMode;
+      const root = document.getElementById('appRoot');
+      const exitBtn = document.getElementById('btnExitFocus');
+      root.classList.toggle('focus-mode', state.focusMode);
+      if (exitBtn) exitBtn.classList.toggle('hidden', !state.focusMode);
+      showToast(state.focusMode ? 'एकाग्र पठन मोड चालू' : 'सामान्य मोड');
+    }
+
+    function toggleTextAlign() {
+      state.textAlign = state.textAlign === 'center' ? 'left' : 'center';
+      localStorage.setItem('sr_textAlign', state.textAlign);
+      applyThemeAndFont();
+      renderMain();
+      showToast(state.textAlign === 'center' ? 'केंद्रित पाठ (Center)' : 'बायाँ पाठ (Left)');
+    }
+
+    function openQuickJumpModal() {
+      const book = getCurrentBook();
+      if (!book || !book.sections) return;
+      const sec = book.sections[Math.min(state.sectionIdx, book.sections.length - 1)];
+      const body = document.getElementById('quickJumpBody');
+      body.innerHTML = (sec.items || []).map((it, i) => `
+        <button onclick="jumpToPad('${it.id}')" class="w-full text-left px-3 py-2 rounded-xl border text-[13px] font-medium flex items-center justify-between gap-2" style="background: var(--bg-surface); border-color: var(--border-soft); color: var(--text-primary);">
+          <span class="truncate">${escapeHtml(it.label)}${it.raga ? ` <span style="color:var(--text-accent);font-size:11px;">(${escapeHtml(it.raga)})</span>` : ''}</span>
+          <span style="color:var(--gold);">›</span>
+        </button>
+      `).join('');
+      document.getElementById('quickJumpModal').classList.remove('hidden');
+    }
+    function closeQuickJumpModal() { document.getElementById('quickJumpModal').classList.add('hidden'); }
+    function jumpToPad(id) {
+      closeQuickJumpModal();
+      const el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    function openMandirInfoModal() { document.getElementById('mandirInfoModal').classList.remove('hidden'); }
+    function closeMandirInfoModal() { document.getElementById('mandirInfoModal').classList.add('hidden'); }
+
+    function getPraharGreeting() {
+      const h = new Date().getHours();
+      if (h >= 4 && h < 8) return '🌅 शुभ मंगला बेला • प्रातः स्मरण';
+      if (h >= 8 && h < 11) return '🌺 श्री शृङ्गार समय • दिव्य झाँकी';
+      if (h >= 11 && h < 15) return '☀️ श्री राजभोग समय • मध्याह्न सेवा';
+      if (h >= 15 && h < 18) return '🌼 श्री उत्थापन समय • अपराह्न विहार';
+      if (h >= 18 && h < 21) return '🪔 शुभ संध्या बेला • आरती व रास';
+      return '🌙 श्री शयन सेवा • नित्य विश्राम';
+    }
     function renderLibraryView(tabTitle, tabSubtitle, books, showAddVaniBtn) {
+      const todaysDoha = getTodaysDoha();
       let html = `
-        <div class="pothi-banner p-3.5 mb-3.5 text-center">
+        <div class="pothi-banner p-4 mb-3.5 text-center">
+          ${getFloralCorners()}
+          <button onclick="openTodaysSeva()" class="prahar-pill cursor-pointer" title="वर्तमान प्रहर की सेवा खोलें">${getPraharGreeting()} →</button>
+          <div class="deity-medallion">
+            <img src="icon.png" onerror="this.parentElement.style.display='none'" alt="श्री सीताराम सरकार" />
+          </div>
           <div class="text-[10.5px] font-bold tracking-wider" style="color: var(--gold);">❦ ॥ श्री सीतारामाभ्यां नमः ॥ ❦</div>
-          <h2 class="font-serif-dev text-[18.5px] font-bold mt-1" style="color: var(--text-accent);">${tabTitle}</h2>
-          <p class="text-[11.5px] mt-0.5" style="color: var(--text-secondary);">${tabSubtitle}</p>
-          ${showAddVaniBtn ? `<div class="mt-2.5"><button onclick="openVaniModal()" class="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-full text-[11.5px] font-semibold text-white shadow-sm" style="background: #8C1D18;">＋ नई वाणी जोड़ें</button></div>` : ''}
+          <h2 class="font-serif-dev text-[19px] font-bold mt-1" style="color: var(--text-accent);">${tabTitle}</h2>
+          <p class="text-[12px] mt-0.5" style="color: var(--text-secondary);">${tabSubtitle}</p>
+          ${state.activeTab === 'ashtayam' ? `
+            <div class="mt-3 flex items-center justify-center gap-2 flex-wrap">
+              <button onclick="openNityaShortcut('laghu')" class="shortcut-btn">📖 लघु अष्टयाम</button>
+              <button onclick="openNityaShortcut('mangalashtak')" class="shortcut-btn">🙏 मङ्गलाष्टकम्</button>
+              <button onclick="openNityaShortcut('aarti')" class="shortcut-btn">🪔 मुख्य आरती</button>
+            </div>
+          ` : ''}
+          ${showAddVaniBtn ? `<div class="mt-3"><button onclick="openVaniModal()" class="inline-flex items-center gap-1 px-4 py-1.5 rounded-full text-[12px] font-semibold text-white shadow-sm" style="background: linear-gradient(135deg, #7C1519, #A32E14);">＋ नई वाणी जोड़ें</button></div>` : ''}
         </div>
-        <div class="space-y-2.5">
+        ${state.activeTab === 'ashtayam' ? `
+          <div class="daily-doha-box">
+            <div class="text-[10.5px] font-bold tracking-wide mb-1" style="color: var(--gold);">॥ आज का रसिक दोहा • ${todaysDoha.src} ॥</div>
+            <div class="font-serif-dev text-[14.5px] leading-relaxed" style="color: var(--text-primary);">${escapeHtml(todaysDoha.text).replace(/\n/g, '<br>')}</div>
+          </div>
+        ` : ''}
+        <div class="space-y-3">
       `;
       books.forEach(b => {
         html += `
@@ -1432,9 +1772,15 @@
           <div class="text-[10px] font-bold" style="color: var(--gold);">❖ ॥ श्री जानकीवल्लभो विजयते ॥ ❖</div>
           <h2 class="font-serif-dev text-[17.5px] font-bold mt-0.5" style="color: var(--text-accent);">${escapeHtml(book.title)}</h2>
           <p class="text-[11.5px] mt-0.5" style="color: var(--text-secondary);">${escapeHtml(book.subtitle)}</p>
+          ${getFloralCorners()}
           <div class="mt-2.5 flex items-center justify-center gap-2 flex-wrap">
             ${book.sections.length > 1 ? `<div class="mode-switch"><button class="mode-btn ${state.readingMode === 'section' ? 'active' : ''}" onclick="setReadingMode('section')">प्रसंग अनुसार</button><button class="mode-btn ${state.readingMode === 'all' ? 'active' : ''}" onclick="setReadingMode('all')">संपूर्ण पाठ</button></div>` : ''}
             ${book.hasTeeka ? `<button onclick="toggleAllTeeka()" class="artha-toggle-btn ${state.showAllTeeka ? 'open' : ''}">${state.showAllTeeka ? 'सभी टीका छुपाएँ' : 'सभी टीका देखें'}</button>` : ''}
+          </div>
+          <div class="mt-2 flex items-center justify-center gap-1.5 flex-wrap">
+            <button onclick="openQuickJumpModal()" class="reader-tool-btn">☰ पद-सूची</button>
+            <button onclick="toggleTextAlign()" class="reader-tool-btn ${state.textAlign === 'center' ? 'active' : ''}">${state.textAlign === 'center' ? '≡ बायाँ पाठ' : '☰ केंद्रित पाठ'}</button>
+            <button onclick="toggleFocusMode()" class="reader-tool-btn ${state.focusMode ? 'active' : ''}">⛶ एकाग्र मोड</button>
           </div>
         </div>
       `;
@@ -1467,6 +1813,7 @@
               </div>
               <div class="doha-block doha-text">${highlight(item.text, q)}</div>
               ${item.artha ? `<div id="teeka_${item.id}" class="artha-box ${isOpen ? '' : 'hidden'}"><div class="text-[11px] font-bold mb-1" style="color: var(--text-accent);">❖ टीका / सरल अर्थ :</div><div>${highlight(item.artha, q)}</div></div>` : ''}
+              ${item.audio ? `<div class="audio-player-wrap"><audio controls preload="none" src="${escapeHtml(item.audio)}"></audio></div>` : ''}
             </article>
           `;
         });
