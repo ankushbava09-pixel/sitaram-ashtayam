@@ -695,6 +695,7 @@
   <script src="vivah_9.js"></script>
   <script src="vivah_10.js"></script>
   <script src="vivah_ras_padavali.js"></script>
+  <script src="janaki_mangal.js"></script>
   <script src="premlata_1.js"></script>
   <script src="premlata_2.js"></script>
   <script src="premlata_3.js"></script>
@@ -1184,6 +1185,18 @@
             items: [{ id: "vr_0", label: "सूचना", text: "कृपया vivah_ras_padavali.js फ़ाइल अपलोड करें।" }]
           }
         ]
+      },
+      {
+        id: "janaki_mangal", num: "४",
+        title: "श्री जानकी-मङ्गल",
+        subtitle: "गोस्वामी तुलसीदासजी कृत • संपूर्ण मूल अवधी पाठ (१९२ पद व २४ छन्द)",
+        hasTeeka: false,
+        sections: [
+          {
+            id: "jm_placeholder", shortName: "श्री जानकी-मङ्गल", title: "श्री जानकी-मङ्गल",
+            items: [{ id: "jm_0", label: "सूचना", text: "कृपया janaki_mangal.js फ़ाइल अपलोड करें।" }]
+          }
+        ]
       }
     ];
 
@@ -1406,6 +1419,9 @@
         }
         if (b.id === 'vivah_ras_padavali' && Array.isArray(window.VIVAH_RAS_SECTIONS) && window.VIVAH_RAS_SECTIONS.length > 0) {
           return { ...b, sections: window.VIVAH_RAS_SECTIONS };
+        }
+        if (b.id === 'janaki_mangal' && Array.isArray(window.JANAKI_MANGAL_SECTIONS) && window.JANAKI_MANGAL_SECTIONS.length > 0) {
+          return { ...b, sections: window.JANAKI_MANGAL_SECTIONS };
         }
         return b;
       });
