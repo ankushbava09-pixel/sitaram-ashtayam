@@ -828,14 +828,14 @@
       },
       {
         id: "mool_ashtayam_prabandh", num: "२",
-        title: "मूल अष्टयाम प्रबंध (पदावली)",
-        subtitle: "विभिन्न आचार्यों का संकलन एवं दासानुदास छाप • शीघ्र जुड़ने हेतु",
+        title: "श्रीराम जानकी मंदिर अष्टयाम सेवा प्रबंध संकलन",
+        subtitle: "मंगला से शयन पर्यन्त (सम्पूर्ण ८ प्रहर) • श्री राम जानकी मंदिर, देवगढ़",
         hasTeeka: false,
         sections: [
           {
-            id: "mp_info", shortName: "प्रबंध सूचना", title: "मूल अष्टयाम प्रबंध — श्री राम जानकी मंदिर, देवगढ़",
+            id: "mp_info", shortName: "प्रबंध सूचना", title: "श्रीराम जानकी मंदिर अष्टयाम सेवा प्रबंध संकलन",
             items: [
-              { id: "mp_placeholder", label: "सुरक्षित स्थान", text: "॥ श्री जानकीवल्लभो विजयते ॥\n\nयह स्थान श्री राम जानकी मंदिर, देवगढ़ में नित्य गायन हेतु 'मूल अष्टयाम प्रबंध' (पदावली रूप में) के लिए सुरक्षित है।" }
+              { id: "mp_placeholder", label: "सूचना", text: "॥ श्री जानकीवल्लभो विजयते ॥\n\nकृपया mool_ashtayam.js फ़ाइल अपलोड करें।" }
             ]
           }
         ]
@@ -1539,7 +1539,12 @@
           return { ...b, subtitle: `श्रीमद् अग्रस्वामीजी कृत • संपूर्ण ${total} श्लोक (सटीक अखंड पाठ)`, sections: window.AGRADAS_ASHTAYAM_SECTIONS };
         }
         if (b.id === 'mool_ashtayam_prabandh' && Array.isArray(window.MOOL_ASHTAYAM_SECTIONS) && window.MOOL_ASHTAYAM_SECTIONS.length > 0) {
-          return { ...b, subtitle: `विभिन्न आचार्यों का संकलन एवं दासानुदास छाप • अखंड पाठ`, sections: window.MOOL_ASHTAYAM_SECTIONS };
+          return {
+            ...b,
+            title: window.MOOL_ASHTAYAM_TITLE || b.title,
+            subtitle: window.MOOL_ASHTAYAM_SUBTITLE || `मंगला से शयन पर्यन्त (सम्पूर्ण ८ प्रहर) • अखंड पाठ`,
+            sections: window.MOOL_ASHTAYAM_SECTIONS
+          };
         }
         if (b.id === 'nabha_ramashtayam' && Array.isArray(window.NABHA_PARTS) && window.NABHA_PARTS.length > 0) {
           const sorted = [...window.NABHA_PARTS].sort((a, b) => (a.order || 0) - (b.order || 0));
@@ -1819,12 +1824,14 @@
 
     function openTodaysSeva() {
       const h = new Date().getHours();
-      if (h >= 4 && h < 8) { state.activeTab = 'ashtayam'; state.openBookId = 'mool_ashtayam_prabandh'; state.sectionIdx = 0; }
-      else if (h >= 8 && h < 11) { state.activeTab = 'ashtayam'; state.openBookId = 'mool_ashtayam_prabandh'; state.sectionIdx = 1; }
-      else if (h >= 11 && h < 15) { state.activeTab = 'ashtayam'; state.openBookId = 'mool_ashtayam_prabandh'; state.sectionIdx = 2; }
-      else if (h >= 15 && h < 18) { state.activeTab = 'ashtayam'; state.openBookId = 'laghu_ashtayam'; state.sectionIdx = 4; }
-      else if (h >= 18 && h < 21) { state.activeTab = 'aarti'; state.openBookId = 'aarti_sangrah'; state.sectionIdx = 0; }
-      else { state.activeTab = 'ashtayam'; state.openBookId = 'laghu_ashtayam'; state.sectionIdx = 6; }
+      state.activeTab = 'ashtayam';
+      state.openBookId = 'mool_ashtayam_prabandh';
+      if (h >= 4 && h < 8) state.sectionIdx = 0;
+      else if (h >= 8 && h < 11) state.sectionIdx = 1;
+      else if (h >= 11 && h < 15) state.sectionIdx = 2;
+      else if (h >= 15 && h < 18) state.sectionIdx = 3;
+      else if (h >= 18 && h < 21) state.sectionIdx = 4;
+      else state.sectionIdx = 6;
       updateNavButtons(); renderMain(); document.getElementById('mainScroll').scrollTop = 0; saveReadingSession();
     }
 
