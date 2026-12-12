@@ -1677,7 +1677,7 @@
     }
     function escapeHtml(str) { return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
     function highlight(text, query) {
-      const safe = escapeHtml(text).replace(/\n/g, '<br>');
+      let safe = escapeHtml(text).replace(/\n/g, '<br>').replace(/ ([।॥])/g, '&nbsp;$1');
       if (!query || !query.trim()) return safe;
       const q = query.trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
       return safe.replace(new RegExp(`(${q})`, 'gi'), '<mark class="hl">$1</mark>');
