@@ -702,6 +702,8 @@
   <script src="vivah_sangrah_3.js"></script>
   <script src="vivah_sangrah_4.js"></script>
   <script src="vivah_sangrah_5.js"></script>
+  <script src="hindol_lila.js"></script>
+  <script src="vasant_lila.js"></script>
   <script src="premlata_1.js"></script>
   <script src="premlata_2.js"></script>
   <script src="premlata_3.js"></script>
@@ -1590,6 +1592,30 @@
             items: [{ id: "vs_0", label: "सूचना", text: "कृपया vivah_sangrah_1.js आदि फ़ाइलें अपलोड करें।" }]
           }
         ]
+      },
+      {
+        id: "madhurali_hindol_lila", num: "6",
+        title: "श्री मधुरअलीकृत युगुल हिंडोल लीला",
+        subtitle: "श्री मधुरअली जी कृत • चयनित 50 सर्वश्रेष्ठ पद (4 खण्ड)",
+        hasTeeka: false,
+        sections: [
+          {
+            id: "hl_placeholder", shortName: "हिंडोल लीला", title: "श्री मधुरअलीकृत युगुल हिंडोल लीला",
+            items: [{ id: "hl_0", label: "सूचना", text: "कृपया hindol_lila.js फ़ाइल अपलोड करें।" }]
+          }
+        ]
+      },
+      {
+        id: "madhurali_vasant_lila", num: "7",
+        title: "श्री मधुरअलीकृत युगुल वसंत विहार लीला",
+        subtitle: "श्री मधुरअली जी कृत • चयनित 40 सर्वश्रेष्ठ पद (4 खण्ड)",
+        hasTeeka: false,
+        sections: [
+          {
+            id: "vl_placeholder", shortName: "वसंत विहार लीला", title: "श्री मधुरअलीकृत युगुल वसंत विहार लीला",
+            items: [{ id: "vl_0", label: "सूचना", text: "कृपया vasant_lila.js फ़ाइल अपलोड करें।" }]
+          }
+        ]
       }
     ];
 
@@ -1953,6 +1979,12 @@
         if (b.id === 'sitaram_vivah_sangrah' && Array.isArray(window.VIVAH_SANGRAH_PARTS) && window.VIVAH_SANGRAH_PARTS.length > 0) {
           const sorted = [...window.VIVAH_SANGRAH_PARTS].sort((a, b) => (a.order || 0) - (b.order || 0));
           return { ...b, sections: sorted };
+        }
+        if (b.id === 'madhurali_hindol_lila' && Array.isArray(window.HINDOL_LILA_SECTIONS) && window.HINDOL_LILA_SECTIONS.length > 0) {
+          return { ...b, sections: window.HINDOL_LILA_SECTIONS };
+        }
+        if (b.id === 'madhurali_vasant_lila' && Array.isArray(window.VASANT_LILA_SECTIONS) && window.VASANT_LILA_SECTIONS.length > 0) {
+          return { ...b, sections: window.VASANT_LILA_SECTIONS };
         }
         return b;
       });
@@ -2405,7 +2437,7 @@
       if (curBook) container.innerHTML = renderBookReader(curBook, true);
       else {
         if (state.activeTab === 'ashtayam') container.innerHTML = renderLibraryView('श्री सीताराम अष्टयाम ग्रंथालय', 'आठों प्रहर की दिव्य मानसी सेवा एवं पदावली', getAllAshtayamBooks(), false);
-        else if (state.activeTab === 'utsav') container.innerHTML = renderLibraryView('उत्सव पदावली संग्रह', 'जन्मोत्सव बधाई एवं श्री मैथिली विवाह पदावली', getAllUtsavBooks(), false);
+        else if (state.activeTab === 'utsav') container.innerHTML = renderLibraryView('उत्सव पदावली संग्रह', 'जन्मोत्सव बधाई, श्री मैथिली विवाह, हिंडोला एवं वसंत उत्सव पदावली', getAllUtsavBooks(), false);
         else if (state.activeTab === 'vani') container.innerHTML = renderLibraryView('रसिक आचार्य वाणी संग्रह', 'श्रीयुगलप्रिया, ललित माधुरी, अष्टसखी वन्दना एवं प्रेमलता पदावली', getAllVaniBooks(), true);
         else if (state.activeTab === 'aarti') container.innerHTML = renderLibraryView('आरती एवं स्तुति संग्रह', 'रस-प्रेम भरी आरती एवं श्री सीताराम स्तुति संग्रह', getAllAartiStutiBooks(), false);
       }
