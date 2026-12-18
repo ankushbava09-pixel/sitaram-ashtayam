@@ -719,6 +719,7 @@
   <script src="premlata_13.js"></script>
   <script src="premlata_14.js"></script>
   <script src="premlata_15.js"></script>
+  <script src="dhyan_manjari.js"></script>
 
   <script>
     // =========================================================================
@@ -1737,6 +1738,18 @@
             ]
           }
         ]
+      },
+      {
+        id: "dhyan_manjari", num: "5",
+        title: "श्री सीताराम ध्यानमञ्जरी (सटीक)",
+        subtitle: "रसिकसम्राट् श्रीअग्रदेवस्वामी विरचित • मकरन्दमाधुरीटीका (80 छन्द)",
+        hasTeeka: true,
+        sections: [
+          {
+            id: "dm_placeholder", shortName: "श्री ध्यानमञ्जरी", title: "श्री सीताराम ध्यानमञ्जरी (सटीक)",
+            items: [{ id: "dm_0", label: "सूचना", text: "कृपया dhyan_manjari.js फ़ाइल अपलोड करें।" }]
+          }
+        ]
       }
     ];
 
@@ -1928,6 +1941,9 @@
             subtitle: `परमहंस श्री सियालाल शरणजी महाराज 'श्री प्रेमलताजू' • ${totalPads} पद (अखंड पाठ)`,
             sections: sortedParts
           };
+        }
+        if (b.id === 'dhyan_manjari' && Array.isArray(window.DHYAN_MANJARI_SECTIONS) && window.DHYAN_MANJARI_SECTIONS.length > 0) {
+          return { ...b, sections: window.DHYAN_MANJARI_SECTIONS };
         }
         return b;
       });
@@ -2216,12 +2232,23 @@
 
     const DAILY_DOHAS = [
       { text: "श्री गुरु पद रज सीस धरि, सुमिरि अवध सुख धाम।\nमंगल समय प्रबंध यह, बरनौं सिय रघुराम ॥", src: "लघु अष्टयाम" },
+      { text: "सुमिरौ श्री रघुवीर धीर रघुवंस विभूषन ।\nसरन गहे सुख रासि हरत अघसागर दूषन ॥", src: "श्री ध्यानमञ्जरी" },
       { text: "ललित नाम सियलाल के, ललित सुपरिकर जाल।\nललित बिहार श्रीकृपावती, ललित लाड़िली लाल ॥", src: "ललित माधुरी" },
+      { text: "सुन्दर राम उदार बान कर सारँगधारी ।\nहिय धरि प्रभु को ध्यान विदुष जन आनँदकारी ॥", src: "श्री ध्यानमञ्जरी" },
       { text: "चंद मिटै सूरज मिटै, ब्रह्मा विष्णु पुरारि।\nअलि विहारिनी सिया पिय, नित्य अखंड विहार ॥", src: "ललित माधुरी" },
+      { text: "अवध पुरिन की अवधि यही श्रुतिसंमृति बरनी ।\nध्यान धरे सुख करनि नाम उचरत अघ हरनी ॥", src: "श्री ध्यानमञ्जरी" },
       { text: "दासानुदास निरखि छबि, मन में होत निहाल।\nसिय रघुवर की कृपा सों, पावत टहल रसाल ॥", src: "लघु अष्टयाम" },
+      { text: "निकटहिं सरजू सरित धरे अस उज्जल धारा ।\nभवसागर को तरन विदित यह पोत उदारा ॥", src: "श्री ध्यानमञ्जरी" },
       { text: "गुरु कह नाते जगत के, त्यागि त्यागि गहो सार।\nसीता तेरी स्वामिनी, रघुनन्दन उरहार ॥", src: "ललित माधुरी" },
+      { text: "चितवनि चारु कृपाल रसिक जन मन आकर्षत ।\nमंद हास मृदु वचन जनन को आनंद बरषत ॥", src: "श्री ध्यानमञ्जरी" },
+      { text: "यह दम्पति वर ध्यान रसिक जन नित प्रति ध्यावै ।\nरसिक बिना यह ध्यान और सपनेहु नहिं पावै ॥", src: "श्री ध्यानमञ्जरी" },
       { text: "अष्ट पहर की केलि यह, बरनी परम पुनीत।\nदासानुदास हिय बसहु, सिय रघुवर मनमीत ॥", src: "लघु अष्टयाम" },
-      { text: "प्रीति विवश सियलाल जू, प्रीति विवश गुरु मान।\nप्रीति विवश श्रृंगार सुख, प्रीति रहित दुख जान ॥", src: "ललित माधुरी" }
+      { text: "जुगल अरुन पद पद्म चिह्न कुलिसादिक मंडित ।\nपद्मा नित्य निकेत शरणगत भव भय खंडित ॥", src: "श्री ध्यानमञ्जरी" },
+      { text: "प्रीति विवश सियलाल जू, प्रीति विवश गुरु मान।\nप्रीति विवश श्रृंगार सुख, प्रीति रहित दुख जान ॥", src: "ललित माधुरी" },
+      { text: "षोडस वरस किशोर राम नित सुन्दर राजैं ।\nराम रूप को निरखि विभाकर कोटिक लाजैं ॥", src: "श्री ध्यानमञ्जरी" },
+      { text: "अमल अमृत रस धार रसिक जन यहि रस पागै ।\nतिहि को नीरस ज्ञान जोग तप छोई लागै ॥", src: "श्री ध्यानमञ्जरी" },
+      { text: "परम सार यह चरित सुनत श्रवनन अघ हारी ।\nध्यान परम कल्यान सन्त जन आनँदकारी ॥", src: "श्री ध्यानमञ्जरी" },
+      { text: "ध्यानमञ्जरी नाम सुनत मन मोद बढ़ावै ।\nश्री रघुवर को दास मुदित मन अग्र सो गावै ॥", src: "श्री ध्यानमञ्जरी" }
     ];
     function getTodaysDoha() {
       const now = new Date();
@@ -2333,7 +2360,7 @@
         </div>
         ${state.activeTab === 'ashtayam' ? `
           <div class="daily-doha-box">
-            <div class="text-[10.5px] font-bold tracking-wide mb-1" style="color: var(--gold);">॥ आज का रसिक दोहा • ${todaysDoha.src} ॥</div>
+            <div class="text-[10.5px] font-bold tracking-wide mb-1" style="color: var(--gold);">॥ आज का रसिक सुविचार • ${todaysDoha.src} ॥</div>
             <div class="font-serif-dev text-[14.5px] leading-relaxed" style="color: var(--text-primary);">${escapeHtml(todaysDoha.text).replace(/\n/g, '<br>')}</div>
           </div>
         ` : ''}
@@ -2438,7 +2465,7 @@
       else {
         if (state.activeTab === 'ashtayam') container.innerHTML = renderLibraryView('श्री सीताराम अष्टयाम ग्रंथालय', 'आठों प्रहर की दिव्य मानसी सेवा एवं पदावली', getAllAshtayamBooks(), false);
         else if (state.activeTab === 'utsav') container.innerHTML = renderLibraryView('उत्सव पदावली संग्रह', 'जन्मोत्सव बधाई, श्री मैथिली विवाह, हिंडोला एवं वसंत उत्सव पदावली', getAllUtsavBooks(), false);
-        else if (state.activeTab === 'vani') container.innerHTML = renderLibraryView('रसिक आचार्य वाणी संग्रह', 'श्रीयुगलप्रिया, ललित माधुरी, अष्टसखी वन्दना एवं प्रेमलता पदावली', getAllVaniBooks(), true);
+        else if (state.activeTab === 'vani') container.innerHTML = renderLibraryView('रसिक आचार्य वाणी संग्रह', 'श्रीयुगलप्रिया, ललित माधुरी, अष्टसखी वन्दना, प्रेमलता पदावली एवं श्री ध्यानमञ्जरी', getAllVaniBooks(), true);
         else if (state.activeTab === 'aarti') container.innerHTML = renderLibraryView('आरती एवं स्तुति संग्रह', 'रस-प्रेम भरी आरती एवं श्री सीताराम स्तुति संग्रह', getAllAartiStutiBooks(), false);
       }
       updateDockBar(); requestAnimationFrame(syncScrollUI);
