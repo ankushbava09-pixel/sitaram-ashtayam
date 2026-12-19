@@ -667,6 +667,12 @@
   <script src="agradas_padavali_2.js"></script>
   <script src="agradas_padavali_3.js"></script>
   <script src="agradas_padavali_4.js"></script>
+  <script src="kripaniwas_1.js"></script>
+  <script src="kripaniwas_2.js"></script>
+  <script src="kripaniwas_3.js"></script>
+  <script src="kripaniwas_4.js"></script>
+  <script src="kripaniwas_5.js"></script>
+  <script src="kripaniwas_6.js"></script>
   <script src="nabha_1.js"></script>
   <script src="nabha_2.js"></script>
   <script src="nabha_3.js"></script>
@@ -1303,6 +1309,18 @@
           {
             id: "agp_placeholder", shortName: "अग्रस्वामी पदावली", title: "श्री अग्रस्वामी अष्टयाम पदावली",
             items: [{ id: "agp_0", label: "सूचना", text: "कृपया agradas_padavali_1.js से agradas_padavali_4.js फ़ाइलें अपलोड करें।" }]
+          }
+        ]
+      },
+      {
+        id: "kripaniwas_padavali", num: "6",
+        title: "श्री कृपानिवासाचार्य कृत पदावली",
+        subtitle: "आचार्य श्री कृपानिवास जी कृत • अष्टकाल समय जजन विधि (सम्पूर्ण पदावली)",
+        hasTeeka: false,
+        sections: [
+          {
+            id: "kn_placeholder", shortName: "कृपानिवास पदावली", title: "श्री कृपानिवासाचार्य कृत पदावली",
+            items: [{ id: "kn_0", label: "सूचना", text: "कृपया kripaniwas_1.js आदि फ़ाइलें अपलोड करें।" }]
           }
         ]
       }
@@ -1983,6 +2001,11 @@
         if (b.id === 'agradas_ashtayam_padavali' && Array.isArray(window.AGRADAS_PADAVALI_PARTS) && window.AGRADAS_PADAVALI_PARTS.length > 0) {
           const sorted = [...window.AGRADAS_PADAVALI_PARTS].sort((a, b) => (a.order || 0) - (b.order || 0));
           return { ...b, sections: sorted };
+        }
+        if (b.id === 'kripaniwas_padavali' && Array.isArray(window.KRIPANIWAS_PARTS) && window.KRIPANIWAS_PARTS.length > 0) {
+          const sorted = [...window.KRIPANIWAS_PARTS].sort((a, b) => (a.order || 0) - (b.order || 0));
+          const total = sorted.reduce((acc, s) => acc + (s.items ? s.items.length : 0), 0);
+          return { ...b, subtitle: `आचार्य श्री कृपानिवास जी कृत • अष्टकाल समय जजन विधि (${total} पद)`, sections: sorted };
         }
         return b;
       });
