@@ -734,6 +734,12 @@
   <script src="premlata_14.js"></script>
   <script src="premlata_15.js"></script>
   <script src="dhyan_manjari.js"></script>
+  <script src="modlata_1.js"></script>
+  <script src="modlata_2.js"></script>
+  <script src="modlata_3.js"></script>
+  <script src="modlata_4.js"></script>
+  <script src="modlata_5.js"></script>
+  <script src="modlata_6.js"></script>
 
   <script>
     // =========================================================================
@@ -1812,6 +1818,18 @@
             items: [{ id: "dm_0", label: "सूचना", text: "कृपया dhyan_manjari.js फ़ाइल अपलोड करें।" }]
           }
         ]
+      },
+      {
+        id: "modlata_padavali", num: "6",
+        title: "मोदलता-विवाह-पदावली",
+        subtitle: "रसिक संत श्री मोदलताजी कृत • विवाह, उपदेश, उत्सव, रास, कवित्त एवं अष्टयाम (6 खण्ड)",
+        hasTeeka: false,
+        sections: [
+          {
+            id: "ml_placeholder", shortName: "मोदलता पदावली", title: "मोदलता-विवाह-पदावली",
+            items: [{ id: "ml_0", label: "सूचना", text: "कृपया modlata_1.js से modlata_6.js फ़ाइलें अपलोड करें।" }]
+          }
+        ]
       }
     ];
 
@@ -2006,6 +2024,11 @@
         }
         if (b.id === 'dhyan_manjari' && Array.isArray(window.DHYAN_MANJARI_SECTIONS) && window.DHYAN_MANJARI_SECTIONS.length > 0) {
           return { ...b, sections: window.DHYAN_MANJARI_SECTIONS };
+        }
+        if (b.id === 'modlata_padavali' && Array.isArray(window.MODLATA_PARTS) && window.MODLATA_PARTS.length > 0) {
+          const sorted = [...window.MODLATA_PARTS].sort((a, b) => (a.order || 0) - (b.order || 0));
+          const total = sorted.reduce((acc, s) => acc + (s.items ? s.items.length : 0), 0);
+          return { ...b, subtitle: `रसिक संत श्री मोदलताजी कृत • सम्पूर्ण ${total} पद व प्रसंग (6 खण्ड)`, sections: sorted };
         }
         return b;
       });
