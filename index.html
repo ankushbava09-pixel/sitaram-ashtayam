@@ -674,6 +674,7 @@
   <script src="kripaniwas_5.js"></script>
   <script src="kripaniwas_6.js"></script>
   <script src="ramcharan_ashtayam.js"></script>
+  <script src="bhavana_chalisi.js"></script>
   <script src="nabha_1.js"></script>
   <script src="nabha_2.js"></script>
   <script src="nabha_3.js"></script>
@@ -1349,6 +1350,18 @@
           {
             id: "rca_placeholder", shortName: "अष्टयाम पूजाविधि", title: "श्रीरामचरणजी कृत अष्टयाम पूजाविधि",
             items: [{ id: "rca_0", label: "सूचना", text: "कृपया ramcharan_ashtayam.js फ़ाइल अपलोड करें।" }]
+          }
+        ]
+      },
+      {
+        id: "bhavana_chalisi", num: "8",
+        title: "श्री भावना चालीसी (सटीक)",
+        subtitle: "स्वामी श्रीरूपलताजी कृत • रसवर्द्धिनी टीका एवं श्री युगल यूथेश्वरी वन्दना (41+20 दोहे)",
+        hasTeeka: true,
+        sections: [
+          {
+            id: "bc_placeholder", shortName: "भावना चालीसी", title: "श्री भावना चालीसी (सटीक)",
+            items: [{ id: "bc_0", label: "सूचना", text: "कृपया bhavana_chalisi.js फ़ाइल अपलोड करें।" }]
           }
         ]
       }
@@ -2108,6 +2121,9 @@
         }
         if (b.id === 'ramcharan_ashtayam' && Array.isArray(window.RAMCHARAN_ASHTAYAM_SECTIONS) && window.RAMCHARAN_ASHTAYAM_SECTIONS.length > 0) {
           return { ...b, sections: window.RAMCHARAN_ASHTAYAM_SECTIONS };
+        }
+        if (b.id === 'bhavana_chalisi' && Array.isArray(window.BHAVANA_CHALISI_SECTIONS) && window.BHAVANA_CHALISI_SECTIONS.length > 0) {
+          return { ...b, sections: window.BHAVANA_CHALISI_SECTIONS };
         }
         return b;
       });
