@@ -741,6 +741,7 @@
   <script src="modlata_4.js"></script>
   <script src="modlata_5.js"></script>
   <script src="modlata_6.js"></script>
+  <script src="sitaram_ananyata.js"></script>
 
   <script>
     // =========================================================================
@@ -1843,6 +1844,18 @@
             items: [{ id: "ml_0", label: "सूचना", text: "कृपया modlata_1.js से modlata_6.js फ़ाइलें अपलोड करें।" }]
           }
         ]
+      },
+      {
+        id: "sitaram_ananyata", num: "7",
+        title: "श्री सीताराम नाम रूप अनन्यता वर्णन",
+        subtitle: "परमहंस श्री सियालाल शरणजी महाराज 'श्री प्रेमलताजी' • अनन्य चालीसा (सम्पूर्ण 42 छन्द व दोहे)",
+        hasTeeka: false,
+        sections: [
+          {
+            id: "sra_placeholder", shortName: "अनन्यता वर्णन", title: "श्री सीताराम नाम रूप अनन्यता वर्णन",
+            items: [{ id: "sra_0", label: "सूचना", text: "कृपया sitaram_ananyata.js फ़ाइल अपलोड करें।" }]
+          }
+        ]
       }
     ];
 
@@ -2042,6 +2055,9 @@
           const sorted = [...window.MODLATA_PARTS].sort((a, b) => (a.order || 0) - (b.order || 0));
           const total = sorted.reduce((acc, s) => acc + (s.items ? s.items.length : 0), 0);
           return { ...b, subtitle: `रसिक संत श्री मोदलताजी कृत • सम्पूर्ण ${total} पद व प्रसंग (6 खण्ड)`, sections: sorted };
+        }
+        if (b.id === 'sitaram_ananyata' && Array.isArray(window.SITARAM_ANANYATA_SECTIONS) && window.SITARAM_ANANYATA_SECTIONS.length > 0) {
+          return { ...b, sections: window.SITARAM_ANANYATA_SECTIONS };
         }
         return b;
       });
