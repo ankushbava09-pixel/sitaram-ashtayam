@@ -711,6 +711,12 @@
   <script src="hindol_lila.js"></script>
   <script src="vasant_lila.js"></script>
   <script src="utsav_prakashika.js"></script>
+  <script src="dvadash_masa_1.js"></script>
+  <script src="dvadash_masa_2.js"></script>
+  <script src="dvadash_masa_3.js"></script>
+  <script src="dvadash_masa_4.js"></script>
+  <script src="dvadash_masa_5.js"></script>
+  <script src="dvadash_masa_6.js"></script>
   <script src="premlata_1.js"></script>
   <script src="premlata_2.js"></script>
   <script src="premlata_3.js"></script>
@@ -1648,6 +1654,18 @@
             items: [{ id: "up_0", label: "सूचना", text: "कृपया utsav_prakashika.js फ़ाइल अपलोड करें।" }]
           }
         ]
+      },
+      {
+        id: "dvadash_masa_utsav", num: "9",
+        title: "द्वादशमास उत्सव विलास पदावली",
+        subtitle: "रसिककुलभूषण श्री विदेहजाशरणजी महाराज 'श्री प्रेमलताजी' • द्वादशमास उत्सव संकलन (6 खण्ड)",
+        hasTeeka: false,
+        sections: [
+          {
+            id: "dmv_placeholder", shortName: "द्वादशमास उत्सव", title: "द्वादशमास उत्सव विलास पदावली",
+            items: [{ id: "dmv_0", label: "सूचना", text: "कृपया dvadash_masa_1.js से dvadash_masa_6.js फ़ाइलें अपलोड करें।" }]
+          }
+        ]
       }
     ];
 
@@ -2040,6 +2058,11 @@
         }
         if (b.id === 'utsav_prakashika' && Array.isArray(window.UTSAV_PRAKASHIKA_SECTIONS) && window.UTSAV_PRAKASHIKA_SECTIONS.length > 0) {
           return { ...b, sections: window.UTSAV_PRAKASHIKA_SECTIONS };
+        }
+        if (b.id === 'dvadash_masa_utsav' && Array.isArray(window.DVADASH_MASA_PARTS) && window.DVADASH_MASA_PARTS.length > 0) {
+          const sorted = [...window.DVADASH_MASA_PARTS].sort((a, b) => (a.order || 0) - (b.order || 0));
+          const total = sorted.reduce((acc, s) => acc + (s.items ? s.items.length : 0), 0);
+          return { ...b, subtitle: `रसिककुलभूषण श्री विदेहजाशरणजी महाराज 'श्री प्रेमलताजी' • सम्पूर्ण ${total} पद (6 खण्ड)`, sections: sorted };
         }
         return b;
       });
