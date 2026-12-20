@@ -673,6 +673,7 @@
   <script src="kripaniwas_4.js"></script>
   <script src="kripaniwas_5.js"></script>
   <script src="kripaniwas_6.js"></script>
+  <script src="ramcharan_ashtayam.js"></script>
   <script src="nabha_1.js"></script>
   <script src="nabha_2.js"></script>
   <script src="nabha_3.js"></script>
@@ -1334,6 +1335,18 @@
           {
             id: "kn_placeholder", shortName: "कृपानिवास पदावली", title: "श्री कृपानिवासाचार्य कृत पदावली",
             items: [{ id: "kn_0", label: "सूचना", text: "कृपया kripaniwas_1.js आदि फ़ाइलें अपलोड करें।" }]
+          }
+        ]
+      },
+      {
+        id: "ramcharan_ashtayam", num: "7",
+        title: "श्रीरामचरणजी कृत अष्टयाम पूजाविधि",
+        subtitle: "श्रीरामचरणजी विरचित (सं. 1957) • संस्कृत मंत्र व छन्दबद्ध अष्टप्रहर सेवा (6 खण्ड)",
+        hasTeeka: false,
+        sections: [
+          {
+            id: "rca_placeholder", shortName: "अष्टयाम पूजाविधि", title: "श्रीरामचरणजी कृत अष्टयाम पूजाविधि",
+            items: [{ id: "rca_0", label: "सूचना", text: "कृपया ramcharan_ashtayam.js फ़ाइल अपलोड करें।" }]
           }
         ]
       }
@@ -2060,6 +2073,9 @@
           const sorted = [...window.KRIPANIWAS_PARTS].sort((a, b) => (a.order || 0) - (b.order || 0));
           const total = sorted.reduce((acc, s) => acc + (s.items ? s.items.length : 0), 0);
           return { ...b, subtitle: `आचार्य श्री कृपानिवास जी कृत • अष्टकाल समय जजन विधि (${total} पद)`, sections: sorted };
+        }
+        if (b.id === 'ramcharan_ashtayam' && Array.isArray(window.RAMCHARAN_ASHTAYAM_SECTIONS) && window.RAMCHARAN_ASHTAYAM_SECTIONS.length > 0) {
+          return { ...b, sections: window.RAMCHARAN_ASHTAYAM_SECTIONS };
         }
         return b;
       });
