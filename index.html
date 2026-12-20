@@ -744,6 +744,7 @@
   <script src="modlata_6.js"></script>
   <script src="sitaram_ananyata.js"></script>
   <script src="ruparas_malika.js"></script>
+  <script src="janaki_saneha_hulas.js"></script>
 
   <script>
     // =========================================================================
@@ -1882,6 +1883,18 @@
             items: [{ id: "rrm_0", label: "सूचना", text: "कृपया ruparas_malika.js फ़ाइल अपलोड करें।" }]
           }
         ]
+      },
+      {
+        id: "janaki_saneha_hulas", num: "9",
+        title: "श्री जानकी सनेह हुलास शतक",
+        subtitle: "अनन्त श्री स्वामी युगलानन्यशरण जी महाराज कृत • श्रीसीता-नाम महिमा (सम्पूर्ण 166 दोहे)",
+        hasTeeka: false,
+        sections: [
+          {
+            id: "jsh_placeholder", shortName: "जानकी सनेह हुलास", title: "श्री जानकी सनेह हुलास शतक",
+            items: [{ id: "jsh_0", label: "सूचना", text: "कृपया janaki_saneha_hulas.js फ़ाइल अपलोड करें।" }]
+          }
+        ]
       }
     ];
 
@@ -2087,6 +2100,9 @@
         }
         if (b.id === 'ruparas_malika' && Array.isArray(window.RUPARAS_MALIKA_SECTIONS) && window.RUPARAS_MALIKA_SECTIONS.length > 0) {
           return { ...b, sections: window.RUPARAS_MALIKA_SECTIONS };
+        }
+        if (b.id === 'janaki_saneha_hulas' && Array.isArray(window.JANAKI_SANEHA_HULAS_SECTIONS) && window.JANAKI_SANEHA_HULAS_SECTIONS.length > 0) {
+          return { ...b, sections: window.JANAKI_SANEHA_HULAS_SECTIONS };
         }
         return b;
       });
