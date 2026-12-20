@@ -742,6 +742,7 @@
   <script src="modlata_5.js"></script>
   <script src="modlata_6.js"></script>
   <script src="sitaram_ananyata.js"></script>
+  <script src="ruparas_malika.js"></script>
 
   <script>
     // =========================================================================
@@ -1342,7 +1343,7 @@
       {
         id: "ramcharan_ashtayam", num: "7",
         title: "श्रीरामचरणजी कृत अष्टयाम पूजाविधि",
-        subtitle: "श्रीरामचरणजी विरचित (सं. 1957) • संस्कृत मंत्र व छन्दबद्ध अष्टप्रहर सेवा (6 खण्ड)",
+        subtitle: "स्वामी श्रीकरुणासिन्धु (श्रीरामचरणजी) विरचित (सं. 1957) • संस्कृत मंत्र व छन्दबद्ध अष्टप्रहर सेवा (6 खण्ड)",
         hasTeeka: false,
         sections: [
           {
@@ -1856,6 +1857,18 @@
             items: [{ id: "sra_0", label: "सूचना", text: "कृपया sitaram_ananyata.js फ़ाइल अपलोड करें।" }]
           }
         ]
+      },
+      {
+        id: "ruparas_malika", num: "8",
+        title: "श्री रूपरस-मालिका (लघु)",
+        subtitle: "पं० श्रीरामदुलारी शरण ('रूपलता') जी, जनकपुर धाम • वन्दना, बधाई, विवाह, फाग, झूला, महारास व विनय (5 खण्ड)",
+        hasTeeka: false,
+        sections: [
+          {
+            id: "rrm_placeholder", shortName: "श्री रूपरस-मालिका", title: "श्री रूपरस-मालिका (लघु)",
+            items: [{ id: "rrm_0", label: "सूचना", text: "कृपया ruparas_malika.js फ़ाइल अपलोड करें।" }]
+          }
+        ]
       }
     ];
 
@@ -2058,6 +2071,9 @@
         }
         if (b.id === 'sitaram_ananyata' && Array.isArray(window.SITARAM_ANANYATA_SECTIONS) && window.SITARAM_ANANYATA_SECTIONS.length > 0) {
           return { ...b, sections: window.SITARAM_ANANYATA_SECTIONS };
+        }
+        if (b.id === 'ruparas_malika' && Array.isArray(window.RUPARAS_MALIKA_SECTIONS) && window.RUPARAS_MALIKA_SECTIONS.length > 0) {
+          return { ...b, sections: window.RUPARAS_MALIKA_SECTIONS };
         }
         return b;
       });
