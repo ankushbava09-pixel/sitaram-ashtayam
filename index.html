@@ -717,6 +717,7 @@
   <script src="dvadash_masa_4.js"></script>
   <script src="dvadash_masa_5.js"></script>
   <script src="dvadash_masa_6.js"></script>
+  <script src="andol_rahasya_deepika.js"></script>
   <script src="premlata_1.js"></script>
   <script src="premlata_2.js"></script>
   <script src="premlata_3.js"></script>
@@ -1666,6 +1667,18 @@
             items: [{ id: "dmv_0", label: "सूचना", text: "कृपया dvadash_masa_1.js से dvadash_masa_6.js फ़ाइलें अपलोड करें।" }]
           }
         ]
+      },
+      {
+        id: "andol_rahasya_deepika", num: "10",
+        title: "श्री आन्दोलरहस्यदीपिका",
+        subtitle: "स्वामी श्री रसिक अलि (श्री जनकराजकिशोरी शरण जी) कृत • राग मलार (सम्पूर्ण 43 छन्द)",
+        hasTeeka: false,
+        sections: [
+          {
+            id: "ard_placeholder", shortName: "आन्दोलरहस्यदीपिका", title: "श्री आन्दोलरहस्यदीपिका",
+            items: [{ id: "ard_0", label: "सूचना", text: "कृपया andol_rahasya_deepika.js फ़ाइल अपलोड करें।" }]
+          }
+        ]
       }
     ];
 
@@ -2063,6 +2076,9 @@
           const sorted = [...window.DVADASH_MASA_PARTS].sort((a, b) => (a.order || 0) - (b.order || 0));
           const total = sorted.reduce((acc, s) => acc + (s.items ? s.items.length : 0), 0);
           return { ...b, subtitle: `रसिककुलभूषण श्री विदेहजाशरणजी महाराज 'श्री प्रेमलताजी' • सम्पूर्ण ${total} पद (6 खण्ड)`, sections: sorted };
+        }
+        if (b.id === 'andol_rahasya_deepika' && Array.isArray(window.ANDOL_RAHASYA_SECTIONS) && window.ANDOL_RAHASYA_SECTIONS.length > 0) {
+          return { ...b, sections: window.ANDOL_RAHASYA_SECTIONS };
         }
         return b;
       });
