@@ -722,6 +722,7 @@
   <script src="dvadash_masa_6.js"></script>
   <script src="andol_rahasya_deepika.js"></script>
   <script src="ram_kaleva_lalmani.js"></script>
+  <script src="jhula_vilas.js"></script>
   <script src="premlata_1.js"></script>
   <script src="premlata_2.js"></script>
   <script src="premlata_3.js"></script>
@@ -750,6 +751,7 @@
   <script src="janaki_yashawali.js"></script>
   <script src="jeev_peev_vihar.js"></script>
   <script src="nritya_raghava_milan.js"></script>
+  <script src="kundaliya_vilas.js"></script>
 
   <script>
     // =========================================================================
@@ -1731,6 +1733,18 @@
             items: [{ id: "rkl_0", label: "सूचना", text: "कृपया ram_kaleva_lalmani.js फ़ाइल अपलोड करें।" }]
           }
         ]
+      },
+      {
+        id: "jhula_vilas", num: "12",
+        title: "श्रीसीताराम झूलाविलास",
+        subtitle: "स्वामी श्री 108 रसरंगमणीजी कृत (1899) • झूलाविलास पचीसी एवं सरयू जल-झूलन पद (2 खण्ड)",
+        hasTeeka: false,
+        sections: [
+          {
+            id: "jv_placeholder", shortName: "झूलाविलास", title: "श्रीसीताराम झूलाविलास",
+            items: [{ id: "jv_0", label: "सूचना", text: "कृपया jhula_vilas.js फ़ाइल अपलोड करें।" }]
+          }
+        ]
       }
     ];
 
@@ -1946,6 +1960,18 @@
           {
             id: "nrm_placeholder", shortName: "नृत्यराघव मिलन", title: "नृत्यराघव मिलन एवं दोहावली",
             items: [{ id: "nrm_0", label: "सूचना", text: "कृपया nritya_raghava_milan.js फ़ाइल अपलोड करें।" }]
+          }
+        ]
+      },
+      {
+        id: "kundaliya_vilas", num: "13",
+        title: "कुण्डलिया विलास",
+        subtitle: "स्वामी श्री सियारामशरणजी महाराज ('मधुरी') कृत (वि. सं. 2023) • आचार्य विनय, बना-विलास, बसन्त, झूला, शरद व सिद्धान्त (4 खण्ड)",
+        hasTeeka: false,
+        sections: [
+          {
+            id: "kv_placeholder", shortName: "कुण्डलिया विलास", title: "कुण्डलिया विलास",
+            items: [{ id: "kv_0", label: "सूचना", text: "कृपया kundaliya_vilas.js फ़ाइल अपलोड करें।" }]
           }
         ]
       }
@@ -2178,6 +2204,9 @@
         if (b.id === 'nritya_raghava_milan' && Array.isArray(window.NRITYA_RAGHAVA_MILAN_SECTIONS) && window.NRITYA_RAGHAVA_MILAN_SECTIONS.length > 0) {
           return { ...b, sections: window.NRITYA_RAGHAVA_MILAN_SECTIONS };
         }
+        if (b.id === 'kundaliya_vilas' && Array.isArray(window.KUNDALIYA_VILAS_SECTIONS) && window.KUNDALIYA_VILAS_SECTIONS.length > 0) {
+          return { ...b, sections: window.KUNDALIYA_VILAS_SECTIONS };
+        }
         return b;
       });
       return [...books, ...state.customVanis];
@@ -2259,6 +2288,9 @@
         }
         if (b.id === 'ram_kaleva_lalmani' && Array.isArray(window.RAM_KALEVA_LALMANI_SECTIONS) && window.RAM_KALEVA_LALMANI_SECTIONS.length > 0) {
           return { ...b, sections: window.RAM_KALEVA_LALMANI_SECTIONS };
+        }
+        if (b.id === 'jhula_vilas' && Array.isArray(window.JHULA_VILAS_SECTIONS) && window.JHULA_VILAS_SECTIONS.length > 0) {
+          return { ...b, sections: window.JHULA_VILAS_SECTIONS };
         }
         return b;
       });
