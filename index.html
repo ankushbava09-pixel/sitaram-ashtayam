@@ -661,6 +661,7 @@
   <!-- प्रेमलता पदावली के संपूर्ण खंड (जो भी फ़ाइल GitHub पर होगी, स्वतः जुड़ जाएगी) -->
   <script src="aarti.js"></script>
   <script src="stuti.js"></script>
+  <script src="janaki_sahasranam.js"></script>
   <script src="yugalpriya.js"></script>
   <script src="agradas_ashtayam.js"></script>
   <script src="agradas_padavali_1.js"></script>
@@ -745,6 +746,7 @@
   <script src="sitaram_ananyata.js"></script>
   <script src="ruparas_malika.js"></script>
   <script src="janaki_saneha_hulas.js"></script>
+  <script src="janaki_yashawali.js"></script>
 
   <script>
     // =========================================================================
@@ -1895,6 +1897,18 @@
             items: [{ id: "jsh_0", label: "सूचना", text: "कृपया janaki_saneha_hulas.js फ़ाइल अपलोड करें।" }]
           }
         ]
+      },
+      {
+        id: "janaki_yashawali", num: "10",
+        title: "श्री जानकी यशावली",
+        subtitle: "श्रीरामरसरङ्गमणिजी कृत (सं. 1960) • श्रीजानकी चरित, नवमी माहात्म्य, रसरङ्गाष्टक व बधाई (5 खण्ड)",
+        hasTeeka: false,
+        sections: [
+          {
+            id: "jy_placeholder", shortName: "श्रीजानकी यशावली", title: "श्री जानकी यशावली",
+            items: [{ id: "jy_0", label: "सूचना", text: "कृपया janaki_yashawali.js फ़ाइल अपलोड करें।" }]
+          }
+        ]
       }
     ];
 
@@ -2038,6 +2052,18 @@
         subtitle: "श्रीरामचन्द्र कृपालु एवं श्रीरामचरितमानस की १३ प्रमुख स्तुतियाँ • श्री युगल व श्री जानकी स्तुति खंड",
         hasTeeka: false,
         sections: DEFAULT_SITARAM_STUTI_SECTIONS
+      },
+      {
+        id: "janaki_sahasranam", num: "3",
+        title: "श्री जानकी-सहस्रनाम (सटीक)",
+        subtitle: "श्रीजानकी-चरितामृतान्तर्गत (अध्याय 87) • अकारादि 1000 नाम, ध्यान, भाषाटीका एवं फलश्रुति (190 श्लोक)",
+        hasTeeka: true,
+        sections: [
+          {
+            id: "jsn_placeholder", shortName: "श्रीजानकी-सहस्रनाम", title: "श्री जानकी-सहस्रनाम (सटीक)",
+            items: [{ id: "jsn_0", label: "सूचना", text: "कृपया janaki_sahasranam.js फ़ाइल अपलोड करें।" }]
+          }
+        ]
       }
     ];
 
@@ -2103,6 +2129,9 @@
         }
         if (b.id === 'janaki_saneha_hulas' && Array.isArray(window.JANAKI_SANEHA_HULAS_SECTIONS) && window.JANAKI_SANEHA_HULAS_SECTIONS.length > 0) {
           return { ...b, sections: window.JANAKI_SANEHA_HULAS_SECTIONS };
+        }
+        if (b.id === 'janaki_yashawali' && Array.isArray(window.JANAKI_YASHAWALI_SECTIONS) && window.JANAKI_YASHAWALI_SECTIONS.length > 0) {
+          return { ...b, sections: window.JANAKI_YASHAWALI_SECTIONS };
         }
         return b;
       });
@@ -2193,6 +2222,9 @@
         }
         if (b.id === 'sitaram_stuti_sangrah' && Array.isArray(window.SITARAM_STUTI_SECTIONS) && window.SITARAM_STUTI_SECTIONS.length > 0) {
           return { ...b, sections: window.SITARAM_STUTI_SECTIONS };
+        }
+        if (b.id === 'janaki_sahasranam' && Array.isArray(window.JANAKI_SAHASRANAM_SECTIONS) && window.JANAKI_SAHASRANAM_SECTIONS.length > 0) {
+          return { ...b, sections: window.JANAKI_SAHASRANAM_SECTIONS };
         }
         return b;
       });
