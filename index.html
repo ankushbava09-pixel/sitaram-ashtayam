@@ -721,6 +721,7 @@
   <script src="dvadash_masa_5.js"></script>
   <script src="dvadash_masa_6.js"></script>
   <script src="andol_rahasya_deepika.js"></script>
+  <script src="ram_kaleva_lalmani.js"></script>
   <script src="premlata_1.js"></script>
   <script src="premlata_2.js"></script>
   <script src="premlata_3.js"></script>
@@ -747,6 +748,8 @@
   <script src="ruparas_malika.js"></script>
   <script src="janaki_saneha_hulas.js"></script>
   <script src="janaki_yashawali.js"></script>
+  <script src="jeev_peev_vihar.js"></script>
+  <script src="nritya_raghava_milan.js"></script>
 
   <script>
     // =========================================================================
@@ -1716,6 +1719,18 @@
             items: [{ id: "ard_0", label: "सूचना", text: "कृपया andol_rahasya_deepika.js फ़ाइल अपलोड करें।" }]
           }
         ]
+      },
+      {
+        id: "ram_kaleva_lalmani", num: "11",
+        title: "श्रीरामकलेवा (मुन्शी लालमणि कृत)",
+        subtitle: "मुन्शी लालमणि साहब विरचित (सं. 1930) • दूलह शृङ्गार, अश्व-सवारी, कलेवा एवं प्रेम-भक्ति संवाद (3 खण्ड)",
+        hasTeeka: false,
+        sections: [
+          {
+            id: "rkl_placeholder", shortName: "श्रीरामकलेवा", title: "श्रीरामकलेवा (मुन्शी लालमणि कृत)",
+            items: [{ id: "rkl_0", label: "सूचना", text: "कृपया ram_kaleva_lalmani.js फ़ाइल अपलोड करें।" }]
+          }
+        ]
       }
     ];
 
@@ -1907,6 +1922,30 @@
           {
             id: "jy_placeholder", shortName: "श्रीजानकी यशावली", title: "श्री जानकी यशावली",
             items: [{ id: "jy_0", label: "सूचना", text: "कृपया janaki_yashawali.js फ़ाइल अपलोड करें।" }]
+          }
+        ]
+      },
+      {
+        id: "jeev_peev_vihar", num: "11",
+        title: "जीव पीव युगल विहार बहार अष्टोत्तरी दोहावली",
+        subtitle: "स्वामी श्रीरामवल्लभाशरण जी महाराज कृत (सं. 1980) • जीव-पीव संवाद, अष्टकुञ्ज सेवा व द्वादश वन (127 दोहे)",
+        hasTeeka: false,
+        sections: [
+          {
+            id: "jpv_placeholder", shortName: "जीव पीव युगल विहार", title: "जीव पीव युगल विहार बहार अष्टोत्तरी दोहावली",
+            items: [{ id: "jpv_0", label: "सूचना", text: "कृपया jeev_peev_vihar.js फ़ाइल अपलोड करें।" }]
+          }
+        ]
+      },
+      {
+        id: "nritya_raghava_milan", num: "12",
+        title: "नृत्यराघव मिलन एवं दोहावली",
+        subtitle: "श्रीमद्रामसखेन्द्र निध्याचार्यजी 'श्रीरामसखाजी' कृत (सं. 1804) • 18 प्रकरण, चरणचिह्न, दोहावली व सखा-भाव",
+        hasTeeka: false,
+        sections: [
+          {
+            id: "nrm_placeholder", shortName: "नृत्यराघव मिलन", title: "नृत्यराघव मिलन एवं दोहावली",
+            items: [{ id: "nrm_0", label: "सूचना", text: "कृपया nritya_raghava_milan.js फ़ाइल अपलोड करें।" }]
           }
         ]
       }
@@ -2133,6 +2172,12 @@
         if (b.id === 'janaki_yashawali' && Array.isArray(window.JANAKI_YASHAWALI_SECTIONS) && window.JANAKI_YASHAWALI_SECTIONS.length > 0) {
           return { ...b, sections: window.JANAKI_YASHAWALI_SECTIONS };
         }
+        if (b.id === 'jeev_peev_vihar' && Array.isArray(window.JEEV_PEEV_VIHAR_SECTIONS) && window.JEEV_PEEV_VIHAR_SECTIONS.length > 0) {
+          return { ...b, sections: window.JEEV_PEEV_VIHAR_SECTIONS };
+        }
+        if (b.id === 'nritya_raghava_milan' && Array.isArray(window.NRITYA_RAGHAVA_MILAN_SECTIONS) && window.NRITYA_RAGHAVA_MILAN_SECTIONS.length > 0) {
+          return { ...b, sections: window.NRITYA_RAGHAVA_MILAN_SECTIONS };
+        }
         return b;
       });
       return [...books, ...state.customVanis];
@@ -2211,6 +2256,9 @@
         }
         if (b.id === 'andol_rahasya_deepika' && Array.isArray(window.ANDOL_RAHASYA_SECTIONS) && window.ANDOL_RAHASYA_SECTIONS.length > 0) {
           return { ...b, sections: window.ANDOL_RAHASYA_SECTIONS };
+        }
+        if (b.id === 'ram_kaleva_lalmani' && Array.isArray(window.RAM_KALEVA_LALMANI_SECTIONS) && window.RAM_KALEVA_LALMANI_SECTIONS.length > 0) {
+          return { ...b, sections: window.RAM_KALEVA_LALMANI_SECTIONS };
         }
         return b;
       });
