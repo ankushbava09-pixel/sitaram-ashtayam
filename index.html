@@ -676,6 +676,7 @@
   <script src="kripaniwas_6.js"></script>
   <script src="ramcharan_ashtayam.js"></script>
   <script src="bhavana_chalisi.js"></script>
+  <script src="shayan_kunj_kunji.js"></script>
   <script src="nabha_1.js"></script>
   <script src="nabha_2.js"></script>
   <script src="nabha_3.js"></script>
@@ -756,6 +757,8 @@
   <script src="nama_kanti.js"></script>
   <script src="guru_mahima.js"></script>
   <script src="sitaramiya_mahavani.js"></script>
+  <script src="padmaraga.js"></script>
+  <script src="rasmod_madhuri.js"></script>
 
   <script>
     // =========================================================================
@@ -1374,6 +1377,18 @@
           {
             id: "bc_placeholder", shortName: "भावना चालीसी", title: "श्री भावना चालीसी (सटीक)",
             items: [{ id: "bc_0", label: "सूचना", text: "कृपया bhavana_chalisi.js फ़ाइल अपलोड करें।" }]
+          }
+        ]
+      },
+      {
+        id: "shayan_kunj_kunji", num: "9",
+        title: "शयनकुञ्ज की कुञ्जी (सटीक)",
+        subtitle: "पुस्तकालय विभाग, श्रीकनकभवन अयोध्याधाम (1941) • श्रीचन्द्रकलाजी, अष्ट यूथेश्वरी स्वरूप, दिशा, भोग-तालिका व मानसी पूजन (3 खण्ड)",
+        hasTeeka: true,
+        sections: [
+          {
+            id: "skk_placeholder", shortName: "शयनकुञ्ज की कुञ्जी", title: "शयनकुञ्ज की कुञ्जी (सटीक)",
+            items: [{ id: "skk_0", label: "सूचना", text: "कृपया shayan_kunj_kunji.js फ़ाइल अपलोड करें।" }]
           }
         ]
       }
@@ -2026,6 +2041,30 @@
             items: [{ id: "smv_0", label: "सूचना", text: "कृपया sitaramiya_mahavani.js फ़ाइल अपलोड करें।" }]
           }
         ]
+      },
+      {
+        id: "padmaraga", num: "17",
+        title: "पद्मराग",
+        subtitle: "पटरानी सखी 'पद्मलता' (सुन्दर सदन, जनकपुर धाम • सं. 2057) • वन्दना, बधाई, पुष्पवाटिका, विवाह, उत्सव व मिथिला परिक्रमा (5 खण्ड)",
+        hasTeeka: false,
+        sections: [
+          {
+            id: "pr_placeholder", shortName: "पद्मराग", title: "पद्मराग",
+            items: [{ id: "pr_0", label: "सूचना", text: "कृपया padmaraga.js फ़ाइल अपलोड करें।" }]
+          }
+        ]
+      },
+      {
+        id: "rasmod_madhuri", num: "18",
+        title: "श्रीरसमोद माधुरी (पूर्वार्द्ध एवं उत्तरार्द्ध)",
+        subtitle: "रसिकाचार्यशिरोमणि श्रीमती रसमोदलताजी महाराज (सं. 2028) • श्रीचन्द्रकला स्तव, सखी नामावली, षट्ऋतु विहार, प्रहेलिका व पर्यङ्क-विहार (4 खण्ड)",
+        hasTeeka: false,
+        sections: [
+          {
+            id: "rmm_placeholder", shortName: "श्रीरसमोद माधुरी", title: "श्रीरसमोद माधुरी (पूर्वार्द्ध एवं उत्तरार्द्ध)",
+            items: [{ id: "rmm_0", label: "सूचना", text: "कृपया rasmod_madhuri.js फ़ाइल अपलोड करें।" }]
+          }
+        ]
       }
     ];
 
@@ -2275,6 +2314,12 @@
         if (b.id === 'sitaramiya_mahavani' && Array.isArray(window.SITARAMIYA_MAHAVANI_SECTIONS) && window.SITARAMIYA_MAHAVANI_SECTIONS.length > 0) {
           return { ...b, sections: window.SITARAMIYA_MAHAVANI_SECTIONS };
         }
+        if (b.id === 'padmaraga' && Array.isArray(window.PADMARAGA_SECTIONS) && window.PADMARAGA_SECTIONS.length > 0) {
+          return { ...b, sections: window.PADMARAGA_SECTIONS };
+        }
+        if (b.id === 'rasmod_madhuri' && Array.isArray(window.RASMOD_MADHURI_SECTIONS) && window.RASMOD_MADHURI_SECTIONS.length > 0) {
+          return { ...b, sections: window.RASMOD_MADHURI_SECTIONS };
+        }
         return b;
       });
       return [...books, ...state.customVanis];
@@ -2311,6 +2356,9 @@
         }
         if (b.id === 'bhavana_chalisi' && Array.isArray(window.BHAVANA_CHALISI_SECTIONS) && window.BHAVANA_CHALISI_SECTIONS.length > 0) {
           return { ...b, sections: window.BHAVANA_CHALISI_SECTIONS };
+        }
+        if (b.id === 'shayan_kunj_kunji' && Array.isArray(window.SHAYAN_KUNJ_KUNJI_SECTIONS) && window.SHAYAN_KUNJ_KUNJI_SECTIONS.length > 0) {
+          return { ...b, sections: window.SHAYAN_KUNJ_KUNJI_SECTIONS };
         }
         return b;
       });
