@@ -662,6 +662,7 @@
   <script src="aarti.js"></script>
   <script src="stuti.js"></script>
   <script src="janaki_sahasranam.js"></script>
+  <script src="janaki_stuti_sangrah.js"></script>
   <script src="yugalpriya.js"></script>
   <script src="agradas_ashtayam.js"></script>
   <script src="agradas_padavali_1.js"></script>
@@ -725,6 +726,8 @@
   <script src="ram_kaleva_lalmani.js"></script>
   <script src="jhula_vilas.js"></script>
   <script src="raskanti_jal_ras.js"></script>
+  <script src="siyaraghav_holi_vilas.js"></script>
+  <script src="ram_hori_rahasya.js"></script>
   <script src="premlata_1.js"></script>
   <script src="premlata_2.js"></script>
   <script src="premlata_3.js"></script>
@@ -759,6 +762,7 @@
   <script src="sitaramiya_mahavani.js"></script>
   <script src="padmaraga.js"></script>
   <script src="rasmod_madhuri.js"></script>
+  <script src="sitaram_prem_padavali.js"></script>
 
   <script>
     // =========================================================================
@@ -1776,6 +1780,30 @@
             items: [{ id: "rk_0", label: "सूचना", text: "कृपया raskanti_jal_ras.js फ़ाइल अपलोड करें।" }]
           }
         ]
+      },
+      {
+        id: "siyaraghav_holi_vilas", num: "14",
+        title: "श्रीसियाराघवहोलीविलास एवं युगलहोलीमयङ्ककला",
+        subtitle: "श्रीसीतारामशरण 'रसरङ्गमणि'जी (लक्ष्मण किला, अयोध्या • 1900) • 60 सवैये, कवित्त, दोहा व छप्पय (4 खण्ड)",
+        hasTeeka: false,
+        sections: [
+          {
+            id: "shv_placeholder", shortName: "सियाराघवहोलीविलास", title: "श्रीसियाराघवहोलीविलास एवं युगलहोलीमयङ्ककला",
+            items: [{ id: "shv_0", label: "सूचना", text: "कृपया siyaraghav_holi_vilas.js फ़ाइल अपलोड करें।" }]
+          }
+        ]
+      },
+      {
+        id: "ram_hori_rahasya", num: "15",
+        title: "राम होरी रहस्य",
+        subtitle: "प्रेमनिधान श्रीरामनाथ प्रधान कृत (1893) • मिथिलापुर में होलिका-विनोद (सम्पूर्ण 6 अध्याय • 3 खण्ड)",
+        hasTeeka: false,
+        sections: [
+          {
+            id: "rhr_placeholder", shortName: "राम होरी रहस्य", title: "राम होरी रहस्य",
+            items: [{ id: "rhr_0", label: "सूचना", text: "कृपया ram_hori_rahasya.js फ़ाइल अपलोड करें।" }]
+          }
+        ]
       }
     ];
 
@@ -2065,6 +2093,18 @@
             items: [{ id: "rmm_0", label: "सूचना", text: "कृपया rasmod_madhuri.js फ़ाइल अपलोड करें।" }]
           }
         ]
+      },
+      {
+        id: "sitaram_prem_padavali", num: "19",
+        title: "श्रीसीताराम प्रेम पदावली",
+        subtitle: "पं. बाबा श्रीशालिग्राम दासजी महाराज (श्रीमणिरामजी की छावनी, अयोध्या) • बधाई, विवाह, सप्त दिवस शृङ्गार, उत्सव व नाम-महिमा (4 खण्ड)",
+        hasTeeka: false,
+        sections: [
+          {
+            id: "spp_placeholder", shortName: "श्रीसीताराम प्रेम पदावली", title: "श्रीसीताराम प्रेम पदावली",
+            items: [{ id: "spp_0", label: "सूचना", text: "कृपया sitaram_prem_padavali.js फ़ाइल अपलोड करें।" }]
+          }
+        ]
       }
     ];
 
@@ -2227,6 +2267,18 @@
             items: [{ id: "jsn_0", label: "सूचना", text: "कृपया janaki_sahasranam.js फ़ाइल अपलोड करें।" }]
           }
         ]
+      },
+      {
+        id: "janaki_stuti_sangrah", num: "4",
+        title: "श्री जानकी स्तुति श्लोक संग्रह (सटीक)",
+        subtitle: "श्रीजानकी ध्यानम्, ध्यान संयुक्त वन्दना, शरणागति पञ्चकम् एवं श्रीजानकीदण्डकम् (सम्पूर्ण सटीक • 3 खण्ड)",
+        hasTeeka: true,
+        sections: [
+          {
+            id: "jss_placeholder", shortName: "श्रीजानकी स्तुति संग्रह", title: "श्री जानकी स्तुति श्लोक संग्रह (सटीक)",
+            items: [{ id: "jss_0", label: "सूचना", text: "कृपया janaki_stuti_sangrah.js फ़ाइल अपलोड करें।" }]
+          }
+        ]
       }
     ];
 
@@ -2320,6 +2372,9 @@
         if (b.id === 'rasmod_madhuri' && Array.isArray(window.RASMOD_MADHURI_SECTIONS) && window.RASMOD_MADHURI_SECTIONS.length > 0) {
           return { ...b, sections: window.RASMOD_MADHURI_SECTIONS };
         }
+        if (b.id === 'sitaram_prem_padavali' && Array.isArray(window.SITARAM_PREM_PADAVALI_SECTIONS) && window.SITARAM_PREM_PADAVALI_SECTIONS.length > 0) {
+          return { ...b, sections: window.SITARAM_PREM_PADAVALI_SECTIONS };
+        }
         return b;
       });
       return [...books, ...state.customVanis];
@@ -2411,6 +2466,12 @@
         if (b.id === 'raskanti_jal_ras' && Array.isArray(window.RASKANTI_JAL_RAS_SECTIONS) && window.RASKANTI_JAL_RAS_SECTIONS.length > 0) {
           return { ...b, sections: window.RASKANTI_JAL_RAS_SECTIONS };
         }
+        if (b.id === 'siyaraghav_holi_vilas' && Array.isArray(window.SIYARAGHAV_HOLI_VILAS_SECTIONS) && window.SIYARAGHAV_HOLI_VILAS_SECTIONS.length > 0) {
+          return { ...b, sections: window.SIYARAGHAV_HOLI_VILAS_SECTIONS };
+        }
+        if (b.id === 'ram_hori_rahasya' && Array.isArray(window.RAM_HORI_RAHASYA_SECTIONS) && window.RAM_HORI_RAHASYA_SECTIONS.length > 0) {
+          return { ...b, sections: window.RAM_HORI_RAHASYA_SECTIONS };
+        }
         return b;
       });
     }
@@ -2424,6 +2485,9 @@
         }
         if (b.id === 'janaki_sahasranam' && Array.isArray(window.JANAKI_SAHASRANAM_SECTIONS) && window.JANAKI_SAHASRANAM_SECTIONS.length > 0) {
           return { ...b, sections: window.JANAKI_SAHASRANAM_SECTIONS };
+        }
+        if (b.id === 'janaki_stuti_sangrah' && Array.isArray(window.JANAKI_STUTI_SANGRAH_SECTIONS) && window.JANAKI_STUTI_SANGRAH_SECTIONS.length > 0) {
+          return { ...b, sections: window.JANAKI_STUTI_SANGRAH_SECTIONS };
         }
         return b;
       });
