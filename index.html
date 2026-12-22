@@ -728,6 +728,7 @@
   <script src="raskanti_jal_ras.js"></script>
   <script src="siyaraghav_holi_vilas.js"></script>
   <script src="ram_hori_rahasya.js"></script>
+  <script src="holika_ras_vinod.js"></script>
   <script src="premlata_1.js"></script>
   <script src="premlata_2.js"></script>
   <script src="premlata_3.js"></script>
@@ -1804,6 +1805,18 @@
             items: [{ id: "rhr_0", label: "सूचना", text: "कृपया ram_hori_rahasya.js फ़ाइल अपलोड करें।" }]
           }
         ]
+      },
+      {
+        id: "holika_ras_vinod", num: "16",
+        title: "होलिका-रस-विनोद पदावली",
+        subtitle: "महाराज श्रीविदेहजाशरण जू 'प्रेमलता' कृत (सं. 1978) • 36 पद एवं परिशिष्ट प्रबन्ध के चारों विनोद (4 खण्ड)",
+        hasTeeka: false,
+        sections: [
+          {
+            id: "hrv_placeholder", shortName: "होलिका-रस-विनोद", title: "होलिका-रस-विनोद पदावली",
+            items: [{ id: "hrv_0", label: "सूचना", text: "कृपया holika_ras_vinod.js फ़ाइल अपलोड करें।" }]
+          }
+        ]
       }
     ];
 
@@ -2471,6 +2484,9 @@
         }
         if (b.id === 'ram_hori_rahasya' && Array.isArray(window.RAM_HORI_RAHASYA_SECTIONS) && window.RAM_HORI_RAHASYA_SECTIONS.length > 0) {
           return { ...b, sections: window.RAM_HORI_RAHASYA_SECTIONS };
+        }
+        if (b.id === 'holika_ras_vinod' && Array.isArray(window.HOLIKA_RAS_VINOD_SECTIONS) && window.HOLIKA_RAS_VINOD_SECTIONS.length > 0) {
+          return { ...b, sections: window.HOLIKA_RAS_VINOD_SECTIONS };
         }
         return b;
       });
