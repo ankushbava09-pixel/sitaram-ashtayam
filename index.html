@@ -681,6 +681,10 @@
               <span>श्रीरामानन्द सम्प्रदाय परम्परा (22 + 36)</span>
               <span style="color: var(--gold);">›</span>
             </button>
+            <button id="btnDirectInstallApp" onclick="triggerDirectInstall()" class="hidden w-full py-2.5 px-3 rounded-xl text-[13px] font-bold flex items-center justify-between border" style="background: var(--chip-active-bg); border-color: var(--border-gold); color: var(--chip-active-text);">
+              <span>📲 एक क्लिक पर ऐप इंस्टॉल करें</span>
+              <span>↓</span>
+            </button>
             <button onclick="closeSettingsModal(); openShareAppModal();" class="w-full py-2.5 px-3 rounded-xl text-[13px] font-semibold flex items-center justify-between border" style="background: var(--bg-surface); border-color: var(--border-soft); color: var(--text-primary);">
               <span>ऐप लिंक शेयर / होम स्क्रीन पर जोड़ें</span>
               <span style="color: var(--gold);">›</span>
@@ -2304,10 +2308,63 @@
 
     // Private Visitor Counter (hidden from regular readers)
     const STATS_NS = 'sitaram-devgarh-app';
+    let _deferredInstallPrompt = null;
+    function syncDirectInstallBtn() {
+      const btn = document.getElementById('btnDirectInstallApp');
+      if (!btn) return;
+      if (_deferredInstallPrompt && !isStandaloneApp()) btn.classList.remove('hidden');
+      else btn.classList.add('hidden');
+    }
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      _deferredInstallPrompt = e;
+      syncDirectInstallBtn();
+    });
+    async function triggerDirectInstall() {
+      if (!_deferredInstallPrompt) {
+        closeSettingsModal();
+        openShareAppModal();
+        return;
+      }
+      const promptEvt = _deferredInstallPrompt;
+      _deferredInstallPrompt = null;
+      syncDirectInstallBtn();
+      try {
+        promptEvt.prompt();
+        const res = await promptEvt.userChoice;
+        if (res && res.outcome === 'accepted') showToast('ऐप इंस्टॉल हो रहा है...');
+      } catch (e) {}
+    }
     function getTodayKey() {
       const d = new Date();
       return `day-${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
     }
+    function isStandaloneApp() {
+      return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
+    }
+    function recordTabStat(tabName) {
+      try {
+        const key = `sr_tab_counted_${tabName}`;
+        if (!sessionStorage.getItem(key)) {
+          sessionStorage.setItem(key, '1');
+          if (location.protocol === 'https:' || location.protocol === 'http:') {
+            fetch(`https://api.counterapi.dev/v1/${STATS_NS}/tab-${tabName}/up`).catch(() => {});
+          }
+        }
+      } catch (e) {}
+    }
+    window.addEventListener('appinstalled', () => {
+      _deferredInstallPrompt = null;
+      syncDirectInstallBtn();
+      try {
+        if (!localStorage.getItem('sr_install_counted')) {
+          localStorage.setItem('sr_install_counted', '1');
+          if (location.protocol === 'https:' || location.protocol === 'http:') {
+            fetch(`https://api.counterapi.dev/v1/${STATS_NS}/installs/up`).catch(() => {});
+          }
+        }
+      } catch (e) {}
+    });
     function recordPrivateVisit() {
       try {
         const localCount = (parseInt(localStorage.getItem('sr_local_visits') || '0', 10) || 0) + 1;
@@ -2317,8 +2374,16 @@
           if (location.protocol === 'https:' || location.protocol === 'http:') {
             fetch(`https://api.counterapi.dev/v1/${STATS_NS}/visits/up`).catch(() => {});
             fetch(`https://api.counterapi.dev/v1/${STATS_NS}/${getTodayKey()}/up`).catch(() => {});
+            if (!localStorage.getItem('sr_unique_reader_counted')) {
+              localStorage.setItem('sr_unique_reader_counted', '1');
+              fetch(`https://api.counterapi.dev/v1/${STATS_NS}/unique-readers/up`).catch(() => {});
+            }
+            if (isStandaloneApp()) {
+              fetch(`https://api.counterapi.dev/v1/${STATS_NS}/pwa-opens/up`).catch(() => {});
+            }
           }
         }
+        recordTabStat(state.activeTab || 'ashtayam');
       } catch (e) {}
     }
     let _secretTapCount = 0, _secretTapTimer = null;
@@ -2338,19 +2403,44 @@
       box.classList.remove('hidden');
       content.innerHTML = '<div>आँकड़े लोड हो रहे हैं...</div>';
       const localCount = parseInt(localStorage.getItem('sr_local_visits') || '1', 10) || 1;
-      let totalTxt = 'ऑफ़लाइन / अनुपलब्ध', todayTxt = 'ऑफ़लाइन / अनुपलब्ध';
+      let totalTxt = 'ऑफ़लाइन / अनुपलब्ध', todayTxt = 'ऑफ़लाइन / अनुपलब्ध', uniqueTxt = '0', installsTxt = '0', pwaTxt = '0';
+      let tabCounts = { ashtayam: 0, utsav: 0, vani: 0, aarti: 0 };
       try {
-        const [r1, r2] = await Promise.all([
+        const [r1, r2, r3, r4, r5, tA, tU, tV, tAr] = await Promise.all([
           fetch(`https://api.counterapi.dev/v1/${STATS_NS}/visits`).then(r => r.ok ? r.json() : null).catch(() => null),
-          fetch(`https://api.counterapi.dev/v1/${STATS_NS}/${getTodayKey()}`).then(r => r.ok ? r.json() : null).catch(() => null)
+          fetch(`https://api.counterapi.dev/v1/${STATS_NS}/${getTodayKey()}`).then(r => r.ok ? r.json() : null).catch(() => null),
+          fetch(`https://api.counterapi.dev/v1/${STATS_NS}/unique-readers`).then(r => r.ok ? r.json() : null).catch(() => null),
+          fetch(`https://api.counterapi.dev/v1/${STATS_NS}/installs`).then(r => r.ok ? r.json() : null).catch(() => null),
+          fetch(`https://api.counterapi.dev/v1/${STATS_NS}/pwa-opens`).then(r => r.ok ? r.json() : null).catch(() => null),
+          fetch(`https://api.counterapi.dev/v1/${STATS_NS}/tab-ashtayam`).then(r => r.ok ? r.json() : null).catch(() => null),
+          fetch(`https://api.counterapi.dev/v1/${STATS_NS}/tab-utsav`).then(r => r.ok ? r.json() : null).catch(() => null),
+          fetch(`https://api.counterapi.dev/v1/${STATS_NS}/tab-vani`).then(r => r.ok ? r.json() : null).catch(() => null),
+          fetch(`https://api.counterapi.dev/v1/${STATS_NS}/tab-aarti`).then(r => r.ok ? r.json() : null).catch(() => null)
         ]);
         if (r1 && typeof r1.count === 'number') totalTxt = r1.count.toLocaleString('en-IN');
         if (r2 && typeof r2.count === 'number') todayTxt = r2.count.toLocaleString('en-IN');
+        if (r3 && typeof r3.count === 'number') uniqueTxt = r3.count.toLocaleString('en-IN');
+        if (r4 && typeof r4.count === 'number') installsTxt = r4.count.toLocaleString('en-IN');
+        if (r5 && typeof r5.count === 'number') pwaTxt = r5.count.toLocaleString('en-IN');
+        if (tA && typeof tA.count === 'number') tabCounts.ashtayam = tA.count;
+        if (tU && typeof tU.count === 'number') tabCounts.utsav = tU.count;
+        if (tV && typeof tV.count === 'number') tabCounts.vani = tV.count;
+        if (tAr && typeof tAr.count === 'number') tabCounts.aarti = tAr.count;
       } catch (e) {}
+      const tabLabels = [
+        ['अष्टयाम', tabCounts.ashtayam],
+        ['उत्सव', tabCounts.utsav],
+        ['आचार्य वाणी', tabCounts.vani],
+        ['आरती-स्तुति', tabCounts.aarti]
+      ].sort((a, b) => b[1] - a[1]).map(x => `${x[0]} (${x[1].toLocaleString('en-IN')})`).join(' • ');
       content.innerHTML = `
+        <div><strong>नए / अलग-अलग पाठक (Unique):</strong> ${uniqueTxt}</div>
         <div><strong>कुल पाठ-सत्र (सभी उपयोगकर्ता):</strong> ${totalTxt}</div>
         <div><strong>आज के पाठ-सत्र:</strong> ${todayTxt}</div>
+        <div><strong>कुल ऐप इंस्टॉल:</strong> ${installsTxt}</div>
+        <div><strong>होम-स्क्रीन ऐप से पाठ-सत्र:</strong> ${pwaTxt}</div>
         <div><strong>इस डिवाइस पर पाठ-सत्र:</strong> ${localCount}</div>
+        <div><strong>टैब उपयोग:</strong> ${tabLabels}</div>
         <div><strong>अभी लोड ग्रंथ फ़ाइलें:</strong> ${_loadedScripts.size} / 106</div>
       `;
     }
@@ -2700,7 +2790,7 @@
       applyThemeAndFont(); renderMain();
       showToast(state.textAlign === 'center' ? 'केंद्रित पाठ' : 'बायाँ संरेखण');
     }
-    function openSettingsModal() { syncSettingsUI(); document.getElementById('settingsModal').classList.remove('hidden'); pushAppHistory('modal'); }
+    function openSettingsModal() { syncSettingsUI(); syncDirectInstallBtn(); document.getElementById('settingsModal').classList.remove('hidden'); pushAppHistory('modal'); }
     function closeSettingsModal() { document.getElementById('settingsModal').classList.add('hidden'); }
     function updateSearchPlaceholder() {
       const inp = document.getElementById('searchInput');
@@ -2791,7 +2881,7 @@
       }
       state.activeTab = tab; state.openBookId = bookId || null; state.sectionIdx = secIdx || 0;
       state.readingMode = 'section';
-      updateNavButtons(); pushAppHistory('book');
+      updateNavButtons(); recordTabStat(tab); pushAppHistory('book');
       const doScroll = () => {
         renderMain();
         requestAnimationFrame(() => {
