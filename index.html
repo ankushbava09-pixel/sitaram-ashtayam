@@ -496,6 +496,8 @@
 
     <div id="floatingScrollPanel" class="floating-scroll-panel">
       <button id="btnBackTop" onclick="scrollToTopSmooth()" title="शीर्ष पर जाएँ" class="fab-mini hidden">⤒</button>
+      <button onclick="adjustFontSize(1.5)" title="अक्षर बड़े करें" class="fab-mini text-[11px]">अ+</button>
+      <button onclick="adjustFontSize(-1.5)" title="अक्षर छोटे करें" class="fab-mini text-[11px]">अ-</button>
       <button onclick="stepScroll(-1)" title="ऊपर स्क्रॉल करें" class="fab-mini">▲</button>
       <button id="btnAutoScroll" onclick="toggleAutoScroll()" title="ऑटो-स्क्रॉल" class="fab-mini">▶</button>
       <button id="btnAutoSpeed" onclick="cycleAutoSpeed()" title="गति बदलें" class="speed-pill hidden">धीमा</button>
@@ -3137,6 +3139,8 @@
           </div>
           <div class="mt-2 flex items-center justify-center gap-1.5 flex-wrap">
             <button onclick="openQuickJumpModal()" class="reader-tool-btn">☰ पद-सूची</button>
+            <button onclick="adjustFontSize(-1.5)" title="अक्षर छोटे करें" class="reader-tool-btn">अ-</button>
+            <button onclick="adjustFontSize(1.5)" title="अक्षर बड़े करें" class="reader-tool-btn">अ+</button>
             <button onclick="toggleTextAlign()" class="reader-tool-btn ${state.textAlign === 'center' ? 'active' : ''}">${state.textAlign === 'center' ? '≡ बायाँ पाठ' : '☰ केंद्रित पाठ'}</button>
             <button onclick="toggleFocusMode()" class="reader-tool-btn ${state.focusMode ? 'active' : ''}">⛶ एकाग्र मोड</button>
           </div>
