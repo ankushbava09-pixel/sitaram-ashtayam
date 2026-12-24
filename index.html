@@ -617,10 +617,17 @@
           <img src="icon.png" onerror="this.parentElement.style.display='none'" alt="श्री सीताराम सरकार" />
         </div>
         <div class="text-[11px] font-bold mt-2" style="color: var(--gold);">॥ श्री जानकीवल्लभो विजयते ॥</div>
-        <h3 class="font-serif-dev text-[18px] font-bold mt-1" style="color: var(--text-accent);">श्री राम जानकी मंदिर, देवगढ़</h3>
+        <h3 onclick="handleSecretStatsTap()" class="font-serif-dev text-[18px] font-bold mt-1 select-none" style="color: var(--text-accent);">श्री राम जानकी मंदिर, देवगढ़</h3>
         <p class="text-[12.5px] font-semibold mt-0.5" style="color: var(--text-secondary);">जिला — राजसमन्द (राजस्थान)</p>
         <div class="mt-3.5 p-3 rounded-xl border text-[13px] leading-relaxed" style="background: var(--bg-surface); border-color: var(--border-soft); color: var(--text-primary);">
           यह ऐप पूर्णतः <strong>निःशुल्क</strong>, <strong>विज्ञापन-मुक्त</strong> एवं श्री सीताराम सरकार की <strong>नित्य सेवा</strong> को समर्पित है।
+        </div>
+        <div id="privateStatsBox" class="hidden mt-3 p-3 rounded-xl border text-left text-[12px] space-y-1.5" style="background: var(--bg-surface); border-color: var(--border-gold); color: var(--text-primary);">
+          <div class="flex items-center justify-between border-b pb-1" style="border-color: var(--border-soft);">
+            <span class="font-bold" style="color: var(--text-accent);">निजी विज़िटर आँकड़े (केवल व्यवस्थापक हेतु)</span>
+            <button onclick="document.getElementById('privateStatsBox').classList.add('hidden')" class="text-[11px] font-bold" style="color: var(--text-secondary);">✕</button>
+          </div>
+          <div id="privateStatsContent" class="space-y-1">लोड हो रहा है...</div>
         </div>
         <button onclick="closeMandirInfoModal()" class="mt-4 px-5 py-2 rounded-full text-[12.5px] font-bold text-white" style="background: var(--text-accent);">॥ जय श्री सीताराम ॥</button>
       </div>
@@ -708,113 +715,7 @@
     <div id="toast" class="toast-bar"></div>
   </div>
 
-  <!-- प्रेमलता पदावली के संपूर्ण खंड (जो भी फ़ाइल GitHub पर होगी, स्वतः जुड़ जाएगी) -->
-  <script src="aarti.js"></script>
-  <script src="stuti.js"></script>
-  <script src="janaki_sahasranam.js"></script>
-  <script src="janaki_stuti_sangrah.js"></script>
-  <script src="yugalpriya.js"></script>
-  <script src="agradas_ashtayam.js"></script>
-  <script src="agradas_padavali_1.js"></script>
-  <script src="agradas_padavali_2.js"></script>
-  <script src="agradas_padavali_3.js"></script>
-  <script src="agradas_padavali_4.js"></script>
-  <script src="kripaniwas_1.js"></script>
-  <script src="kripaniwas_2.js"></script>
-  <script src="kripaniwas_3.js"></script>
-  <script src="kripaniwas_4.js"></script>
-  <script src="kripaniwas_5.js"></script>
-  <script src="kripaniwas_6.js"></script>
-  <script src="ramcharan_ashtayam.js"></script>
-  <script src="bhavana_chalisi.js"></script>
-  <script src="shayan_kunj_kunji.js"></script>
-  <script src="nabha_1.js"></script>
-  <script src="nabha_2.js"></script>
-  <script src="nabha_3.js"></script>
-  <script src="nabha_4.js"></script>
-  <script src="nabha_5.js"></script>
-  <script src="mool_ashtayam.js"></script>
-  <script src="lalit_madhuri.js"></script>
-  <script src="ashtasakhi.js"></script>
-  <script src="badhai_1.js"></script>
-  <script src="badhai_2.js"></script>
-  <script src="badhai_3.js"></script>
-  <script src="badhai_4.js"></script>
-  <script src="badhai_5.js"></script>
-  <script src="badhai_6.js"></script>
-  <script src="badhai_7.js"></script>
-  <script src="badhai_8.js"></script>
-  <script src="badhai_9.js"></script>
-  <script src="badhai_10.js"></script>
-  <script src="vivah_1.js"></script>
-  <script src="vivah_2.js"></script>
-  <script src="vivah_3.js"></script>
-  <script src="vivah_4.js"></script>
-  <script src="vivah_5.js"></script>
-  <script src="vivah_6.js"></script>
-  <script src="vivah_7.js"></script>
-  <script src="vivah_8.js"></script>
-  <script src="vivah_9.js"></script>
-  <script src="vivah_10.js"></script>
-  <script src="vivah_ras_padavali.js"></script>
-  <script src="janaki_mangal.js"></script>
-  <script src="vivah_sangrah_1.js"></script>
-  <script src="vivah_sangrah_2.js"></script>
-  <script src="vivah_sangrah_3.js"></script>
-  <script src="vivah_sangrah_4.js"></script>
-  <script src="vivah_sangrah_5.js"></script>
-  <script src="hindol_lila.js"></script>
-  <script src="vasant_lila.js"></script>
-  <script src="utsav_prakashika.js"></script>
-  <script src="dvadash_masa_1.js"></script>
-  <script src="dvadash_masa_2.js"></script>
-  <script src="dvadash_masa_3.js"></script>
-  <script src="dvadash_masa_4.js"></script>
-  <script src="dvadash_masa_5.js"></script>
-  <script src="dvadash_masa_6.js"></script>
-  <script src="andol_rahasya_deepika.js"></script>
-  <script src="ram_kaleva_lalmani.js"></script>
-  <script src="jhula_vilas.js"></script>
-  <script src="raskanti_jal_ras.js"></script>
-  <script src="siyaraghav_holi_vilas.js"></script>
-  <script src="ram_hori_rahasya.js"></script>
-  <script src="holika_ras_vinod.js"></script>
-  <script src="premlata_1.js"></script>
-  <script src="premlata_2.js"></script>
-  <script src="premlata_3.js"></script>
-  <script src="premlata_4.js"></script>
-  <script src="premlata_5.js"></script>
-  <script src="premlata_6.js"></script>
-  <script src="premlata_7.js"></script>
-  <script src="premlata_8.js"></script>
-  <script src="premlata_9.js"></script>
-  <script src="premlata_10.js"></script>
-  <script src="premlata_11.js"></script>
-  <script src="premlata_12.js"></script>
-  <script src="premlata_13.js"></script>
-  <script src="premlata_14.js"></script>
-  <script src="premlata_15.js"></script>
-  <script src="dhyan_manjari.js"></script>
-  <script src="modlata_1.js"></script>
-  <script src="modlata_2.js"></script>
-  <script src="modlata_3.js"></script>
-  <script src="modlata_4.js"></script>
-  <script src="modlata_5.js"></script>
-  <script src="modlata_6.js"></script>
-  <script src="sitaram_ananyata.js"></script>
-  <script src="ruparas_malika.js"></script>
-  <script src="janaki_saneha_hulas.js"></script>
-  <script src="janaki_yashawali.js"></script>
-  <script src="jeev_peev_vihar.js"></script>
-  <script src="nritya_raghava_milan.js"></script>
-  <script src="kundaliya_vilas.js"></script>
-  <script src="nama_kanti.js"></script>
-  <script src="guru_mahima.js"></script>
-  <script src="sitaramiya_mahavani.js"></script>
-  <script src="padmaraga.js"></script>
-  <script src="rasmod_madhuri.js"></script>
-  <script src="sitaram_prem_padavali.js"></script>
-  <script src="sampradaya_parampara.js"></script>
+  <!-- सभी 106 ग्रंथ फ़ाइलें आवश्यकतानुसार (Lazy Loading) स्वतः लोड होती हैं -->
 
   <script>
     // =========================================================================
@@ -2349,6 +2250,111 @@
     // =========================================================================
     // STATE & PERSISTENCE
     // =========================================================================
+
+    // =========================================================================
+    // ON-DEMAND LAZY LOADER (106 DATA SCRIPTS) & PRIVATE VISITOR STATS
+    // =========================================================================
+    const BOOK_SCRIPT_MAP = {"mool_ashtayam_prabandh": ["mool_ashtayam.js"], "agradas_sanskrit_ashtayam": ["agradas_ashtayam.js"], "nabha_ramashtayam": ["nabha_1.js", "nabha_2.js", "nabha_3.js", "nabha_4.js", "nabha_5.js"], "agradas_ashtayam_padavali": ["agradas_padavali_1.js", "agradas_padavali_2.js", "agradas_padavali_3.js", "agradas_padavali_4.js"], "kripaniwas_padavali": ["kripaniwas_1.js", "kripaniwas_2.js", "kripaniwas_3.js", "kripaniwas_4.js", "kripaniwas_5.js", "kripaniwas_6.js"], "ramcharan_ashtayam": ["ramcharan_ashtayam.js"], "bhavana_chalisi": ["bhavana_chalisi.js"], "shayan_kunj_kunji": ["shayan_kunj_kunji.js"], "badhai": ["badhai_1.js", "badhai_2.js", "badhai_3.js", "badhai_4.js", "badhai_5.js", "badhai_6.js", "badhai_7.js", "badhai_8.js", "badhai_9.js", "badhai_10.js"], "vivah": ["vivah_1.js", "vivah_2.js", "vivah_3.js", "vivah_4.js", "vivah_5.js", "vivah_6.js", "vivah_7.js", "vivah_8.js", "vivah_9.js", "vivah_10.js"], "vivah_ras_padavali": ["vivah_ras_padavali.js"], "janaki_mangal": ["janaki_mangal.js"], "sitaram_vivah_sangrah": ["vivah_sangrah_1.js", "vivah_sangrah_2.js", "vivah_sangrah_3.js", "vivah_sangrah_4.js", "vivah_sangrah_5.js"], "madhurali_hindol_lila": ["hindol_lila.js"], "madhurali_vasant_lila": ["vasant_lila.js"], "utsav_prakashika": ["utsav_prakashika.js"], "dvadash_masa_utsav": ["dvadash_masa_1.js", "dvadash_masa_2.js", "dvadash_masa_3.js", "dvadash_masa_4.js", "dvadash_masa_5.js", "dvadash_masa_6.js"], "andol_rahasya_deepika": ["andol_rahasya_deepika.js"], "ram_kaleva_lalmani": ["ram_kaleva_lalmani.js"], "jhula_vilas": ["jhula_vilas.js"], "raskanti_jal_ras": ["raskanti_jal_ras.js"], "siyaraghav_holi_vilas": ["siyaraghav_holi_vilas.js"], "ram_hori_rahasya": ["ram_hori_rahasya.js"], "holika_ras_vinod": ["holika_ras_vinod.js"], "yugalpriya_padavali": ["yugalpriya.js"], "lalit_madhuri": ["lalit_madhuri.js"], "ashtasakhi_vandana": ["ashtasakhi.js"], "premlata_padavali": ["premlata_1.js", "premlata_2.js", "premlata_3.js", "premlata_4.js", "premlata_5.js", "premlata_6.js", "premlata_7.js", "premlata_8.js", "premlata_9.js", "premlata_10.js", "premlata_11.js", "premlata_12.js", "premlata_13.js", "premlata_14.js", "premlata_15.js"], "dhyan_manjari": ["dhyan_manjari.js"], "modlata_padavali": ["modlata_1.js", "modlata_2.js", "modlata_3.js", "modlata_4.js", "modlata_5.js", "modlata_6.js"], "sitaram_ananyata": ["sitaram_ananyata.js"], "ruparas_malika": ["ruparas_malika.js"], "janaki_saneha_hulas": ["janaki_saneha_hulas.js"], "janaki_yashawali": ["janaki_yashawali.js"], "jeev_peev_vihar": ["jeev_peev_vihar.js"], "nritya_raghava_milan": ["nritya_raghava_milan.js"], "kundaliya_vilas": ["kundaliya_vilas.js"], "nama_kanti": ["nama_kanti.js"], "guru_mahima": ["guru_mahima.js"], "sitaramiya_mahavani": ["sitaramiya_mahavani.js"], "padmaraga": ["padmaraga.js"], "rasmod_madhuri": ["rasmod_madhuri.js"], "sitaram_prem_padavali": ["sitaram_prem_padavali.js"], "aarti_sangrah": ["aarti.js"], "sitaram_stuti_sangrah": ["stuti.js"], "janaki_sahasranam": ["janaki_sahasranam.js"], "janaki_stuti_sangrah": ["janaki_stuti_sangrah.js"], "__parampara__": ["sampradaya_parampara.js"]};
+    const _loadedScripts = new Set();
+    const _pendingScripts = {};
+    let _loadingBookId = null;
+    let _allScriptsLoaded = false;
+
+    function loadScriptFile(src) {
+      if (_loadedScripts.has(src)) return Promise.resolve(true);
+      if (_pendingScripts[src]) return _pendingScripts[src];
+      _pendingScripts[src] = new Promise((resolve) => {
+        const s = document.createElement('script');
+        s.src = src;
+        s.async = true;
+        s.onload = () => { _loadedScripts.add(src); delete _pendingScripts[src]; resolve(true); };
+        s.onerror = () => { delete _pendingScripts[src]; resolve(false); };
+        document.body.appendChild(s);
+      });
+      return _pendingScripts[src];
+    }
+
+    function isBookLoaded(bookId) {
+      const list = BOOK_SCRIPT_MAP[bookId];
+      if (!list || !list.length) return true;
+      return list.every(src => _loadedScripts.has(src));
+    }
+
+    async function ensureBookLoaded(bookId) {
+      const list = BOOK_SCRIPT_MAP[bookId];
+      if (!list || !list.length) return true;
+      if (isBookLoaded(bookId)) return true;
+      await Promise.all(list.map(loadScriptFile));
+      return true;
+    }
+
+    async function loadAllBooksForDeepSearch() {
+      if (_allScriptsLoaded) return;
+      const btn = document.getElementById('btnDeepSearchLoad');
+      if (btn) { btn.disabled = true; btn.textContent = 'सभी ग्रंथ लोड हो रहे हैं...'; }
+      const allFiles = Array.from(new Set(Object.values(BOOK_SCRIPT_MAP).flat()));
+      const batchSize = 12;
+      for (let i = 0; i < allFiles.length; i += batchSize) {
+        await Promise.all(allFiles.slice(i, i + batchSize).map(loadScriptFile));
+      }
+      _allScriptsLoaded = true;
+      renderMain();
+      showToast('सभी 48 ग्रंथ खोज हेतु तैयार हैं');
+    }
+
+    // Private Visitor Counter (hidden from regular readers)
+    const STATS_NS = 'sitaram-devgarh-app';
+    function getTodayKey() {
+      const d = new Date();
+      return `day-${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+    function recordPrivateVisit() {
+      try {
+        const localCount = (parseInt(localStorage.getItem('sr_local_visits') || '0', 10) || 0) + 1;
+        if (!sessionStorage.getItem('sr_visit_counted')) {
+          sessionStorage.setItem('sr_visit_counted', '1');
+          localStorage.setItem('sr_local_visits', String(localCount));
+          if (location.protocol === 'https:' || location.protocol === 'http:') {
+            fetch(`https://api.counterapi.dev/v1/${STATS_NS}/visits/up`).catch(() => {});
+            fetch(`https://api.counterapi.dev/v1/${STATS_NS}/${getTodayKey()}/up`).catch(() => {});
+          }
+        }
+      } catch (e) {}
+    }
+    let _secretTapCount = 0, _secretTapTimer = null;
+    function handleSecretStatsTap() {
+      _secretTapCount++;
+      clearTimeout(_secretTapTimer);
+      _secretTapTimer = setTimeout(() => { _secretTapCount = 0; }, 1800);
+      if (_secretTapCount >= 5) {
+        _secretTapCount = 0;
+        openPrivateStatsPanel();
+      }
+    }
+    async function openPrivateStatsPanel() {
+      const box = document.getElementById('privateStatsBox');
+      const content = document.getElementById('privateStatsContent');
+      if (!box || !content) return;
+      box.classList.remove('hidden');
+      content.innerHTML = '<div>आँकड़े लोड हो रहे हैं...</div>';
+      const localCount = parseInt(localStorage.getItem('sr_local_visits') || '1', 10) || 1;
+      let totalTxt = 'ऑफ़लाइन / अनुपलब्ध', todayTxt = 'ऑफ़लाइन / अनुपलब्ध';
+      try {
+        const [r1, r2] = await Promise.all([
+          fetch(`https://api.counterapi.dev/v1/${STATS_NS}/visits`).then(r => r.ok ? r.json() : null).catch(() => null),
+          fetch(`https://api.counterapi.dev/v1/${STATS_NS}/${getTodayKey()}`).then(r => r.ok ? r.json() : null).catch(() => null)
+        ]);
+        if (r1 && typeof r1.count === 'number') totalTxt = r1.count.toLocaleString('en-IN');
+        if (r2 && typeof r2.count === 'number') todayTxt = r2.count.toLocaleString('en-IN');
+      } catch (e) {}
+      content.innerHTML = `
+        <div><strong>कुल पाठ-सत्र (सभी उपयोगकर्ता):</strong> ${totalTxt}</div>
+        <div><strong>आज के पाठ-सत्र:</strong> ${todayTxt}</div>
+        <div><strong>इस डिवाइस पर पाठ-सत्र:</strong> ${localCount}</div>
+        <div><strong>अभी लोड ग्रंथ फ़ाइलें:</strong> ${_loadedScripts.size} / 106</div>
+      `;
+    }
+
     function loadSavedSession() {
       try { return JSON.parse(localStorage.getItem('sr_resume_session_v4') || 'null'); } catch (e) { return null; }
     }
@@ -2785,14 +2791,27 @@
       }
       state.activeTab = tab; state.openBookId = bookId || null; state.sectionIdx = secIdx || 0;
       state.readingMode = 'section';
-      updateNavButtons(); renderMain(); pushAppHistory('book');
-      requestAnimationFrame(() => {
-        const el = document.getElementById(elementId);
-        if (el) {
-          el.scrollIntoView({ behavior: 'smooth', block: 'center' });
-          el.classList.remove('jump-flash'); void el.offsetWidth; el.classList.add('jump-flash');
-        }
-      });
+      updateNavButtons(); pushAppHistory('book');
+      const doScroll = () => {
+        renderMain();
+        requestAnimationFrame(() => {
+          const el = document.getElementById(elementId);
+          if (el) {
+            el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            el.classList.remove('jump-flash'); void el.offsetWidth; el.classList.add('jump-flash');
+          }
+        });
+      };
+      if (bookId && !isBookLoaded(bookId)) {
+        _loadingBookId = bookId;
+        renderMain();
+        ensureBookLoaded(bookId).then(() => {
+          if (_loadingBookId === bookId) _loadingBookId = null;
+          doScroll();
+        });
+      } else {
+        doScroll();
+      }
     }
 
     function updateNavButtons() { document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.toggle('active', btn.dataset.tab === state.activeTab)); }
@@ -2809,7 +2828,12 @@
         if (wrap) wrap.classList.add('hidden');
       }
       if (tab === 'utsav' && prevTab !== 'utsav') state.utsavFilter = 'all';
-      updateNavButtons(); renderMain(); document.getElementById('mainScroll').scrollTop = 0; saveReadingSession();
+      updateNavButtons();
+      if (!isBookLoaded(state.openBookId)) {
+        const bid = state.openBookId; _loadingBookId = bid; renderMain();
+        ensureBookLoaded(bid).then(() => { if (_loadingBookId === bid) _loadingBookId = null; if (state.openBookId === bid) renderMain(); });
+      } else { renderMain(); }
+      document.getElementById('mainScroll').scrollTop = 0; saveReadingSession();
       if (!fromPopstate && (prevTab !== tab || prevBook)) pushAppHistory('tab');
     }
     function openBook(bookId, tabOverride, clearSrch) {
@@ -2824,6 +2848,15 @@
         if (wrap) wrap.classList.add('hidden');
       }
       state.openBookId = bookId; state.sectionIdx = 0; state.showAllTeeka = false; state.expandedTeekas = {};
+      if (!isBookLoaded(bookId)) {
+        _loadingBookId = bookId;
+        renderMain(); document.getElementById('mainScroll').scrollTop = 0; saveReadingSession(); pushAppHistory('book');
+        ensureBookLoaded(bookId).then(() => {
+          if (_loadingBookId === bookId) _loadingBookId = null;
+          if (state.openBookId === bookId) renderMain();
+        });
+        return;
+      }
       renderMain(); document.getElementById('mainScroll').scrollTop = 0; saveReadingSession(); pushAppHistory('book');
     }
     function backToLibrary(fromPopstate) {
@@ -2924,18 +2957,13 @@
 
     function openNityaShortcut(type) {
       if (type === 'laghu') {
-        state.activeTab = 'ashtayam'; state.openBookId = 'laghu_ashtayam'; state.sectionIdx = 0;
-        updateNavButtons(); renderMain(); document.getElementById('mainScroll').scrollTop = 0;
+        openBook('laghu_ashtayam', 'ashtayam');
       } else if (type === 'mangalashtak') {
-        state.activeTab = 'ashtayam'; state.openBookId = 'mool_ashtayam_prabandh'; state.sectionIdx = 0;
-        updateNavButtons(); renderMain();
-        requestAnimationFrame(() => { const el = document.getElementById('mp_m_ashtak'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' }); });
+        jumpToBookmark('ashtayam', 'mool_ashtayam_prabandh', 0, 'mp_m_ashtak');
       } else if (type === 'aarti') {
-        state.activeTab = 'aarti'; state.openBookId = 'aarti_sangrah'; state.sectionIdx = 0;
-        updateNavButtons(); renderMain(); document.getElementById('mainScroll').scrollTop = 0;
+        openBook('aarti_sangrah', 'aarti');
       } else if (type === 'stuti') {
-        state.activeTab = 'aarti'; state.openBookId = 'sitaram_stuti_sangrah'; state.sectionIdx = 0;
-        updateNavButtons(); renderMain(); document.getElementById('mainScroll').scrollTop = 0;
+        openBook('sitaram_stuti_sangrah', 'aarti');
       }
       saveReadingSession();
     }
@@ -2986,9 +3014,15 @@
       const inp = document.getElementById('paramparaSearch');
       if (inp) inp.value = '';
       syncParamparaTabs();
-      renderParamparaBody();
       document.getElementById('paramparaModal').classList.remove('hidden');
       pushAppHistory('modal');
+      if (!isBookLoaded('__parampara__')) {
+        const body = document.getElementById('paramparaModalBody');
+        if (body) body.innerHTML = `<div class="p-6 text-center text-[13px]" style="color: var(--text-secondary);">सम्प्रदाय परम्परा लोड हो रही है...</div>`;
+        ensureBookLoaded('__parampara__').then(() => renderParamparaBody());
+      } else {
+        renderParamparaBody();
+      }
     }
     function closeParamparaModal() { document.getElementById('paramparaModal').classList.add('hidden'); }
     function syncParamparaTabs() {
@@ -3140,7 +3174,10 @@
           <div class="text-[11px] font-bold" style="color: var(--gold);">खोज परिणाम</div>
           <h2 class="font-serif-dev text-[16.5px] font-bold mt-0.5" style="color: var(--text-accent);">“${escapeHtml(rawQuery.trim())}”</h2>
           <p class="text-[11.5px] mt-0.5" style="color: var(--text-secondary);">${bookHits.length} ग्रंथ • ${totalVerseMatches} पद / प्रसंग मिले</p>
-          <button onclick="clearSearch()" class="mt-2 reader-tool-btn">✕ खोज बंद करें</button>
+          <div class="mt-2 flex items-center justify-center gap-2 flex-wrap">
+            ${!_allScriptsLoaded ? `<button id="btnDeepSearchLoad" onclick="loadAllBooksForDeepSearch()" class="reader-tool-btn">सभी ग्रंथों के भीतर खोजें</button>` : ''}
+            <button onclick="clearSearch()" class="reader-tool-btn">✕ खोज बंद करें</button>
+          </div>
         </div>
       `;
 
@@ -3256,6 +3293,16 @@
     }
 
     function renderBookReader(book, showBackBtn) {
+      if (_loadingBookId === book.id && !isBookLoaded(book.id)) {
+        return `
+          <div class="pothi-banner p-5 mb-3 text-center">
+            ${showBackBtn ? `<div class="flex justify-start mb-2"><button onclick="backToLibrary()" class="inline-flex items-center gap-1 text-[11.5px] font-bold px-2.5 py-1 rounded-full" style="background: var(--chip-bg); color: var(--chip-text);">← ग्रंथ सूची</button></div>` : ''}
+            <div class="text-[11px] font-bold" style="color: var(--gold);">॥ श्री जानकीवल्लभो विजयते ॥</div>
+            <h2 class="font-serif-dev text-[17.5px] font-bold mt-1" style="color: var(--text-accent);">${escapeHtml(book.title)}</h2>
+            <p class="text-[12.5px] mt-3 font-medium" style="color: var(--text-secondary);">ग्रंथ लोड हो रहा है, कृपया प्रतीक्षा करें...</p>
+          </div>
+        ` + renderFooter();
+      }
       const q = state.searchQuery.trim().toLowerCase();
       let html = `
         <div class="pothi-banner p-3.5 mb-3 text-center">
@@ -3397,13 +3444,28 @@
       }
     }, { passive: true });
 
-    applyThemeAndFont(); updateNavButtons(); updateBookmarkBadge(); renderMain();
+    applyThemeAndFont(); updateNavButtons(); updateBookmarkBadge();
+    if (state.openBookId && !isBookLoaded(state.openBookId)) {
+      const bid = state.openBookId; _loadingBookId = bid; renderMain();
+      ensureBookLoaded(bid).then(() => {
+        if (_loadingBookId === bid) _loadingBookId = null;
+        if (state.openBookId === bid) {
+          renderMain();
+          if (savedSession && typeof savedSession.scrollTop === 'number') {
+            requestAnimationFrame(() => { mainScrollEl.scrollTop = savedSession.scrollTop; syncScrollUI(); });
+          }
+        }
+      });
+    } else {
+      renderMain();
+    }
     if (window.history && window.history.replaceState) {
       try { window.history.replaceState({ srApp: true, kind: 'init', tab: state.activeTab, bookId: state.openBookId }, ''); } catch (e) {}
     }
     if (savedSession && (savedSession.scrollTop > 20 || savedSession.openBookId)) {
       requestAnimationFrame(() => { if (typeof savedSession.scrollTop === 'number') mainScrollEl.scrollTop = savedSession.scrollTop; syncScrollUI(); document.getElementById('resumeBanner').classList.remove('hidden'); });
     }
+    recordPrivateVisit();
     if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
       window.addEventListener('load', () => {
         navigator.serviceWorker.register('./sw.js').catch(() => {});
