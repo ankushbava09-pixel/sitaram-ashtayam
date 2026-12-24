@@ -670,6 +670,10 @@
               <span>मंदिर एवं ऐप परिचय</span>
               <span style="color: var(--gold);">›</span>
             </button>
+            <button onclick="closeSettingsModal(); openParamparaModal();" class="w-full py-2.5 px-3 rounded-xl text-[13px] font-semibold flex items-center justify-between border" style="background: var(--bg-surface); border-color: var(--border-soft); color: var(--text-primary);">
+              <span>श्रीरामानन्द सम्प्रदाय परम्परा (22 + 36)</span>
+              <span style="color: var(--gold);">›</span>
+            </button>
             <button onclick="closeSettingsModal(); openShareAppModal();" class="w-full py-2.5 px-3 rounded-xl text-[13px] font-semibold flex items-center justify-between border" style="background: var(--bg-surface); border-color: var(--border-soft); color: var(--text-primary);">
               <span>ऐप लिंक शेयर / होम स्क्रीन पर जोड़ें</span>
               <span style="color: var(--gold);">›</span>
@@ -677,6 +681,27 @@
           </div>
           <p class="text-[11px] text-center" style="color: var(--text-secondary);">नोट: पाठ की सुरक्षा हेतु कॉपी और टेक्स्ट शेयर बंद रखे गए हैं।</p>
         </div>
+      </div>
+    </div>
+
+    <!-- Sampradaya Parampara Modal -->
+    <div id="paramparaModal" onclick="if(event.target===this) closeParamparaModal()" class="hidden absolute inset-0 bg-black/55 z-40 flex items-end sm:items-center justify-center p-2.5">
+      <div class="dev-card w-full max-w-md max-h-[86%] flex flex-col shadow-2xl overflow-hidden">
+        <div class="flex items-center justify-between px-4 py-3 border-b shrink-0" style="border-color: var(--border-soft); background: var(--bg-surface);">
+          <div>
+            <h3 class="font-serif-dev text-[16px] font-bold" style="color: var(--text-accent);">श्रीरामानन्द सम्प्रदाय परम्परा</h3>
+            <p class="text-[10.5px]" style="color: var(--text-secondary);">22 पूर्वाचार्य एवं 36 द्वाराचार्य परिचय</p>
+          </div>
+          <button onclick="closeParamparaModal()" class="p-1.5 rounded-full text-sm font-bold" style="color: var(--text-secondary);">✕</button>
+        </div>
+        <div class="px-3.5 pt-2.5 pb-2 border-b shrink-0 space-y-2" style="border-color: var(--border-soft); background: var(--bg-card);">
+          <div class="flex gap-2">
+            <button id="ppTabPurva" onclick="switchParamparaTab('purvacharya')" class="setting-opt-btn active">22 पूर्वाचार्य</button>
+            <button id="ppTabDvara" onclick="switchParamparaTab('dvaracharya')" class="setting-opt-btn">36 द्वाराचार्य</button>
+          </div>
+          <input id="paramparaSearch" type="text" oninput="renderParamparaBody()" placeholder="आचार्य का नाम, स्थान, द्वारपीठ या कृति खोजें..." class="w-full rounded-full px-3.5 py-1.5 text-[12.5px] border bg-transparent focus:outline-none" style="border-color: var(--border-soft); color: var(--text-primary);" />
+        </div>
+        <div id="paramparaModalBody" class="p-3.5 overflow-y-auto flex-1 space-y-2.5"></div>
       </div>
     </div>
 
@@ -789,6 +814,7 @@
   <script src="padmaraga.js"></script>
   <script src="rasmod_madhuri.js"></script>
   <script src="sitaram_prem_padavali.js"></script>
+  <script src="sampradaya_parampara.js"></script>
 
   <script>
     // =========================================================================
@@ -2702,11 +2728,11 @@
     }
     let _handlingPopstate = false;
     function getOpenModalId() {
-      const ids = ['settingsModal', 'bookmarksModal', 'vaniModal', 'shareAppModal', 'quickJumpModal', 'mandirInfoModal'];
+      const ids = ['paramparaModal', 'settingsModal', 'bookmarksModal', 'vaniModal', 'shareAppModal', 'quickJumpModal', 'mandirInfoModal'];
       return ids.find(id => { const el = document.getElementById(id); return el && !el.classList.contains('hidden'); }) || null;
     }
     function closeAllModals() {
-      ['settingsModal', 'bookmarksModal', 'vaniModal', 'shareAppModal', 'quickJumpModal', 'mandirInfoModal'].forEach(id => {
+      ['paramparaModal', 'settingsModal', 'bookmarksModal', 'vaniModal', 'shareAppModal', 'quickJumpModal', 'mandirInfoModal'].forEach(id => {
         const el = document.getElementById(id);
         if (el) el.classList.add('hidden');
       });
@@ -2949,6 +2975,75 @@
 
     function openMandirInfoModal() { document.getElementById('mandirInfoModal').classList.remove('hidden'); pushAppHistory('modal'); }
     function closeMandirInfoModal() { document.getElementById('mandirInfoModal').classList.add('hidden'); }
+
+    let paramparaActiveTab = 'purvacharya';
+    function openParamparaModal() {
+      paramparaActiveTab = 'purvacharya';
+      const inp = document.getElementById('paramparaSearch');
+      if (inp) inp.value = '';
+      syncParamparaTabs();
+      renderParamparaBody();
+      document.getElementById('paramparaModal').classList.remove('hidden');
+      pushAppHistory('modal');
+    }
+    function closeParamparaModal() { document.getElementById('paramparaModal').classList.add('hidden'); }
+    function syncParamparaTabs() {
+      const p = document.getElementById('ppTabPurva');
+      const d = document.getElementById('ppTabDvara');
+      if (p) p.classList.toggle('active', paramparaActiveTab === 'purvacharya');
+      if (d) d.classList.toggle('active', paramparaActiveTab === 'dvaracharya');
+    }
+    function switchParamparaTab(tab) {
+      paramparaActiveTab = tab;
+      syncParamparaTabs();
+      renderParamparaBody();
+      const body = document.getElementById('paramparaModalBody');
+      if (body) body.scrollTop = 0;
+    }
+    function renderParamparaBody() {
+      const body = document.getElementById('paramparaModalBody');
+      if (!body) return;
+      const data = window.SAMPRADAYA_PARAMPARA;
+      if (!data) {
+        body.innerHTML = `<div class="p-5 text-center text-[13px]" style="color: var(--text-secondary);">कृपया <strong>sampradaya_parampara.js</strong> फ़ाइल अपलोड करें।</div>`;
+        return;
+      }
+      const list = (paramparaActiveTab === 'dvaracharya' ? data.dvaracharya : data.purvacharya) || [];
+      const inp = document.getElementById('paramparaSearch');
+      const rawQ = inp ? inp.value.trim() : '';
+      const q = rawQ.toLowerCase();
+      const filtered = list.filter(a => {
+        if (!q) return true;
+        const hay = `${a.num} ${a.name || ''} ${a.avirbhav || ''} ${a.sthan || ''} ${a.mataPita || ''} ${a.guru || ''} ${a.dvarpeeth || ''} ${a.tirobhav || ''} ${a.kriti || ''} ${a.parichay || ''}`.toLowerCase();
+        return hay.includes(q);
+      });
+      if (!filtered.length) {
+        body.innerHTML = `<div class="p-5 text-center text-[13px]" style="color: var(--text-secondary);">कोई आचार्य विवरण नहीं मिला।</div>`;
+        return;
+      }
+      const rows = filtered.map(a => {
+        const meta = [];
+        if (a.avirbhav && a.avirbhav !== '—') meta.push(`<div><strong>आविर्भाव:</strong> ${highlight(a.avirbhav, rawQ)}</div>`);
+        if (a.sthan && a.sthan !== '—') meta.push(`<div><strong>स्थान:</strong> ${highlight(a.sthan, rawQ)}</div>`);
+        if (a.mataPita && a.mataPita !== '—') meta.push(`<div><strong>कुल / माता-पिता:</strong> ${highlight(a.mataPita, rawQ)}</div>`);
+        if (a.guru && a.guru !== '—') meta.push(`<div><strong>गुरु:</strong> ${highlight(a.guru, rawQ)}</div>`);
+        if (a.dvarpeeth && a.dvarpeeth !== '—') meta.push(`<div><strong>द्वारपीठ:</strong> ${highlight(a.dvarpeeth, rawQ)}</div>`);
+        if (a.tirobhav && a.tirobhav !== '—') meta.push(`<div><strong>तिरोभाव:</strong> ${highlight(a.tirobhav, rawQ)}</div>`);
+        if (a.kriti && a.kriti !== '—') meta.push(`<div><strong>प्रमुख कृतियाँ:</strong> ${highlight(a.kriti, rawQ)}</div>`);
+        return `
+          <article class="dev-card p-3">
+            <div class="flex items-start gap-2.5 pb-1.5 mb-1.5 border-b" style="border-color: var(--border-soft);">
+              <div class="granth-num-badge" style="width:28px;height:28px;font-size:12px;border-radius:8px;">${a.num}</div>
+              <h4 class="font-serif-dev text-[14.5px] font-bold leading-snug" style="color: var(--text-accent);">${highlight(a.name, rawQ)}</h4>
+            </div>
+            <div class="text-[12px] leading-relaxed space-y-0.5" style="color: var(--text-secondary);">${meta.join('')}</div>
+            ${a.parichay ? `<p class="mt-2 pt-1.5 border-t text-[12.5px] leading-relaxed" style="border-color: var(--border-soft); color: var(--text-primary);">${highlight(a.parichay, rawQ)}</p>` : ''}
+            ${a.note ? `<div class="mt-2 px-2.5 py-1.5 rounded-lg text-[11px] border" style="background: var(--bg-surface); border-color: var(--border-gold); color: var(--text-secondary);">${escapeHtml(a.note)}</div>` : ''}
+          </article>
+        `;
+      }).join('');
+      body.innerHTML = rows + `<p class="text-[10.5px] text-center pt-1 pb-2" style="color: var(--text-secondary);">${escapeHtml(data.source || '')}</p>`;
+    }
 
     function getPraharGreeting() {
       const h = new Date().getHours();
