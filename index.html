@@ -2977,8 +2977,12 @@
     function closeMandirInfoModal() { document.getElementById('mandirInfoModal').classList.add('hidden'); }
 
     let paramparaActiveTab = 'purvacharya';
+    let paramparaShowAllCharitra = false;
+    let paramparaExpanded = {};
     function openParamparaModal() {
       paramparaActiveTab = 'purvacharya';
+      paramparaShowAllCharitra = false;
+      paramparaExpanded = {};
       const inp = document.getElementById('paramparaSearch');
       if (inp) inp.value = '';
       syncParamparaTabs();
@@ -2995,10 +2999,29 @@
     }
     function switchParamparaTab(tab) {
       paramparaActiveTab = tab;
+      paramparaShowAllCharitra = false;
+      paramparaExpanded = {};
       syncParamparaTabs();
       renderParamparaBody();
       const body = document.getElementById('paramparaModalBody');
       if (body) body.scrollTop = 0;
+    }
+    function toggleAllParamparaCharitra() {
+      paramparaShowAllCharitra = !paramparaShowAllCharitra;
+      paramparaExpanded = {};
+      renderParamparaBody();
+    }
+    function toggleSingleParamparaCharitra(key) {
+      const cur = paramparaShowAllCharitra ? paramparaExpanded[key] !== false : !!paramparaExpanded[key];
+      const next = !cur;
+      paramparaExpanded[key] = next;
+      const box = document.getElementById(`pp_ch_${key}`);
+      const btn = document.getElementById(`pp_btn_${key}`);
+      if (box && btn) {
+        box.classList.toggle('hidden', !next);
+        btn.classList.toggle('open', next);
+        btn.textContent = next ? 'चरित्र छुपाएँ ▲' : 'चरित्र देखें ▼';
+      }
     }
     function renderParamparaBody() {
       const body = document.getElementById('paramparaModalBody');
@@ -3014,14 +3037,23 @@
       const q = rawQ.toLowerCase();
       const filtered = list.filter(a => {
         if (!q) return true;
-        const hay = `${a.num} ${a.name || ''} ${a.avirbhav || ''} ${a.sthan || ''} ${a.mataPita || ''} ${a.guru || ''} ${a.dvarpeeth || ''} ${a.tirobhav || ''} ${a.kriti || ''} ${a.parichay || ''}`.toLowerCase();
+        const hay = `${a.num} ${a.name || ''} ${a.avirbhav || ''} ${a.sthan || ''} ${a.mataPita || ''} ${a.guru || ''} ${a.dvarpeeth || ''} ${a.tirobhav || ''} ${a.kriti || ''} ${a.parichay || ''} ${a.charitra || ''}`.toLowerCase();
         return hay.includes(q);
       });
       if (!filtered.length) {
         body.innerHTML = `<div class="p-5 text-center text-[13px]" style="color: var(--text-secondary);">कोई आचार्य विवरण नहीं मिला।</div>`;
         return;
       }
+      const toggleAllBar = `
+        <div class="flex items-center justify-between gap-2 pb-1">
+          <span class="text-[11px] font-medium" style="color: var(--text-secondary);">कुल ${filtered.length} आचार्य</span>
+          <button onclick="toggleAllParamparaCharitra()" class="artha-toggle-btn ${paramparaShowAllCharitra ? 'open' : ''}">${paramparaShowAllCharitra ? 'सभी चरित्र छुपाएँ ▲' : 'सभी चरित्र देखें ▼'}</button>
+        </div>
+      `;
       const rows = filtered.map(a => {
+        const key = `${paramparaActiveTab}_${a.num}`;
+        const charitraMatch = q && a.charitra && a.charitra.toLowerCase().includes(q);
+        const isOpen = charitraMatch || (paramparaShowAllCharitra ? paramparaExpanded[key] !== false : !!paramparaExpanded[key]);
         const meta = [];
         if (a.avirbhav && a.avirbhav !== '—') meta.push(`<div><strong>आविर्भाव:</strong> ${highlight(a.avirbhav, rawQ)}</div>`);
         if (a.sthan && a.sthan !== '—') meta.push(`<div><strong>स्थान:</strong> ${highlight(a.sthan, rawQ)}</div>`);
@@ -3032,17 +3064,21 @@
         if (a.kriti && a.kriti !== '—') meta.push(`<div><strong>प्रमुख कृतियाँ:</strong> ${highlight(a.kriti, rawQ)}</div>`);
         return `
           <article class="dev-card p-3">
-            <div class="flex items-start gap-2.5 pb-1.5 mb-1.5 border-b" style="border-color: var(--border-soft);">
-              <div class="granth-num-badge" style="width:28px;height:28px;font-size:12px;border-radius:8px;">${a.num}</div>
-              <h4 class="font-serif-dev text-[14.5px] font-bold leading-snug" style="color: var(--text-accent);">${highlight(a.name, rawQ)}</h4>
+            <div class="flex items-start justify-between gap-2 pb-1.5 mb-1.5 border-b" style="border-color: var(--border-soft);">
+              <div class="flex items-start gap-2.5 min-w-0">
+                <div class="granth-num-badge" style="width:28px;height:28px;font-size:12px;border-radius:8px;">${a.num}</div>
+                <h4 class="font-serif-dev text-[14.5px] font-bold leading-snug" style="color: var(--text-accent);">${highlight(a.name, rawQ)}</h4>
+              </div>
+              ${a.charitra ? `<button id="pp_btn_${key}" onclick="toggleSingleParamparaCharitra('${key}')" class="artha-toggle-btn shrink-0 ${isOpen ? 'open' : ''}">${isOpen ? 'चरित्र छुपाएँ ▲' : 'चरित्र देखें ▼'}</button>` : ''}
             </div>
             <div class="text-[12px] leading-relaxed space-y-0.5" style="color: var(--text-secondary);">${meta.join('')}</div>
             ${a.parichay ? `<p class="mt-2 pt-1.5 border-t text-[12.5px] leading-relaxed" style="border-color: var(--border-soft); color: var(--text-primary);">${highlight(a.parichay, rawQ)}</p>` : ''}
+            ${a.charitra ? `<div id="pp_ch_${key}" class="artha-box ${isOpen ? '' : 'hidden'}"><div class="text-[11px] font-bold mb-1" style="color: var(--text-accent);">❖ उपलब्ध चरित्र एवं विवरण :</div><div class="text-[13px] leading-relaxed">${highlight(a.charitra, rawQ)}</div></div>` : ''}
             ${a.note ? `<div class="mt-2 px-2.5 py-1.5 rounded-lg text-[11px] border" style="background: var(--bg-surface); border-color: var(--border-gold); color: var(--text-secondary);">${escapeHtml(a.note)}</div>` : ''}
           </article>
         `;
       }).join('');
-      body.innerHTML = rows + `<p class="text-[10.5px] text-center pt-1 pb-2" style="color: var(--text-secondary);">${escapeHtml(data.source || '')}</p>`;
+      body.innerHTML = toggleAllBar + rows + `<p class="text-[10.5px] text-center pt-1 pb-2" style="color: var(--text-secondary);">${escapeHtml(data.source || '')}</p>`;
     }
 
     function getPraharGreeting() {
